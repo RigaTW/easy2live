@@ -1,81 +1,1013 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>車伴 Easy2Ride｜機車保養提醒、騎乘紀錄與揪團車隊</title>
-<meta name="description" content="車伴 Easy2Ride：機車保養與證件到期提醒、騎乘路線紀錄與重播影片、找車友揪團與車隊聊天室。即將在 App Store 與 Google Play 上架。">
-<link rel="canonical" href="https://easy2live.net/easy2ride/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="easy2live">
-<meta property="og:title" content="車伴 Easy2Ride｜機車保養提醒、騎乘紀錄與揪團車隊">
-<meta property="og:description" content="車伴 Easy2Ride：機車保養與證件到期提醒、騎乘路線紀錄與重播影片、找車友揪團與車隊聊天室。即將在 App Store 與 Google Play 上架。">
-<meta property="og:url" content="https://easy2live.net/easy2ride/">
-<meta property="og:image" content="https://easy2live.net/assets/img/og.png">
-<meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1320" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=f08d76b0">
-</head>
-<body>
-<a class="skip" href="#main">跳到主要內容</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8-9.6-9.8zm10.7 10.9 2.8 2.9-11.5 6.6 8.7-9.5zm0-2.2L5.6 1.4l11.5 6.6-2.8 2.9zm3.9 4.4 2.9-1.7c.8-.5.8-1.6 0-2.1l-2.9-1.7-3.1 3.2 3.1 2.3z"/></symbol>
-</svg>
-<header class="site"><div class="wrap">
-  <a class="logo" href="/" aria-label="easy2live 首頁">easy<span class="two">2</span>live</a>
-  <nav aria-label="主選單">
-    <a class="hide-sm" href="/#apps">App</a>
-    <a class="hide-sm" href="/design/">空間設計</a>
-    <a class="hide-sm" href="/#contact">聯絡</a>
-    <button class="icon-btn" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
-<svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-<svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-</button>
-    <details class="menu"><summary class="icon-btn" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="panel"><a href="/easy2baby/">輕鬆寶貝</a><a href="/easy2ride/" aria-current="page">車伴</a><a href="/easy2delivery/">Easy2Delivery</a><a href="/design/">空間設計</a><a href="/#contact">聯絡</a></div>
-    </details>
-  </nav>
-</div></header>
-<main id="main" class="t-ride">
-<section class="ap-hero"><div class="wrap">
-  <div class="info">
-    <div class="big-ic"><img src="/assets/img/apps/easy2ride-icon.webp" alt="車伴 圖示" width="96" height="96"></div>
-    <h1>車伴<small>Easy2Ride</small></h1>
-    <span class="status">● 封閉測試中</span>
-    <p class="lead">找車友、一起騎，安心上路。</p>
-    <p class="desc">機車保養提醒、騎乘紀錄，找車友揪團、組車隊。給每一位騎士的愛車與路上夥伴。</p>
-    <div class="stores"><a class="store" href="/easy2ride/beta/" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>iPhone 封閉測試</small>TestFlight</span></a><a class="store" href="/easy2ride/beta/" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Android 封閉測試</small>Google Play</span></a></div>
-  </div>
-  <div class="shot"><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-garage.webp" alt="車伴 畫面：車庫：下次換機油還剩多少、其他保養項目" width="600" height="1300"></div></div><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-detail.webp" alt="車伴 畫面：旅程：路線依速度上色、爬升、停等與照片" width="600" height="1300"></div></div></div>
-</div></section>
-<div class="wrap">
-  <section class="feat four"><div><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M22 6a7 7 0 0 0-6 9L6 25a3 3 0 0 0 4 4l10-10a7 7 0 0 0 9-6l-4 1-3-3 1-4z"/></svg><h3>保養紀錄</h3><p>機油、輪胎、煞車，換過什麼、花多少一目了然。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="11"/><path d="M18 11v7l5 3"/></svg><h3>到期提醒</h3><p>驗車、保險、駕照、行照到期前通知你。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M20 4L9 20h8l-2 12 12-17h-8z"/></svg><h3>油耗與花費</h3><p>加油自動算油耗，每個月花多少看得到。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="18" rx="3"/><path d="M13 10l2-4h6l2 4"/><circle cx="18" cy="19" r="5"/></svg><h3>記停車</h3><p>拍下柱子編號，地下室收不到定位也記得住樓層。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 28c6-2 4-10 12-12s6-8 12-10"/><circle cx="6" cy="28" r="2.5"/><circle cx="30" cy="6" r="2.5"/></svg><h3>騎乘紀錄</h3><p>路線、里程、時間、爬升，途中隨手拍照。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="8" width="26" height="20" rx="4"/><path d="M15 13.5v9l7.5-4.5z"/></svg><h3>旅程重播</h3><p>3D 地形空中跟拍，路線依速度上色，做成短片分享。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="12" cy="13" r="5"/><circle cx="24" cy="13" r="5"/><path d="M4 30c1-5 4-8 8-8s7 3 8 8M16 30c1-5 4-8 8-8s7 3 8 8"/></svg><h3>揪團與車隊</h3><p>集合點、路線、節奏一次說清楚，出發那小時的天氣也幫你看。</p></div><div><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5l11 4v8c0 7-5 12-11 14C12 29 7 24 7 17V9z"/><path d="M13 18l4 4 6-7"/></svg><h3>安心上路</h3><p>手機驗證、公開揪團至少 3 人、不開放一對一，可檢舉與封鎖。</p></div></section>
-  <div class="sec-title"><h2>看它怎麼用</h2></div><div class="videos one"><figure class="vid"><video src="/assets/video/easy2ride-replay.mp4" poster="/assets/video/easy2ride-replay.webp" controls playsinline preload="none" muted width="720" height="1280"></video><figcaption><b>旅程重播</b><span>騎完一鍵做成短片：衛星影像加 3D 地形空中跟拍，路線依速度上色，經過拍照點會停下來看照片。這段是士林沿仰德大道上陽明山的示範路線。</span></figcaption></figure></div>
-  <div class="sec-title"><h2>介面</h2></div><div class="screens"><figure><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-garage.webp" alt="車伴 畫面：車庫：下次換機油還剩多少、其他保養項目" width="600" height="1300" loading="lazy"></div></div><figcaption>車庫：下次換機油還剩多少、其他保養項目</figcaption></figure><figure><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-detail.webp" alt="車伴 畫面：旅程：路線依速度上色、爬升、停等與照片" width="600" height="1300" loading="lazy"></div></div><figcaption>旅程：路線依速度上色、爬升、停等與照片</figcaption></figure><figure><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-ride.webp" alt="車伴 畫面：騎乘：一鍵開始，自動記錄路線與速度" width="600" height="1300" loading="lazy"></div></div><figcaption>騎乘：一鍵開始，自動記錄路線與速度</figcaption></figure><figure><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-service.webp" alt="車伴 畫面：服務：緊急電話、找附近機車行與加油站" width="600" height="1300" loading="lazy"></div></div><figcaption>服務：緊急電話、找附近機車行與加油站</figcaption></figure><figure><div class="phone android "><div class="screen"><img src="/assets/img/apps/easy2ride-crew.webp" alt="車伴 畫面：車友：建立車隊、依類型找揪團" width="600" height="1300" loading="lazy"></div></div><figcaption>車友：建立車隊、依類型找揪團</figcaption></figure></div>
-  
-  <div class="sec-title" id="faq"><h2>常見問題</h2></div><div class="faq"><details><summary>不登入也能用嗎？</summary><p>可以。不登入時資料都只在你的手機上。登入後，車輛、保養、加油紀錄會自動備份到只有你讀得到的雲端，換手機登入就回來；騎乘路線一直留在手機上。</p></details><details><summary>揪團會不會遇到陌生人私訊？</summary><p>不會。公開揪團至少 3 人、不開放一對一私訊，報名者都經過手機驗證；聯絡方式只給同團的人看，也可以檢舉與封鎖。</p></details><details><summary>有計時或排名嗎？</summary><p>沒有。車伴不做計時排名，也不鼓勵競速，車隊只有每月里程榜。</p></details><details><summary>什麼時候可以下載？</summary><p>現在正在封閉測試，iPhone 和 Android 都可以先加入，點本頁上方的 TestFlight 或 Google Play 按鈕就會看到加入步驟。正式上架後，本頁的按鈕會換成商店下載連結。</p></details></div>
-  <div class="sec-title"><h2>支援與隱私</h2></div>
-  <section class="help"><a href="https://easy2ride.web.app/support"><b>支援與常見問題</b><span>easy2ride.web.app/support</span></a><a href="https://easy2ride.web.app/privacy"><b>隱私權政策</b><span>easy2ride.web.app/privacy</span></a><a href="mailto:service@easy2live.net"><b>寫信給我們</b><span>service@easy2live.net</span></a></section>
-  <div class="sec-title" style="padding-top:56px"><h2>其他 App</h2></div>
-  <div class="others"><a href="/easy2baby/"><img src="/assets/img/apps/easy2baby-icon.webp" alt="" width="56" height="56" loading="lazy"><div><b>輕鬆寶貝</b><span>把每一天，收進成長相簿。</span></div></a><a href="/easy2delivery/"><img src="/assets/img/apps/easy2delivery-icon.webp" alt="" width="56" height="56" loading="lazy"><div><b>Easy2Delivery</b><span>配送不繞路，準時不辛苦。</span></div></a></div>
-</div>
-</main>
-<div class="wrap"><footer class="site">
-  <div><a class="logo" href="/">easy<span class="two">2</span>live</a><p>台灣的獨立 App 工作室<br>© 2026 easy2live</p></div>
-  <div><h2>App</h2><a href="/easy2baby/">Easy2Baby 輕鬆寶貝</a><a href="/easy2ride/">車伴 Easy2Ride</a><a href="/easy2delivery/">Easy2Delivery</a></div>
-  <div><h2>隱私權政策</h2><a href="https://rigatw.github.io/easy2baby-legal/">Easy2Baby</a><a href="https://easy2ride.web.app/privacy">車伴</a><a href="/easy2delivery/privacy.html">Easy2Delivery</a></div>
-  <div><h2>其他</h2><a href="/design/">空間設計</a><a href="mailto:service@easy2live.net">service@easy2live.net</a></div>
-</footer></div>
-<script src="/assets/js/site.js?v=b62c3b26" defer></script>
-</body>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:," />
+    <title>車伴 Easy2Ride｜機車保養・揪團・騎乘紀錄 App — easy2live</title>
+    <script>
+      /* Theme before first paint: saved choice wins, default is the dark console. */
+      (function () {
+        var t = "dark";
+        try {
+          var saved = localStorage.getItem("e2l-anim-theme");
+          if (saved === "light" || saved === "dark") t = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============ TOKENS (same system as the animated homepage) ============ */
+      :root {
+        --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        --font-mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+        --header-h: 64px;
+        --maxw: 1240px;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-pop: cubic-bezier(0.34, 1.3, 0.64, 1);
+        --mc: var(--ride);
+      }
+      [data-theme="dark"] {
+        --bg: #0d1013;
+        --bg-2: #11151a;
+        --panel: #141920;
+        --panel-2: #171d26;
+        --ink: #eef1f0;
+        --ink-2: #b8c1bb;
+        --ink-3: #8f9a94;
+        --line: rgba(238, 241, 240, 0.16);
+        --line-soft: rgba(238, 241, 240, 0.08);
+        --grid: rgba(238, 241, 240, 0.045);
+        --accent: #ff6a2b;
+        --accent-deep: #ff6a2b;
+        --accent-ink: #14100c;
+        --ok: #3ddc84;
+        --warn: #ffb02e;
+        --baby: #f0a6bd;
+        --ride: #57d992;
+        --deliv: #6db1ff;
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        --spec-bg: #101820;
+      }
+      [data-theme="light"] {
+        --bg: #f2f3f0;
+        --bg-2: #eceee9;
+        --panel: #ffffff;
+        --panel-2: #f7f8f5;
+        --ink: #161a1e;
+        --ink-2: #3e4942;
+        --ink-3: #5d6861;
+        --line: rgba(22, 26, 30, 0.2);
+        --line-soft: rgba(22, 26, 30, 0.1);
+        --grid: rgba(22, 26, 30, 0.055);
+        --accent: #ff6a2b;
+        --accent-deep: #c24308;
+        --accent-ink: #ffffff;
+        --ok: #0d9d58;
+        --warn: #c07f00;
+        --baby: #b53c66;
+        --ride: #0d7a3f;
+        --deliv: #1a62b8;
+        --shadow: 0 18px 44px rgba(22, 26, 30, 0.14);
+        --spec-bg: #eef3f6;
+      }
+
+      /* ============ BASE ============ */
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      html.theming body,
+      html.theming .site-header,
+      html.theming .indexbar,
+      html.theming .shot,
+      html.theming .specimen,
+      html.theming .stat,
+      html.theming .btn,
+      html.theming .chip,
+      html.theming .contact-panel,
+      html.theming .faq-item,
+      html.theming .app-card {
+        transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      button { font-family: inherit; cursor: pointer; }
+      ::selection { background: var(--accent); color: var(--accent-ink); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb { background: var(--ink-3); border-radius: 5px; border: 2px solid var(--bg); }
+
+      .mono { font-family: var(--font-mono); }
+      .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+      .grid-bg {
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
+
+      /* ============ SCROLL PROGRESS ============ */
+      .progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 90; pointer-events: none; background: transparent; }
+      .progress > i { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+      /* ============ HEADER ============ */
+      .site-header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+        height: var(--header-h);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(1.25);
+        backdrop-filter: blur(14px) saturate(1.25);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-header .wrap { height: 100%; display: flex; align-items: center; gap: 20px; }
+      .brand { display: flex; gap: 12px; text-decoration: none; min-height: 44px; align-items: center; }
+      .brand .word { font-weight: 900; font-size: 1.3rem; letter-spacing: 0.01em; }
+      .brand .word b { color: var(--accent); font-weight: 900; }
+      .brand .tag { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--ink-3); }
+      .head-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .head-nav a {
+        font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em;
+        color: var(--ink-2); text-decoration: none;
+        padding: 10px 12px; min-height: 40px; display: inline-flex; align-items: center;
+        transition: color 0.25s ease;
+      }
+      .head-nav a:hover { color: var(--ink); }
+      .sys { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--ink-2); }
+      .theme-btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 40px; padding: 8px 14px;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+        transition: transform 0.3s var(--ease-pop), border-color 0.3s ease;
+      }
+      .theme-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+      .theme-btn:active { transform: scale(0.96); }
+      .theme-btn .tdot {
+        width: 12px; height: 12px; border-radius: 50%;
+        border: 1px solid var(--line);
+        background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+        transition: transform 0.5s var(--ease-out);
+      }
+      [data-theme="light"] .theme-btn .tdot { transform: rotate(180deg); }
+
+      .lamp { position: relative; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .lamp::after {
+        content: ""; position: absolute; inset: -4px; border-radius: 50%;
+        border: 1px solid currentColor; opacity: 0;
+        animation: halo 2.6s ease-out infinite;
+      }
+      .lamp.ok { background: var(--ok); color: var(--ok); }
+      .lamp.warn { background: var(--warn); color: var(--warn); }
+      @keyframes halo {
+        0% { transform: scale(0.45); opacity: 0.7; }
+        70% { transform: scale(1.15); opacity: 0; }
+        100% { transform: scale(1.15); opacity: 0; }
+      }
+
+      main { padding-top: var(--header-h); }
+
+      /* ============ REVEAL SYSTEM ============ */
+      .rv, .rv-l, .rv-r { transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: var(--d, 0s); }
+      .rv.armed { opacity: 0; transform: translateY(24px); }
+      .rv-l.armed { opacity: 0; transform: translateX(-34px); }
+      .rv-r.armed { opacity: 0; transform: translateX(34px); }
+      .rv.armed.in, .rv-l.armed.in, .rv-r.armed.in { opacity: 1; transform: none; }
+
+      /* ============ HERO ============ */
+      .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+      .hero .wrap {
+        display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: clamp(28px, 5vw, 72px);
+        padding-top: clamp(44px, 7vh, 84px); padding-bottom: clamp(40px, 6vh, 72px);
+        align-items: center;
+      }
+      .h-in { opacity: 0; transform: translateY(30px); }
+      body.ready .h-in { animation: rise 0.9s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+
+      .hero-coord {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--ink-3);
+        margin-bottom: 26px;
+      }
+      .hero-coord .live { color: var(--warn); }
+      .app-id { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+      .app-id img.icon { width: 62px; height: 62px; border-radius: 15px; border: 1px solid var(--line-soft); }
+      .app-id .name { font-weight: 900; font-size: 1.55rem; line-height: 1.2; }
+      .app-id .en { font-family: var(--font-mono); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--ink-3); display: block; margin-top: 3px; }
+      h1.hero-title {
+        margin: 0 0 22px; font-weight: 900;
+        font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+        line-height: 1.2; letter-spacing: 0.01em;
+      }
+      h1.hero-title .hl { color: var(--ride); white-space: nowrap; }
+      .hero-sub { margin: 0 0 32px; font-size: clamp(1rem, 1.4vw, 1.13rem); color: var(--ink-2); max-width: 34em; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 48px; padding: 12px 22px;
+        font-size: 0.95rem; font-weight: 700; text-decoration: none;
+        border: 1px solid var(--line); border-radius: 4px;
+        background: var(--panel); color: var(--ink);
+        transition: transform 0.3s var(--ease-pop), border-color 0.3s ease, background-color 0.3s ease;
+      }
+      .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .btn:active { transform: translateY(0) scale(0.98); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn .arr { font-family: var(--font-mono); font-weight: 400; transition: transform 0.3s var(--ease-out); }
+      .btn:hover .arr { transform: translateX(4px); }
+
+      .store-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .store-btn {
+        display: inline-flex; align-items: center; gap: 12px;
+        min-height: 52px; padding: 10px 18px;
+        border: 1px solid var(--line); border-radius: 4px; background: var(--panel);
+        text-decoration: none;
+        transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .store-btn:hover { transform: translateY(-3px); border-color: var(--mc); box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
+      .store-btn .plat { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; color: var(--ink-3); display: block; line-height: 1.3; }
+      .store-btn .name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+      .store-btn .arr { font-family: var(--font-mono); color: var(--mc); }
+      .hero-status { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 38px; padding: 7px 14px;
+        border: 1px solid var(--line-soft); border-radius: 999px;
+        background: var(--bg-2); color: var(--ink-2);
+        font-size: 0.82rem;
+      }
+      .chip b { color: var(--ink); font-weight: 700; }
+      .chip .st { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; }
+
+      /* --- hero screenshot specimen --- */
+      .specimen {
+        position: relative; background: var(--spec-bg);
+        border: 1px solid var(--line); border-radius: 6px;
+        padding: 30px 26px 18px;
+      }
+      .specimen::before, .specimen::after { content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none; }
+      .specimen::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+      .specimen::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+      .spec-head {
+        display: flex; justify-content: space-between; gap: 12px;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.16em; color: var(--ink-3);
+        margin-bottom: 10px;
+      }
+      .spec-stage { position: relative; display: flex; justify-content: center; padding: 8px 30px 2px; }
+      .spec-stage img {
+        width: min(290px, 78%); height: auto; border-radius: 8px;
+        border: 1px solid var(--line-soft);
+        animation: floaty 7s ease-in-out infinite;
+      }
+      @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      .measure { position: absolute; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; color: var(--ink-3); pointer-events: none; }
+      .measure.top { top: -4px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+      .measure.side { right: 2px; top: 50%; transform: rotate(90deg) translateX(-50%); transform-origin: right center; white-space: nowrap; }
+      .spec-foot { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 12px; }
+      .spec-foot .name { font-weight: 900; font-size: 1.05rem; }
+      .spec-foot .name span { font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--ink-3); margin-left: 8px; }
+      .spec-foot p { margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-2); }
+
+      /* ============ STAT STRIP ============ */
+      .stats { border-bottom: 1px solid var(--line); background: var(--bg-2); }
+      .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .stat { padding: 26px 22px 22px; border-left: 1px solid var(--line-soft); }
+      .stat:first-child { border-left: none; padding-left: 0; }
+      .stat .num { font-family: var(--font-mono); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1; color: var(--ink); }
+      .stat .num .unit { font-family: var(--font-sans); font-weight: 700; font-size: 0.42em; color: var(--accent); margin-left: 7px; }
+      .stat .lab { margin-top: 8px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--ink-3); }
+      .stat .lab b { display: block; font-family: var(--font-sans); font-size: 0.88rem; letter-spacing: 0; color: var(--ink-2); font-weight: 500; margin-top: 2px; }
+
+      /* ============ SECTION INDEX BAR ============ */
+      .indexbar { position: sticky; top: var(--header-h); z-index: 60; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .indexbar .wrap { display: flex; align-items: stretch; gap: 0; overflow-x: auto; scrollbar-width: none; }
+      .indexbar .wrap::-webkit-scrollbar { display: none; }
+      .indexbar .cap {
+        display: flex; align-items: center; padding: 0 18px 0 0;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.2em; color: var(--ink-3);
+        white-space: nowrap;
+      }
+      .idx-btn {
+        display: flex; align-items: center; gap: 10px;
+        min-height: 52px; padding: 10px 18px;
+        background: none; border: none; border-left: 1px solid var(--line-soft);
+        color: var(--ink-2); font-size: 0.9rem; font-weight: 700; white-space: nowrap;
+        position: relative;
+        transition: color 0.25s ease, background-color 0.25s ease;
+      }
+      .idx-btn .no { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--ink-3); letter-spacing: 0.1em; }
+      .idx-btn::after {
+        content: ""; position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px;
+        background: var(--mc); transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform 0.35s var(--ease-out);
+      }
+      .idx-btn:hover, .idx-btn.active { color: var(--ink); background: var(--bg-2); }
+      .idx-btn:hover::after, .idx-btn.active::after { transform: scaleX(1); }
+
+      /* ============ SECTIONS ============ */
+      .sec { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 60px); }
+      .sec .wrap { padding-top: clamp(52px, 8vh, 88px); padding-bottom: clamp(52px, 8vh, 88px); }
+      .sec-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+      .sec-head .no { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--ride); }
+      .sec-head h2 { margin: 0; font-size: clamp(1.8rem, 3.8vw, 2.7rem); font-weight: 900; line-height: 1.25; }
+      .sec-lede { color: var(--ink-2); max-width: 40em; margin: 10px 0 34px; font-size: 1.02rem; }
+      .sec-status {
+        margin-left: auto; display: flex; align-items: center; gap: 9px; flex: none;
+        font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--ink-2);
+        border: 1px solid var(--line-soft); border-radius: 999px; padding: 8px 14px;
+        background: var(--bg-2);
+      }
+
+      /* features: spec table, two columns on desktop */
+      .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(30px, 5vw, 68px); }
+      .spec-table { border-top: 1px solid var(--line); }
+      .spec-row {
+        display: flex; gap: 18px; align-items: baseline;
+        padding: 16px 4px; border-bottom: 1px solid var(--line-soft);
+        transition: transform 0.3s var(--ease-out), background-color 0.3s ease;
+      }
+      .spec-row:hover { transform: translateX(6px); background: var(--bg-2); }
+      .spec-row .k { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--mc); flex: none; padding-top: 3px; }
+      .spec-row .v { font-size: 1.02rem; font-weight: 700; }
+      .spec-row .v small { display: block; font-size: 0.87rem; color: var(--ink-2); font-weight: 400; margin-top: 2px; }
+
+      /* video */
+      .video-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 68px); align-items: center; }
+      .video-frame {
+        position: relative; background: var(--spec-bg);
+        border: 1px solid var(--line); border-radius: 6px;
+        padding: 16px;
+      }
+      .video-frame::before, .video-frame::after { content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none; }
+      .video-frame::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+      .video-frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+      .video-frame video { width: 100%; height: auto; border-radius: 4px; display: block; background: #000; }
+      .video-cap { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; color: var(--ink-3); padding: 12px 2px 2px; }
+      .video-copy h3 { margin: 0 0 12px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 900; line-height: 1.35; }
+      .video-copy p { margin: 0; color: var(--ink-2); font-size: 1rem; max-width: 32em; }
+
+      /* screenshots */
+      .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 2vw, 22px); }
+      .shot {
+        grid-column: span 2;
+        margin: 0; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px;
+        padding: 12px 12px 0; text-align: left; width: 100%;
+        transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+      .shot:nth-child(4) { grid-column: 2 / span 2; }
+      .shot:nth-child(5) { grid-column: 4 / span 2; }
+      button.shot { font: inherit; color: inherit; cursor: zoom-in; }
+      .shot:hover { transform: translateY(-5px); border-color: var(--mc); box-shadow: var(--shadow); }
+      .shot img { width: 100%; height: auto; border-radius: 3px; }
+      .shot figcaption {
+        display: flex; justify-content: space-between; gap: 8px;
+        font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; color: var(--ink-3);
+        padding: 10px 2px 12px;
+      }
+      .shot figcaption .zoom { color: var(--mc); white-space: nowrap; }
+
+      /* FAQ */
+      .faq-list { display: grid; gap: 12px; max-width: 860px; }
+      .faq-item { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px; overflow: hidden; }
+      .faq-item summary {
+        display: flex; align-items: center; gap: 14px;
+        min-height: 52px; padding: 14px 20px;
+        font-weight: 700; font-size: 1rem; cursor: pointer; list-style: none;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary .q { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--mc); flex: none; }
+      .faq-item summary .plus { margin-left: auto; font-family: var(--font-mono); color: var(--ink-3); transition: transform 0.35s var(--ease-out); flex: none; }
+      .faq-item[open ] summary .plus { transform: rotate(45deg); }
+      .faq-item .a { padding: 0 20px 18px 20px; color: var(--ink-2); font-size: 0.95rem; }
+      .faq-item .a p { margin: 0; }
+
+      /* other apps */
+      .apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 22px); }
+      .app-card {
+        display: flex; align-items: center; gap: 18px;
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px;
+        padding: 22px; text-decoration: none;
+        transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+      .app-card:hover { transform: translateY(-4px); border-color: var(--ac); box-shadow: var(--shadow); }
+      .app-card img.icon { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line-soft); flex: none; }
+      .app-card .t { font-weight: 900; font-size: 1.12rem; line-height: 1.3; }
+      .app-card .t .en { font-family: var(--font-mono); font-weight: 500; font-size: 0.64rem; letter-spacing: 0.14em; color: var(--ink-3); display: block; margin-top: 2px; }
+      .app-card .d { color: var(--ink-2); font-size: 0.9rem; margin-top: 4px; }
+      .app-card .arr { margin-left: auto; font-family: var(--font-mono); color: var(--ac); flex: none; }
+
+      .more-link {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+        font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em;
+        color: var(--ink-2); text-decoration: none; min-height: 40px; padding: 6px 2px;
+        transition: color 0.25s ease;
+      }
+      .more-link:hover { color: var(--accent-deep); }
+
+      /* ============ CONTACT + FOOTER ============ */
+      .contact { border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 14px); }
+      .contact .wrap { padding-top: clamp(48px, 7vh, 76px); padding-bottom: clamp(48px, 7vh, 76px); }
+      .contact-panel {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: clamp(26px, 4vw, 44px);
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center;
+        position: relative; overflow: hidden;
+      }
+      .contact-panel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+      .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; }
+      .contact-panel p { margin: 0; color: var(--ink-2); }
+      .mail-link {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-family: var(--font-mono); font-size: clamp(1.05rem, 2.6vw, 1.5rem); font-weight: 600;
+        color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent);
+        padding: 10px 2px; min-height: 48px;
+        transition: color 0.25s ease, transform 0.3s var(--ease-out);
+      }
+      .mail-link:hover { color: var(--accent-deep); transform: translateY(-2px); }
+      .support-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .support-row a {
+        font-size: 0.85rem; color: var(--ink-2); text-decoration: none;
+        border: 1px solid var(--line-soft); border-radius: 999px; padding: 9px 16px; min-height: 40px;
+        display: inline-flex; align-items: center;
+        transition: transform 0.3s var(--ease-out), color 0.25s ease, border-color 0.25s ease;
+      }
+      .support-row a:hover { transform: translateY(-2px); color: var(--ink); border-color: var(--line); }
+
+      footer { border-top: 1px solid var(--line); background: var(--bg-2); }
+      footer .wrap { padding-top: 44px; padding-bottom: 30px; }
+      .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; }
+      .foot-grid h3 { margin: 0 0 14px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.2em; color: var(--ink-3); font-weight: 500; }
+      .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .foot-grid a {
+        color: var(--ink-2); text-decoration: none; font-size: 0.92rem;
+        display: inline-flex; align-items: center; min-height: 36px; padding: 4px 0;
+        transition: color 0.25s ease, transform 0.25s var(--ease-out);
+      }
+      .foot-grid a:hover { color: var(--ink); transform: translateX(3px); }
+      .foot-brand .word { font-weight: 900; font-size: 1.25rem; }
+      .foot-brand .word b { color: var(--accent); }
+      .foot-brand p { margin: 8px 0 0; color: var(--ink-3); font-size: 0.86rem; max-width: 24em; }
+      .foot-base {
+        margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+        display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--ink-3);
+      }
+
+      /* ============ LIGHTBOX ============ */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 120;
+        display: flex; align-items: center; justify-content: center;
+        padding: 22px;
+        visibility: hidden; opacity: 0;
+        transition: opacity 0.32s ease, visibility 0s linear 0.32s;
+      }
+      .lightbox.open { visibility: visible; opacity: 1; transition: opacity 0.32s ease; }
+      .lightbox[hidden] { display: none; }
+      .lb-backdrop { position: absolute; inset: 0; background: rgba(5, 7, 9, 0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: none; padding: 0; cursor: zoom-out; }
+      .lb-fig {
+        position: relative; margin: 0; max-height: 92vh;
+        transform: scale(0.92) translateY(14px); opacity: 0;
+        transition: transform 0.38s var(--ease-out), opacity 0.3s ease;
+      }
+      .lightbox.open .lb-fig { transform: none; opacity: 1; }
+      .lb-fig img { max-height: 84vh; width: auto; max-width: min(92vw, 480px); border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 30px 80px rgba(0,0,0,0.55); margin: 0 auto; }
+      .lb-fig figcaption {
+        margin-top: 14px; text-align: center; color: #cfd6d2;
+        font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em;
+      }
+      .lb-close {
+        position: absolute; top: 16px; right: 16px; z-index: 2;
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.35); background: rgba(10,12,14,0.6); color: #fff;
+        font-family: var(--font-mono); font-size: 1rem;
+        transition: transform 0.3s var(--ease-out), background-color 0.25s ease;
+      }
+      .lb-close:hover { transform: rotate(90deg); background: rgba(10,12,14,0.9); }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 960px) {
+        .hero .wrap { grid-template-columns: 1fr; }
+        .specimen { max-width: 520px; }
+        .spec-grid { grid-template-columns: 1fr; }
+        .video-grid { grid-template-columns: 1fr; }
+        .contact-panel { grid-template-columns: 1fr; }
+        .foot-grid { grid-template-columns: 1fr 1fr; }
+        .shots { grid-template-columns: 1fr 1fr; }
+        .shot, .shot:nth-child(4), .shot:nth-child(5) { grid-column: auto; }
+        .shot:nth-child(5) { grid-column: 1 / -1; max-width: calc(50% - 7px); justify-self: center; width: 100%; }
+      }
+      @media (max-width: 640px) {
+        .brand .tag, .sys, .head-nav { display: none; }
+        .site-header .wrap { gap: 10px; }
+        .brand { margin-right: auto; }
+        .brand .word { font-size: 1.15rem; }
+        .theme-btn { padding: 8px 12px; margin-left: auto; }
+        .indexbar .wrap { flex-wrap: wrap; overflow-x: visible; padding-top: 6px; padding-bottom: 6px; row-gap: 4px; }
+        .indexbar .cap { display: none; }
+        .idx-btn { flex: 1 1 40%; justify-content: center; border: 1px solid var(--line-soft); border-radius: 4px; min-height: 46px; padding: 10px 8px; font-size: 0.84rem; }
+        .idx-btn::after { left: 10px; right: 10px; }
+        .stats .wrap { grid-template-columns: 1fr 1fr; padding: 0; }
+        .stat { padding: 20px 18px; border-top: 1px solid var(--line-soft); }
+        .stat:first-child { padding-left: 18px; }
+        .stat:nth-child(-n+2) { border-top: none; }
+        .stat:nth-child(odd) { border-left: none; }
+        .sec-head { flex-wrap: wrap; }
+        .sec-status { margin-left: 0; }
+        .apps-grid { grid-template-columns: 1fr; }
+        .spec-head { font-size: 0.58rem; letter-spacing: 0.1em; }
+        .spec-head span { white-space: nowrap; }
+        .faq-item summary { padding: 14px 16px; }
+        .faq-item .a { padding: 0 16px 16px; }
+      }
+
+      /* ============ REDUCED MOTION ============ */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0s !important;
+        }
+        .rv.armed, .rv-l.armed, .rv-r.armed, .h-in { opacity: 1 !important; transform: none !important; }
+        .spec-stage img { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="https://easy2live.net/" target="_blank" rel="noopener" aria-label="easy2live 首頁">
+          <span class="word">easy<b>2</b>live</span>
+          <span class="tag">INDEPENDENT APP STUDIO</span>
+        </a>
+        <nav class="head-nav" aria-label="主要導覽">
+          <a href="#features">FEATURES</a>
+          <a href="#screens">SCREENS</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+        <div class="sys" aria-hidden="true"><span class="lamp warn"></span>BETA.TESTING</div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換深色與淺色主題">
+          <span class="tdot" aria-hidden="true"></span><span id="themeLabel">DARK</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section class="hero grid-bg">
+        <div class="wrap">
+          <div>
+            <div class="hero-coord h-in" style="--d:.05s">
+              <span>MODULE 02 / APPS</span>
+              <span>TAIPEI, TAIWAN</span>
+              <span class="live">● BETA — CLOSED TESTING</span>
+            </div>
+            <div class="app-id h-in" style="--d:.12s">
+              <img class="icon" src="assets/easy2ride-icon.webp" alt="車伴 Easy2Ride App 圖示" width="256" height="256" />
+              <div>
+                <span class="name">車伴</span>
+                <span class="en">EASY2RIDE — RIDE COMPANION</span>
+              </div>
+            </div>
+            <h1 class="hero-title h-in" style="--d:.22s">找車友、一起騎，<br /><span class="hl">輕鬆出發。</span></h1>
+            <p class="hero-sub h-in" style="--d:.36s">
+              機車保養提醒、騎乘紀錄，找車友揪團、組車隊。給每一位騎士的愛車與路上夥伴。
+            </p>
+            <div class="store-row h-in" style="--d:.5s">
+              <a class="store-btn" href="https://testflight.apple.com/join/gu1pxYQd" target="_blank" rel="noopener"><span><span class="plat">iOS — TESTFLIGHT</span><span class="name">加入 iPhone 封閉測試</span></span><span class="arr">↗</span></a>
+              <a class="store-btn" href="https://play.google.com/apps/testing/com.easy2.easy2ride" target="_blank" rel="noopener"><span><span class="plat">ANDROID — GOOGLE PLAY</span><span class="name">加入 Android 封閉測試</span></span><span class="arr">↗</span></a>
+            </div>
+            <div class="hero-status h-in" style="--d:.62s">
+              <span class="chip"><span class="lamp warn"></span><b>封閉測試中</b><span class="st">iOS・Android 皆可加入</span></span>
+              <span class="chip"><span class="lamp ok"></span><b>不登入也能用</b><span class="st">資料先留在手機上</span></span>
+            </div>
+          </div>
+
+          <figure class="specimen h-in" style="--d:.5s" aria-label="車伴車庫畫面標本圖">
+            <div class="spec-head"><span>FIG. 02 — GARAGE</span><span>SCREEN 01 / 05</span></div>
+            <div class="spec-stage">
+              <span class="measure top">— W 600 —</span>
+              <span class="measure side">H 1317</span>
+              <img src="assets/easy2ride-garage.webp" alt="車伴畫面：車庫，顯示下次換機油剩餘里程與其他保養項目" width="600" height="1317" />
+            </div>
+            <figcaption class="spec-foot">
+              <span class="name">車庫<span>GARAGE — MAINTENANCE</span></span>
+              <p>下次換機油還剩多少、其他保養項目，一眼就知道。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= STATS ================= -->
+      <section class="stats" aria-label="車伴數據">
+        <div class="wrap">
+          <div class="stat rv"><div class="num"><span data-count="8">8</span><span class="unit">項</span></div><div class="lab">FEATURES<b>保養、提醒、騎乘、揪團功能</b></div></div>
+          <div class="stat rv" style="--d:.08s"><div class="num"><span data-count="5">5</span><span class="unit">個</span></div><div class="lab">SCREENS<b>車庫、旅程、騎乘、服務、車友</b></div></div>
+          <div class="stat rv" style="--d:.16s"><div class="num"><span data-count="2">2</span><span class="unit">個平台</span></div><div class="lab">PLATFORMS<b>iOS 與 Android 封閉測試中</b></div></div>
+          <div class="stat rv" style="--d:.24s"><div class="num"><span data-count="3">3</span><span class="unit">人起</span></div><div class="lab">GROUP MINIMUM<b>公開揪團至少 3 人，不開放一對一</b></div></div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION INDEX ================= -->
+      <nav class="indexbar" aria-label="章節索引">
+        <div class="wrap">
+          <span class="cap">SECTION INDEX —</span>
+          <button class="idx-btn" type="button" data-target="features"><span class="no">SEC.01</span>功能總覽</button>
+          <button class="idx-btn" type="button" data-target="replay"><span class="no">SEC.02</span>旅程重播</button>
+          <button class="idx-btn" type="button" data-target="screens"><span class="no">SEC.03</span>介面</button>
+          <button class="idx-btn" type="button" data-target="faq"><span class="no">SEC.04</span>常見問題</button>
+        </div>
+      </nav>
+
+      <!-- ================= SEC.01 FEATURES ================= -->
+      <section class="sec" id="features">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 01 — FEATURES</span>
+            <h2>愛車的事，一台 App 記好。</h2>
+            <div class="sec-status"><span class="lamp warn"></span>BETA — 封閉測試中</div>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">從保養、證件到每一次出發：車伴把騎士日常會忘記、會想回顧的事，全都收在同一個地方。</p>
+          <div class="spec-grid">
+            <div class="spec-table rv-l">
+              <div class="spec-row"><span class="k">F.01</span><span class="v">保養紀錄<small>機油、輪胎、煞車，換過什麼、花多少一目了然。</small></span></div>
+              <div class="spec-row"><span class="k">F.02</span><span class="v">到期提醒<small>驗車、保險、駕照、行照到期前通知你。</small></span></div>
+              <div class="spec-row"><span class="k">F.03</span><span class="v">油耗與花費<small>加油自動算油耗，每個月花多少看得到。</small></span></div>
+              <div class="spec-row"><span class="k">F.04</span><span class="v">記停車<small>拍下柱子編號，地下室收不到定位也記得住樓層。</small></span></div>
+            </div>
+            <div class="spec-table rv-r">
+              <div class="spec-row"><span class="k">F.05</span><span class="v">騎乘紀錄<small>路線、里程、時間、爬升，途中隨手拍照。</small></span></div>
+              <div class="spec-row"><span class="k">F.06</span><span class="v">旅程重播<small>3D 地形空中跟拍，路線依速度上色，做成短片分享。</small></span></div>
+              <div class="spec-row"><span class="k">F.07</span><span class="v">揪團與車隊<small>集合點、路線、節奏一次說清楚，出發那小時的天氣也幫你看。</small></span></div>
+              <div class="spec-row"><span class="k">F.08</span><span class="v">安全機制<small>手機驗證、公開揪團至少 3 人、不開放一對一，可檢舉與封鎖。</small></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.02 REPLAY VIDEO ================= -->
+      <section class="sec" id="replay">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 02 — REPLAY</span>
+            <h2>看它怎麼用</h2>
+          </div>
+          <div class="video-grid">
+            <div class="video-frame rv-l">
+              <video controls preload="metadata" poster="assets/easy2ride-detail.webp" playsinline>
+                <source src="assets/easy2ride-replay.mp4" type="video/mp4" />
+                你的瀏覽器不支援影片播放。
+              </video>
+              <div class="video-cap"><span>REEL — JOURNEY REPLAY</span><span>MP4</span></div>
+            </div>
+            <div class="video-copy rv-r">
+              <h3>旅程重播：騎完一鍵做成短片</h3>
+              <p>衛星影像加 3D 地形空中跟拍，路線依速度上色，經過拍照點會停下來看照片。這段是士林沿仰德大道上陽明山的示範路線。</p>
+              <a class="more-link" href="#screens">→ 看完整介面畫面</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.03 SCREENS ================= -->
+      <section class="sec" id="screens">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 03 — SCREENS</span>
+            <h2>介面</h2>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">五個主要畫面，點任何一張可以放大看。</p>
+          <div class="shots">
+            <button class="shot rv" type="button" data-full="assets/easy2ride-garage.webp" data-cap="FIG. 02-A — 車庫：下次換機油還剩多少、其他保養項目">
+              <img src="assets/easy2ride-garage.webp" alt="車伴畫面：車庫，顯示下次換機油剩餘里程與其他保養項目" width="600" height="1317" loading="lazy" />
+              <figcaption><span>FIG. 02-A 車庫</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            </button>
+            <button class="shot rv" style="--d:.08s" type="button" data-full="assets/easy2ride-detail.webp" data-cap="FIG. 02-B — 旅程：路線依速度上色、爬升、停等與照片">
+              <img src="assets/easy2ride-detail.webp" alt="車伴畫面：旅程詳情，路線依速度上色，含爬升、停等與照片" width="600" height="1317" loading="lazy" />
+              <figcaption><span>FIG. 02-B 旅程</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            </button>
+            <button class="shot rv" style="--d:.16s" type="button" data-full="assets/easy2ride-ride.webp" data-cap="FIG. 02-C — 騎乘：一鍵開始，自動記錄路線與速度">
+              <img src="assets/easy2ride-ride.webp" alt="車伴畫面：騎乘，一鍵開始，自動記錄路線與速度" width="600" height="1317" loading="lazy" />
+              <figcaption><span>FIG. 02-C 騎乘</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            </button>
+            <button class="shot rv" type="button" data-full="assets/easy2ride-service.webp" data-cap="FIG. 02-D — 服務：緊急電話、找附近機車行與加油站">
+              <img src="assets/easy2ride-service.webp" alt="車伴畫面：服務，緊急電話、找附近機車行與加油站" width="600" height="1317" loading="lazy" />
+              <figcaption><span>FIG. 02-D 服務</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            </button>
+            <button class="shot rv" style="--d:.08s" type="button" data-full="assets/easy2ride-crew.webp" data-cap="FIG. 02-E — 車友：建立車隊、依類型找揪團">
+              <img src="assets/easy2ride-crew.webp" alt="車伴畫面：車友，建立車隊、依類型找揪團" width="600" height="1317" loading="lazy" />
+              <figcaption><span>FIG. 02-E 車友</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.04 FAQ ================= -->
+      <section class="sec" id="faq">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 04 — FAQ</span>
+            <h2>常見問題</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item rv">
+              <summary><span class="q">Q.01</span>不登入也能用嗎？<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="a"><p>可以。不登入時資料都只在你的手機上。登入後，車輛、保養、加油紀錄會自動備份到只有你讀得到的雲端，換手機登入就回來；騎乘路線一直留在手機上。</p></div>
+            </details>
+            <details class="faq-item rv" style="--d:.06s">
+              <summary><span class="q">Q.02</span>揪團會不會遇到陌生人私訊？<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="a"><p>不會。公開揪團至少 3 人、不開放一對一私訊，報名者都經過手機驗證；聯絡方式只給同團的人看，也可以檢舉與封鎖。</p></div>
+            </details>
+            <details class="faq-item rv" style="--d:.12s">
+              <summary><span class="q">Q.03</span>有計時或排名嗎？<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="a"><p>沒有。車伴不做計時排名，也不鼓勵競速，車隊只有每月里程榜。</p></div>
+            </details>
+            <details class="faq-item rv" style="--d:.18s">
+              <summary><span class="q">Q.04</span>什麼時候可以下載？<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="a"><p>現在正在封閉測試，iPhone 和 Android 都可以先加入，點本頁上方的 TestFlight 或 Google Play 按鈕就會看到加入步驟。正式上架後，本頁的按鈕會換成商店下載連結。</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= OTHER APPS ================= -->
+      <section class="sec" id="apps">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 05 — MORE APPS</span>
+            <h2>其他 App</h2>
+          </div>
+          <div class="apps-grid">
+            <a class="app-card rv-l" style="--ac:var(--baby)" href="https://easy2live.net/easy2baby/" target="_blank" rel="noopener">
+              <img class="icon" src="assets/easy2baby-icon.webp" alt="Easy2Baby App 圖示" width="256" height="256" loading="lazy" />
+              <span>
+                <span class="t">輕鬆寶貝<span class="en">EASY2BABY — BABY GROWTH LOG</span></span>
+                <span class="d">把每一天，收進成長相簿。iOS・Android 已上架。</span>
+              </span>
+              <span class="arr">→</span>
+            </a>
+            <a class="app-card rv-r" style="--ac:var(--deliv)" href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">
+              <img class="icon" src="assets/easy2delivery-icon.webp" alt="Easy2Delivery 易送 App 圖示" width="256" height="256" loading="lazy" />
+              <span>
+                <span class="t">易送<span class="en">EASY2DELIVERY — ROUTE PLANNER</span></span>
+                <span class="d">配送不繞路，準時不辛苦。Android 已上架。</span>
+              </span>
+              <span class="arr">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <div class="contact-panel rv">
+            <div>
+              <h2>支援與隱私</h2>
+              <p>測試問題、功能建議，或想了解資料怎麼處理，都從這裡開始。</p>
+              <div class="support-row">
+                <a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援與常見問題</a>
+                <a href="https://easy2ride.web.app/privacy" target="_blank" rel="noopener">車伴隱私權政策</a>
+              </div>
+            </div>
+            <a class="mail-link" href="mailto:service@easy2live.net">service@easy2live.net <span aria-hidden="true">✉</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <span class="word">easy<b>2</b>live</span>
+            <p>把生活的小麻煩，做成好用的 App。台灣獨立 App 工作室。</p>
+          </div>
+          <nav aria-label="App 產品頁">
+            <h3>APPS</h3>
+            <ul>
+              <li><a href="https://easy2live.net/easy2baby/" target="_blank" rel="noopener">Easy2Baby 輕鬆寶貝</a></li>
+              <li><a href="https://easy2live.net/easy2ride/" target="_blank" rel="noopener">車伴 Easy2Ride</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">Easy2Delivery 易送</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="支援">
+            <h3>SUPPORT</h3>
+            <ul>
+              <li><a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a></li>
+              <li><a href="mailto:service@easy2live.net">service@easy2live.net</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="隱私權政策">
+            <h3>PRIVACY</h3>
+            <ul>
+              <li><a href="https://easy2ride.web.app/privacy" target="_blank" rel="noopener">車伴隱私權政策</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 EASY2LIVE STUDIO — TAIPEI, TW</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截圖放大檢視" hidden>
+      <button class="lb-backdrop" id="lbBackdrop" type="button" aria-label="關閉放大檢視"></button>
+      <button class="lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
+      <figure class="lb-fig">
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+    </div>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+
+        /* ---------- hero entrance ---------- */
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { document.body.classList.add("ready"); });
+        });
+
+        /* ---------- theme toggle ---------- */
+        var themeBtn = document.getElementById("themeBtn");
+        var themeLabel = document.getElementById("themeLabel");
+        function syncThemeBtn() {
+          var t = root.getAttribute("data-theme");
+          themeLabel.textContent = t === "dark" ? "DARK" : "LIGHT";
+          themeBtn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+        }
+        syncThemeBtn();
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.classList.add("theming");
+          root.setAttribute("data-theme", next);
+          root.style.colorScheme = next;
+          try { localStorage.setItem("e2l-anim-theme", next); } catch (e) {}
+          syncThemeBtn();
+          window.setTimeout(function () { root.classList.remove("theming"); }, 600);
+        });
+
+        /* ---------- scroll progress (transform only) ---------- */
+        var bar = document.getElementById("progressBar");
+        var ticking = false;
+        function paintProgress() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var p = max > 0 ? window.scrollY / max : 0;
+          bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+          ticking = false;
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(paintProgress); }
+        }, { passive: true });
+        paintProgress();
+
+        /* ---------- reveal on scroll ---------- */
+        var revealEls = document.querySelectorAll(".rv, .rv-l, .rv-r");
+        if (!reduced && "IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { threshold: 0.1, rootMargin: "0px 0px 30% 0px" });
+          revealEls.forEach(function (el) {
+            if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+              el.classList.add("armed");
+              io.observe(el);
+            } else {
+              el.classList.add("in");
+            }
+          });
+          window.setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.add("in"); });
+          }, 500);
+        } else {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        /* ---------- count-up stats ---------- */
+        function countUp(el) {
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          if (reduced) { el.textContent = target; return; }
+          var dur = 1100, t0 = null;
+          function step(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased);
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        var counters = document.querySelectorAll("[data-count]");
+        if (!reduced && "IntersectionObserver" in window) {
+          var cio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.setAttribute("data-done", "1"); countUp(en.target); cio.unobserve(en.target); }
+            });
+          }, { threshold: 0.5 });
+          /* Markup already shows the final values; countUp re-animates from
+             0 the moment a counter scrolls into view. */
+          counters.forEach(function (el) { cio.observe(el); });
+          /* fallback: a counter can never stay stuck at 0 */
+          window.setTimeout(function () {
+            counters.forEach(function (el) {
+              if (!el.getAttribute("data-done")) {
+                el.setAttribute("data-done", "1");
+                el.textContent = el.getAttribute("data-count");
+              }
+            });
+          }, 4000);
+        }
+
+        /* ---------- section index: smooth scroll + active state ---------- */
+        var idxBtns = document.querySelectorAll(".idx-btn");
+        idxBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = document.getElementById(btn.getAttribute("data-target"));
+            if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          });
+        });
+        var secSections = document.querySelectorAll(".sec[id]");
+        if ("IntersectionObserver" in window) {
+          var sio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                idxBtns.forEach(function (b) {
+                  b.classList.toggle("active", b.getAttribute("data-target") === en.target.id);
+                });
+              }
+            });
+          }, { rootMargin: "-40% 0px -55% 0px" });
+          secSections.forEach(function (s) { sio.observe(s); });
+        }
+
+        /* ---------- lightbox ---------- */
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lbImg");
+        var lbCap = document.getElementById("lbCap");
+        var lastFocus = null;
+        function openLb(btn) {
+          lastFocus = btn;
+          lbImg.src = btn.getAttribute("data-full");
+          lbImg.alt = btn.querySelector("img").alt;
+          lbCap.textContent = btn.getAttribute("data-cap");
+          lb.hidden = false;
+          document.body.style.overflow = "hidden";
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              lb.classList.add("open");
+              document.getElementById("lbClose").focus();
+            });
+          });
+        }
+        function closeLb() {
+          lb.classList.remove("open");
+          document.body.style.overflow = "";
+          window.setTimeout(function () {
+            lb.hidden = true;
+            lbImg.removeAttribute("src");
+            if (lastFocus) lastFocus.focus();
+          }, reduced ? 0 : 340);
+        }
+        document.querySelectorAll(".shot").forEach(function (btn) {
+          btn.addEventListener("click", function () { openLb(btn); });
+        });
+        document.getElementById("lbClose").addEventListener("click", closeLb);
+        document.getElementById("lbBackdrop").addEventListener("click", closeLb);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !lb.hidden) closeLb();
+        });
+      })();
+    </script>
+  </body>
 </html>
