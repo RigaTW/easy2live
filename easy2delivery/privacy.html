@@ -4,9 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>隱私權政策｜Easy2Delivery 易送 — easy2live</title>
     <meta name="description" content="Easy2Delivery 易送隱私權政策：我們收集哪些資訊、如何使用與保護，以及您的權利。生效日期：2026 年 2 月 16 日。" />
+    <link rel="canonical" href="https://easy2live.net/easy2delivery/privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="easy2live" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="隱私權政策｜Easy2Delivery 易送 — easy2live" />
+    <meta property="og:description" content="Easy2Delivery 易送隱私權政策：我們收集哪些資訊、如何使用與保護，以及您的權利。生效日期：2026 年 2 月 16 日。" />
+    <meta property="og:url" content="https://easy2live.net/easy2delivery/privacy.html" />
+    <meta property="og:image" content="https://easy2live.net/assets/og/easy2delivery.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       /* Theme before first paint: saved choice wins, default is the dark console. */
       (function () {
@@ -55,6 +68,8 @@
         --baby: #f0a6bd;
         --ride: #57d992;
         --deliv: #6db1ff;
+        --link: #a99bff;
+        --twtd: #ffc145;
         --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
         --spec-bg: #101820;
       }
@@ -77,6 +92,8 @@
         --baby: #b53c66;
         --ride: #0d7a3f;
         --deliv: #1a62b8;
+        --link: #5a43d6;
+        --twtd: #a05c00;
         --shadow: 0 18px 44px rgba(22, 26, 30, 0.14);
         --spec-bg: #eef3f6;
       }
@@ -397,6 +414,38 @@
         main { padding-top: 0; }
         body { background: #fff; color: #000; }
       }
+
+      /* ============ MOBILE MENU ============ */
+      .menu-btn {
+        display: none; align-items: center; gap: 8px;
+        min-height: 40px; padding: 8px 13px;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      }
+      .menu-btn .bars { display: inline-block; width: 14px; height: 10px; position: relative; }
+      .menu-btn .bars::before, .menu-btn .bars::after {
+        content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+        transition: transform 0.3s var(--ease-out), top 0.3s var(--ease-out);
+      }
+      .menu-btn .bars::before { top: 1px; }
+      .menu-btn .bars::after { top: 7px; }
+      .menu-btn[aria-expanded="true"] .bars::before { top: 4px; transform: rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { top: 4px; transform: rotate(-45deg); }
+      @media (max-width: 640px) {
+        .menu-btn { display: inline-flex; }
+        .theme-btn { margin-left: auto; }
+        .head-nav.open {
+          display: flex; position: fixed; top: var(--header-h); left: 0; right: 0;
+          flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+          background: var(--bg); border-bottom: 1px solid var(--line);
+          padding: 6px clamp(18px, 4vw, 44px) 14px;
+          box-shadow: var(--shadow);
+        }
+        .head-nav.open a { min-height: 50px; border-bottom: 1px solid var(--line-soft); font-size: 0.82rem; padding: 12px 4px; }
+        .head-nav.open a:last-child { border-bottom: none; }
+      }
+      .lightbox.wide .lb-fig img { max-width: min(94vw, 1280px); }
     </style>
   </head>
   <body>
@@ -404,18 +453,21 @@
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="https://easy2live.net/" target="_blank" rel="noopener" aria-label="easy2live 首頁">
+        <a class="brand" href="https://easy2live.net/" aria-label="easy2live 首頁">
           <span class="word">easy<b>2</b>live</span>
           <span class="tag">INDEPENDENT APP STUDIO</span>
         </a>
-        <nav class="head-nav" aria-label="主要導覽">
-          <a href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">EASY2DELIVERY</a>
+        <nav class="head-nav" id="siteNav" aria-label="主要導覽">
+          <a href="https://easy2live.net/easy2delivery/">EASY2DELIVERY</a>
           <a href="#sec-1">SECTIONS</a>
           <a href="#contact">CONTACT</a>
         </nav>
         <div class="sys" aria-hidden="true"><span class="lamp ok"></span>SYS.ONLINE</div>
         <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換深色與淺色主題">
           <span class="tdot" aria-hidden="true"></span><span id="themeLabel">DARK</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">
+          <span class="bars" aria-hidden="true"></span>MENU
         </button>
       </div>
     </header>
@@ -425,9 +477,9 @@
       <section class="doc-hero grid-bg">
         <div class="doc-wrap">
           <nav class="crumb h-in" style="--d:.02s" aria-label="麵包屑">
-            <a href="https://easy2live.net/" target="_blank" rel="noopener">EASY2LIVE</a>
+            <a href="https://easy2live.net/">EASY2LIVE</a>
             <span class="sep" aria-hidden="true">/</span>
-            <a href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">EASY2DELIVERY</a>
+            <a href="https://easy2live.net/easy2delivery/">EASY2DELIVERY</a>
             <span class="sep" aria-hidden="true">/</span>
             <span class="here" aria-current="page">PRIVACY</span>
           </nav>
@@ -528,7 +580,7 @@
         </section>
 
         <div class="back-row rv">
-          <a class="btn" href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener"><span class="arr">←</span> 回 Easy2Delivery 易送產品頁</a>
+          <a class="btn" href="https://easy2live.net/easy2delivery/"><span class="arr">←</span> 回 Easy2Delivery 易送產品頁</a>
         </div>
       </div>
 
@@ -540,8 +592,8 @@
               <h2>對隱私權政策有疑問？</h2>
               <p>權限撤銷、帳戶與資料刪除，或任何隱私相關問題，都可以寫信來。</p>
               <div class="support-row">
-                <a href="https://easy2live.net/easy2delivery/feedback.html" target="_blank" rel="noopener">易送意見回饋</a>
-                <a href="https://easy2live.net/easy2baby/#faq" target="_blank" rel="noopener">Easy2Baby 常見問題</a>
+                <a href="https://easy2live.net/easy2delivery/feedback.html">易送意見回饋</a>
+                <a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a>
                 <a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a>
               </div>
             </div>
@@ -562,17 +614,20 @@
           <nav aria-label="App 產品頁">
             <h3>APPS</h3>
             <ul>
-              <li><a href="https://easy2live.net/easy2baby/" target="_blank" rel="noopener">Easy2Baby 輕鬆寶貝</a></li>
-              <li><a href="https://easy2live.net/easy2ride/" target="_blank" rel="noopener">車伴 Easy2Ride</a></li>
-              <li><a href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">Easy2Delivery 易送</a></li>
+              <li><a href="https://easy2live.net/easy2baby/">Easy2Baby 輕鬆寶貝</a></li>
+              <li><a href="https://easy2live.net/easy2ride/">車伴 Easy2Ride</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/">Easy2Delivery 易送</a></li>
+              <li><a href="https://easy2live.net/easy2link/">Easy2Link 模擬器遠端</a></li>
+              <li><a href="https://easy2live.net/tw-tower-defender/">台灣公仔塔防</a></li>
+              <li><a href="https://easy2live.net/design/">空間設計作品集</a></li>
             </ul>
           </nav>
           <nav aria-label="支援">
             <h3>SUPPORT</h3>
             <ul>
-              <li><a href="https://easy2live.net/easy2baby/#faq" target="_blank" rel="noopener">Easy2Baby 常見問題</a></li>
+              <li><a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a></li>
               <li><a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a></li>
-              <li><a href="https://easy2live.net/easy2delivery/feedback.html" target="_blank" rel="noopener">易送意見回饋</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/feedback.html">易送意見回饋</a></li>
               <li><a href="mailto:service@easy2live.net">service@easy2live.net</a></li>
             </ul>
           </nav>
@@ -580,8 +635,8 @@
             <h3>PRIVACY</h3>
             <ul>
               <li><a href="https://rigatw.github.io/easy2baby-legal/" target="_blank" rel="noopener">Easy2Baby 隱私權政策</a></li>
-              <li><a href="https://easy2ride.web.app/privacy" target="_blank" rel="noopener">車伴隱私權政策</a></li>
-              <li><a href="https://easy2live.net/easy2delivery/privacy.html" target="_blank" rel="noopener">Easy2Delivery 隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2ride/privacy.html">車伴隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/privacy.html">Easy2Delivery 隱私權政策</a></li>
             </ul>
           </nav>
         </div>
@@ -679,6 +734,24 @@
           }, { rootMargin: "-40% 0px -55% 0px" });
           docSections.forEach(function (s) { sio.observe(s); });
         }
+      })();
+    </script>
+
+    <script>
+      /* 手機選單 */
+      (function () {
+        var btn = document.getElementById("menuBtn");
+        var nav = document.getElementById("siteNav");
+        if (!btn || !nav) return;
+        function setOpen(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
+        });
       })();
     </script>
   </body>

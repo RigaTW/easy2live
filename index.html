@@ -4,8 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>easy2live｜把生活的小麻煩，做成好用的 App</title>
+    <meta name="description" content="easy2live 是台灣的獨立 App 工作室：Easy2Baby 寶寶成長紀錄、車伴機車騎乘、易送外送路線規劃、Easy2Link 模擬器遠端，以及台灣公仔塔防遊戲。" />
+    <link rel="canonical" href="https://easy2live.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="easy2live" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="easy2live｜把生活的小麻煩，做成好用的 App" />
+    <meta property="og:description" content="easy2live 是台灣的獨立 App 工作室：Easy2Baby 寶寶成長紀錄、車伴機車騎乘、易送外送路線規劃、Easy2Link 模擬器遠端，以及台灣公仔塔防遊戲。" />
+    <meta property="og:url" content="https://easy2live.net/" />
+    <meta property="og:image" content="https://easy2live.net/assets/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       /* Theme before first paint: saved choice wins, default is the dark console. */
       (function () {
@@ -53,6 +67,8 @@
         --baby: #f0a6bd;
         --ride: #57d992;
         --deliv: #6db1ff;
+        --link: #a99bff;
+        --twtd: #ffc145;
         --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
         --spec-bg: #101820;
       }
@@ -75,6 +91,8 @@
         --baby: #b53c66;
         --ride: #0d7a3f;
         --deliv: #1a62b8;
+        --link: #5a43d6;
+        --twtd: #a05c00;
         --shadow: 0 18px 44px rgba(22, 26, 30, 0.14);
         --spec-bg: #eef3f6;
       }
@@ -415,6 +433,7 @@
       .more-link:hover { color: var(--accent-deep); }
 
       .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 22px); }
+      .shots.wide { grid-template-columns: 1fr; }
       .shot {
         margin: 0; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px;
         padding: 12px 12px 0; text-align: left; width: 100%;
@@ -585,6 +604,38 @@
         .rv.armed, .rv-l.armed, .rv-r.armed, .h-in { opacity: 1 !important; transform: none !important; }
         .spec-stage img { animation: none; }
       }
+
+      /* ============ MOBILE MENU ============ */
+      .menu-btn {
+        display: none; align-items: center; gap: 8px;
+        min-height: 40px; padding: 8px 13px;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      }
+      .menu-btn .bars { display: inline-block; width: 14px; height: 10px; position: relative; }
+      .menu-btn .bars::before, .menu-btn .bars::after {
+        content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+        transition: transform 0.3s var(--ease-out), top 0.3s var(--ease-out);
+      }
+      .menu-btn .bars::before { top: 1px; }
+      .menu-btn .bars::after { top: 7px; }
+      .menu-btn[aria-expanded="true"] .bars::before { top: 4px; transform: rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { top: 4px; transform: rotate(-45deg); }
+      @media (max-width: 640px) {
+        .menu-btn { display: inline-flex; }
+        .theme-btn { margin-left: auto; }
+        .head-nav.open {
+          display: flex; position: fixed; top: var(--header-h); left: 0; right: 0;
+          flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+          background: var(--bg); border-bottom: 1px solid var(--line);
+          padding: 6px clamp(18px, 4vw, 44px) 14px;
+          box-shadow: var(--shadow);
+        }
+        .head-nav.open a { min-height: 50px; border-bottom: 1px solid var(--line-soft); font-size: 0.82rem; padding: 12px 4px; }
+        .head-nav.open a:last-child { border-bottom: none; }
+      }
+      .lightbox.wide .lb-fig img { max-width: min(94vw, 1280px); }
     </style>
   </head>
   <body>
@@ -596,7 +647,7 @@
           <span class="word">easy<b>2</b>live</span>
           <span class="tag">INDEPENDENT APP STUDIO</span>
         </a>
-        <nav class="head-nav" aria-label="主要導覽">
+        <nav class="head-nav" id="siteNav" aria-label="主要導覽">
           <a href="#mod-baby">APPS</a>
           <a href="#designer">DESIGNER</a>
           <a href="#contact">CONTACT</a>
@@ -604,6 +655,9 @@
         <div class="sys" aria-hidden="true"><span class="lamp ok"></span>SYS.ONLINE</div>
         <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換深色與淺色主題">
           <span class="tdot" aria-hidden="true"></span><span id="themeLabel">DARK</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">
+          <span class="bars" aria-hidden="true"></span>MENU
         </button>
       </div>
     </header>
@@ -620,7 +674,7 @@
             </div>
             <h1 class="hero-title h-in" style="--d:.16s">把生活的小麻煩，<br />做成好用的<span class="keep"><span class="hl"> App</span><span class="period" aria-hidden="true"></span><span class="vh">。</span></span></h1>
             <p class="hero-sub h-in" style="--d:.3s">
-              easy2live 是台灣的獨立 App 工作室。記錄寶寶成長、照顧愛車和一起騎車、規劃外送路線：每一個 App 都從自己的日常出發。
+              easy2live 是台灣的獨立 App 工作室。記錄寶寶成長、照顧愛車和一起騎車、規劃外送路線，也做遠端顧模擬器的工具和台灣公仔塔防遊戲：每一個作品都從自己的日常出發。
             </p>
             <div class="hero-cta h-in" style="--d:.44s">
               <a class="btn primary" href="#mod-baby">看所有 App <span class="arr">→</span></a>
@@ -630,6 +684,8 @@
               <a class="chip" href="#mod-baby"><span class="lamp ok"></span><b>Easy2Baby</b><span class="st">iOS・Android 已上架</span></a>
               <a class="chip" href="#mod-ride"><span class="lamp warn"></span><b>車伴</b><span class="st">封閉測試中</span></a>
               <a class="chip" href="#mod-delivery"><span class="lamp ok"></span><b>Easy2Delivery</b><span class="st">Android 已上架</span></a>
+              <a class="chip" href="#mod-link"><span class="lamp ok"></span><b>Easy2Link</b><span class="st">免費開源</span></a>
+              <a class="chip" href="#mod-twtd"><span class="lamp warn"></span><b>公仔塔防</b><span class="st">測試中</span></a>
             </div>
           </div>
 
@@ -651,8 +707,8 @@
       <!-- ================= STATS ================= -->
       <section class="stats" aria-label="工作室數據">
         <div class="wrap">
-          <div class="stat rv"><div class="num"><span data-count="3">0</span><span class="unit">款</span></div><div class="lab">APPS<b>三款 App，各解一個日常麻煩</b></div></div>
-          <div class="stat rv" style="--d:.08s"><div class="num"><span data-count="2">0</span><span class="unit">個平台</span></div><div class="lab">PLATFORMS<b>iOS 與 Android 雙平台</b></div></div>
+          <div class="stat rv"><div class="num"><span data-count="5">0</span><span class="unit">款</span></div><div class="lab">APPS<b>生活工具、遠端工具和一款遊戲</b></div></div>
+          <div class="stat rv" style="--d:.08s"><div class="num"><span data-count="4">0</span><span class="unit">個平台</span></div><div class="lab">PLATFORMS<b>iOS・Android・Windows・網頁</b></div></div>
           <div class="stat rv" style="--d:.16s"><div class="num"><span data-count="46">0</span><span class="unit">張</span></div><div class="lab">DESIGN WORKS<b>室內設計作品（官網作品集）</b></div></div>
           <div class="stat rv" style="--d:.24s"><div class="num"><span data-count="1">0</span><span class="unit">位</span></div><div class="lab">DESIGNER-DAD<b>設計師爸爸，獨立開發</b></div></div>
         </div>
@@ -665,6 +721,8 @@
           <button class="idx-btn" type="button" data-target="mod-baby" style="--mc:var(--baby)"><span class="no">MOD.01</span>Easy2Baby<span class="lamp ok"></span></button>
           <button class="idx-btn" type="button" data-target="mod-ride" style="--mc:var(--ride)"><span class="no">MOD.02</span>車伴 Easy2Ride<span class="lamp warn"></span></button>
           <button class="idx-btn" type="button" data-target="mod-delivery" style="--mc:var(--deliv)"><span class="no">MOD.03</span>Easy2Delivery<span class="lamp ok"></span></button>
+          <button class="idx-btn" type="button" data-target="mod-link" style="--mc:var(--link)"><span class="no">MOD.04</span>Easy2Link<span class="lamp ok"></span></button>
+          <button class="idx-btn" type="button" data-target="mod-twtd" style="--mc:var(--twtd)"><span class="no">MOD.05</span>公仔塔防<span class="lamp warn"></span></button>
         </div>
       </nav>
 
@@ -692,7 +750,7 @@
                 <a class="store-btn" href="https://apps.apple.com/tw/app/easy2baby/id6760773878" target="_blank" rel="noopener"><span><span class="plat">iOS — APP STORE</span><span class="name">下載 Easy2Baby</span></span><span class="arr">↗</span></a>
                 <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.easy2live.easy2baby" target="_blank" rel="noopener"><span><span class="plat">ANDROID — GOOGLE PLAY</span><span class="name">下載 Easy2Baby</span></span><span class="arr">↗</span></a>
               </div>
-              <a class="more-link" href="https://easy2live.net/easy2baby/" target="_blank" rel="noopener">→ 了解 Easy2Baby 完整介紹</a>
+              <a class="more-link" href="https://easy2live.net/easy2baby/">→ 了解 Easy2Baby 完整介紹</a>
             </div>
             <div class="shots rv-r">
               <button class="shot" type="button" data-full="assets/easy2baby-1.webp" data-cap="FIG. 01-A — 今日入口：相簿、年齡、飲食尿布睡眠健康">
@@ -731,7 +789,7 @@
                 <a class="store-btn" href="https://testflight.apple.com/join/gu1pxYQd" target="_blank" rel="noopener"><span><span class="plat">iOS — TESTFLIGHT</span><span class="name">加入 iPhone 封閉測試</span></span><span class="arr">↗</span></a>
                 <a class="store-btn" href="https://play.google.com/apps/testing/com.easy2.easy2ride" target="_blank" rel="noopener"><span><span class="plat">ANDROID — GOOGLE PLAY</span><span class="name">加入 Android 封閉測試</span></span><span class="arr">↗</span></a>
               </div>
-              <a class="more-link" href="https://easy2live.net/easy2ride/" target="_blank" rel="noopener">→ 了解車伴完整介紹</a>
+              <a class="more-link" href="https://easy2live.net/easy2ride/">→ 了解車伴完整介紹</a>
             </div>
             <div class="shots rv-l">
               <button class="shot" type="button" data-full="assets/easy2ride-garage.webp" data-cap="FIG. 02-A — 車庫：下次換機油還剩多少、其他保養項目">
@@ -769,7 +827,7 @@
               <div class="store-row">
                 <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.rigataiwan.easy2delivery" target="_blank" rel="noopener"><span><span class="plat">ANDROID — GOOGLE PLAY</span><span class="name">下載 Easy2Delivery</span></span><span class="arr">↗</span></a>
               </div>
-              <a class="more-link" href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">→ 了解易送完整介紹</a>
+              <a class="more-link" href="https://easy2live.net/easy2delivery/">→ 了解易送完整介紹</a>
             </div>
             <div class="shots rv-r">
               <button class="shot" type="button" data-full="assets/easy2delivery-hero.webp" data-cap="FIG. 03-A — 路線地圖：多個配送點一次排好">
@@ -779,6 +837,79 @@
               <button class="shot" type="button" data-full="assets/easy2delivery-list.webp" data-cap="FIG. 03-B — 路徑清單：順序可拖曳調整">
                 <img src="assets/easy2delivery-list.webp" alt="Easy2Delivery 畫面：路徑清單，配送順序可拖曳調整" width="600" height="1300" loading="lazy" />
                 <figcaption><span>FIG. 03-B 路徑清單</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MOD.04 LINK ================= -->
+      <section class="mod flip" id="mod-link" style="--mc:var(--link)">
+        <div class="wrap">
+          <div class="mod-head rv">
+            <div class="mod-no">04</div>
+            <div class="mod-title">
+              <img class="icon" src="assets/easy2link-icon.webp" alt="Easy2Link App 圖示" width="256" height="256" />
+              <h2>Easy2Link<span class="en">EASY2LINK — EMULATOR REMOTE</span></h2>
+            </div>
+            <div class="mod-status"><span class="lamp ok"></span>LIVE — 免費・開源</div>
+          </div>
+          <p class="mod-tag rv">人在外面，<span class="u">也看得到家裡的模擬器</span>。</p>
+          <div class="mod-grid">
+            <div class="rv-r">
+              <div class="spec-table">
+                <div class="spec-row"><span class="k">F.01</span><span class="v">手機遠端看、操作雷電和 MuMu 模擬器<small>點對點直連，不用架伺服器，在外面也能連</small></span></div>
+                <div class="spec-row"><span class="k">F.02</span><span class="v">掛機斷線、角色死亡、畫面卡住通知手機<small>只讀取畫面，不替你操作遊戲</small></span></div>
+                <div class="spec-row"><span class="k">F.03</span><span class="v">家裡每台電腦、每個模擬器都在同一個清單<small>也能遠端操作整台電腦的螢幕</small></span></div>
+              </div>
+              <div class="store-row">
+                <a class="store-btn" href="https://github.com/RigaTW/Easy2Link/releases/latest" target="_blank" rel="noopener"><span><span class="plat">WINDOWS・ANDROID・LINUX — GITHUB</span><span class="name">免費下載 Easy2Link</span></span><span class="arr">↗</span></a>
+              </div>
+              <a class="more-link" href="https://easy2live.net/easy2link/">→ 了解 Easy2Link 完整介紹</a>
+            </div>
+            <div class="shots wide rv-l">
+              <button class="shot" type="button" data-wide data-full="easy2link/assets/easy2link-console.webp" data-cap="FIG. 04-A — 控制台：同一個群組裡所有電腦的模擬器">
+                <img src="easy2link/assets/easy2link-console.webp" alt="Easy2Link 畫面：控制台，列出同一個群組裡所有電腦的模擬器" width="1600" height="950" loading="lazy" />
+                <figcaption><span>FIG. 04-A 控制台</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+              </button>
+              <button class="shot" type="button" data-wide data-full="easy2link/assets/easy2link-monitor.webp" data-cap="FIG. 04-B — 掛機監控：畫面卡住、斷線、角色死亡時通知手機">
+                <img src="easy2link/assets/easy2link-monitor.webp" alt="Easy2Link 畫面：掛機監控設定" width="1600" height="950" loading="lazy" />
+                <figcaption><span>FIG. 04-B 掛機監控</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MOD.05 TWTD ================= -->
+      <section class="mod" id="mod-twtd" style="--mc:var(--twtd)">
+        <div class="wrap">
+          <div class="mod-head rv">
+            <div class="mod-no">05</div>
+            <div class="mod-title">
+              <img class="icon" src="assets/twtd-icon.webp" alt="台灣公仔塔防 App 圖示" width="256" height="256" />
+              <h2>台灣公仔塔防<span class="en">TAIWANTOWERDEFENDER — GAME</span></h2>
+            </div>
+            <div class="mod-status"><span class="lamp warn"></span>BETA — 測試中</div>
+          </div>
+          <p class="mod-tag rv">用台灣公仔，<span class="u">守住台北地標</span>。</p>
+          <div class="mod-grid">
+            <div class="rv-l">
+              <div class="spec-table">
+                <div class="spec-row"><span class="k">F.01</span><span class="v">台北 28 個真實地標，分成 8 個區域<small>從北門、西門町、台北 101 到陽明山</small></span></div>
+                <div class="spec-row"><span class="k">F.02</span><span class="v">15 隻台灣公仔，過關就送<small>珍奶、黑熊、臭豆腐、鳳梨酥，不用抽卡</small></span></div>
+                <div class="spec-row"><span class="k">F.03</span><span class="v">完全免費，沒有內購、廣告、訂閱<small>魔王是颱風，地圖還有晝夜與天氣變化</small></span></div>
+              </div>
+              <a class="more-link" style="margin-top:22px" href="https://easy2live.net/tw-tower-defender/">→ 了解台灣公仔塔防完整介紹</a>
+            </div>
+            <div class="shots rv-r">
+              <button class="shot" type="button" data-full="tw-tower-defender/assets/twtd-battle.webp" data-cap="FIG. 05-A — 對戰：公仔守在路邊，擋下沿路前進的敵人">
+                <img src="tw-tower-defender/assets/twtd-battle.webp" alt="台灣公仔塔防畫面：對戰" width="600" height="1300" loading="lazy" />
+                <figcaption><span>FIG. 05-A 對戰</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+              </button>
+              <button class="shot" type="button" data-full="tw-tower-defender/assets/twtd-dex.webp" data-cap="FIG. 05-D — 公仔圖鑑：還沒取得的公仔是剪影">
+                <img src="tw-tower-defender/assets/twtd-dex.webp" alt="台灣公仔塔防畫面：公仔圖鑑" width="600" height="1300" loading="lazy" />
+                <figcaption><span>FIG. 05-D 公仔圖鑑</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
               </button>
             </div>
           </div>
@@ -804,7 +935,7 @@
               <figcaption><span>WORK 03 — DETAIL</span><span>PORTFOLIO</span></figcaption>
             </figure>
           </div>
-          <a class="more-link rv" href="https://easy2live.net/design/" target="_blank" rel="noopener">→ 看室內設計作品集（46 張作品）</a>
+          <a class="more-link rv" href="https://easy2live.net/design/">→ 看室內設計作品集（46 張作品）</a>
         </div>
       </section>
 
@@ -816,9 +947,10 @@
               <h2>有問題或想合作？</h2>
               <p>App 使用問題、功能建議、設計委託，都可以寫信來。</p>
               <div class="support-row">
-                <a href="https://easy2live.net/easy2baby/#faq" target="_blank" rel="noopener">Easy2Baby 常見問題</a>
+                <a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a>
                 <a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a>
-                <a href="https://easy2live.net/easy2delivery/feedback.html" target="_blank" rel="noopener">Easy2Delivery 意見回饋</a>
+                <a href="https://easy2live.net/easy2delivery/feedback.html">Easy2Delivery 意見回饋</a>
+                <a href="https://github.com/RigaTW/Easy2Link/issues" target="_blank" rel="noopener">Easy2Link 問題回報</a>
               </div>
             </div>
             <a class="mail-link" href="mailto:service@easy2live.net">service@easy2live.net <span aria-hidden="true">✉</span></a>
@@ -838,17 +970,20 @@
           <nav aria-label="App 產品頁">
             <h3>APPS</h3>
             <ul>
-              <li><a href="https://easy2live.net/easy2baby/" target="_blank" rel="noopener">Easy2Baby 輕鬆寶貝</a></li>
-              <li><a href="https://easy2live.net/easy2ride/" target="_blank" rel="noopener">車伴 Easy2Ride</a></li>
-              <li><a href="https://easy2live.net/easy2delivery/" target="_blank" rel="noopener">Easy2Delivery 易送</a></li>
+              <li><a href="https://easy2live.net/easy2baby/">Easy2Baby 輕鬆寶貝</a></li>
+              <li><a href="https://easy2live.net/easy2ride/">車伴 Easy2Ride</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/">Easy2Delivery 易送</a></li>
+              <li><a href="https://easy2live.net/easy2link/">Easy2Link 模擬器遠端</a></li>
+              <li><a href="https://easy2live.net/tw-tower-defender/">台灣公仔塔防</a></li>
+              <li><a href="https://easy2live.net/design/">空間設計作品集</a></li>
             </ul>
           </nav>
           <nav aria-label="支援">
             <h3>SUPPORT</h3>
             <ul>
-              <li><a href="https://easy2live.net/easy2baby/#faq" target="_blank" rel="noopener">Easy2Baby 常見問題</a></li>
+              <li><a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a></li>
               <li><a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a></li>
-              <li><a href="https://easy2live.net/easy2delivery/feedback.html" target="_blank" rel="noopener">易送意見回饋</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/feedback.html">易送意見回饋</a></li>
               <li><a href="mailto:service@easy2live.net">service@easy2live.net</a></li>
             </ul>
           </nav>
@@ -856,8 +991,8 @@
             <h3>PRIVACY</h3>
             <ul>
               <li><a href="https://rigatw.github.io/easy2baby-legal/" target="_blank" rel="noopener">Easy2Baby 隱私權政策</a></li>
-              <li><a href="https://easy2live.net/easy2ride/privacy.html" target="_blank" rel="noopener">車伴隱私權政策</a></li>
-              <li><a href="https://easy2live.net/easy2delivery/privacy.html" target="_blank" rel="noopener">Easy2Delivery 隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2ride/privacy.html">車伴隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/privacy.html">Easy2Delivery 隱私權政策</a></li>
             </ul>
           </nav>
         </div>
@@ -1003,6 +1138,7 @@
           lbImg.src = btn.getAttribute("data-full");
           lbImg.alt = btn.querySelector("img").alt;
           lbCap.textContent = btn.getAttribute("data-cap");
+          lb.classList.toggle("wide", btn.hasAttribute("data-wide"));
           lb.hidden = false;
           document.body.style.overflow = "hidden";
           requestAnimationFrame(function () {
@@ -1028,6 +1164,24 @@
         document.getElementById("lbBackdrop").addEventListener("click", closeLb);
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !lb.hidden) closeLb();
+        });
+      })();
+    </script>
+
+    <script>
+      /* 手機選單 */
+      (function () {
+        var btn = document.getElementById("menuBtn");
+        var nav = document.getElementById("siteNav");
+        if (!btn || !nav) return;
+        function setOpen(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
         });
       })();
     </script>

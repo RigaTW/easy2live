@@ -4,8 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Easy2Baby 輕鬆寶貝｜寶寶成長紀錄 App — easy2live</title>
+    <meta name="description" content="Easy2Baby 輕鬆寶貝：單手記錄餵食、睡眠、換尿布，身高體重生長曲線、餵藥鬧鐘，一人訂閱全家共享成長相簿。iOS、Android 都已上架。" />
+    <link rel="canonical" href="https://easy2live.net/easy2baby/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="easy2live" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="Easy2Baby 輕鬆寶貝｜寶寶成長紀錄 App — easy2live" />
+    <meta property="og:description" content="Easy2Baby 輕鬆寶貝：單手記錄餵食、睡眠、換尿布，身高體重生長曲線、餵藥鬧鐘，一人訂閱全家共享成長相簿。iOS、Android 都已上架。" />
+    <meta property="og:url" content="https://easy2live.net/easy2baby/" />
+    <meta property="og:image" content="https://easy2live.net/assets/og/easy2baby.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -41,6 +55,8 @@
         --baby: #f0a6bd;
         --ride: #57d992;
         --deliv: #6db1ff;
+        --link: #a99bff;
+        --twtd: #ffc145;
         --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
         --spec-bg: #101820;
       }
@@ -63,6 +79,8 @@
         --baby: #b53c66;
         --ride: #0d7a3f;
         --deliv: #1a62b8;
+        --link: #5a43d6;
+        --twtd: #a05c00;
         --shadow: 0 18px 44px rgba(22, 26, 30, 0.14);
         --spec-bg: #eef3f6;
       }
@@ -458,6 +476,57 @@
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         .h-in { opacity: 1 !important; transform: none !important; }
       }
+      footer { border-top: 1px solid var(--line); background: var(--bg-2); }
+      footer .wrap { padding-top: 44px; padding-bottom: 30px; }
+      .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; }
+      .foot-grid h3 { margin: 0 0 14px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.2em; color: var(--ink-3); font-weight: 500; }
+      .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .foot-grid a {
+        color: var(--ink-2); text-decoration: none; font-size: 0.92rem;
+        display: inline-flex; align-items: center; min-height: 36px; padding: 4px 0;
+        transition: color 0.25s ease, transform 0.25s var(--ease-out);
+      }
+      .foot-grid a:hover { color: var(--ink); transform: translateX(3px); }
+      .foot-brand .word { font-weight: 900; font-size: 1.25rem; }
+      .foot-brand .word b { color: var(--accent); }
+      .foot-brand p { margin: 8px 0 0; color: var(--ink-3); font-size: 0.86rem; max-width: 24em; }
+      .foot-base {
+        margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+        display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--ink-3);
+      }
+
+      /* ============ MOBILE MENU ============ */
+      .menu-btn {
+        display: none; align-items: center; gap: 8px;
+        min-height: 40px; padding: 8px 13px;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      }
+      .menu-btn .bars { display: inline-block; width: 14px; height: 10px; position: relative; }
+      .menu-btn .bars::before, .menu-btn .bars::after {
+        content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+        transition: transform 0.3s var(--ease-out), top 0.3s var(--ease-out);
+      }
+      .menu-btn .bars::before { top: 1px; }
+      .menu-btn .bars::after { top: 7px; }
+      .menu-btn[aria-expanded="true"] .bars::before { top: 4px; transform: rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { top: 4px; transform: rotate(-45deg); }
+      @media (max-width: 640px) {
+        .menu-btn { display: inline-flex; }
+        .theme-btn { margin-left: auto; }
+        .head-nav.open {
+          display: flex; position: fixed; top: var(--header-h); left: 0; right: 0;
+          flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+          background: var(--bg); border-bottom: 1px solid var(--line);
+          padding: 6px clamp(18px, 4vw, 44px) 14px;
+          box-shadow: var(--shadow);
+        }
+        .head-nav.open a { min-height: 50px; border-bottom: 1px solid var(--line-soft); font-size: 0.82rem; padding: 12px 4px; }
+        .head-nav.open a:last-child { border-bottom: none; }
+      }
+      .lightbox.wide .lb-fig img { max-width: min(94vw, 1280px); }
     </style>
   </head>
   <body>
@@ -465,11 +534,11 @@
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="https://easy2live.net/" target="_blank" rel="noopener">
+        <a class="brand" href="https://easy2live.net/">
           <span class="word">easy<b>2</b>live</span>
           <span class="tag">INDEPENDENT APP STUDIO</span>
         </a>
-        <nav class="head-nav" aria-label="Easy2Baby 頁面章節">
+        <nav class="head-nav" id="siteNav" aria-label="Easy2Baby 頁面章節">
           <a href="#baby">功能</a>
           <a href="#baby-interface">介面</a>
           <a href="#baby-plans">方案</a>
@@ -478,6 +547,9 @@
         <span class="sys"><span class="lamp ok"></span>SYS.ONLINE</span>
         <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深色／淺色主題">
           <span class="tdot" aria-hidden="true"></span><span id="themeLabel">DARK</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">
+          <span class="bars" aria-hidden="true"></span>MENU
         </button>
       </div>
     </header>
@@ -592,11 +664,11 @@
           <div class="sub rv" id="baby-demo">
             <div class="sub-head"><span class="sec">SEC. 02 — DEMO</span><h3>看它怎麼用</h3></div>
             <div class="video-row">
-              <a class="video-card" href="https://easy2live.net/assets/video/easy2baby-demo.mp4" target="_blank" rel="noopener">
+              <a class="video-card" href="https://easy2live.net/assets/video/easy2baby-demo.mp4">
                 <span class="play">▶</span>
                 <span><b>實際操作看看</b><span>時光軸、每月一鍵回顧、餵奶尿布紀錄、WHO 成長曲線，在手機上實際操作一遍。</span><span class="fmt">VIDEO — MP4 ↗</span></span>
               </a>
-              <a class="video-card" href="https://easy2live.net/assets/video/easy2baby-promo.mp4" target="_blank" rel="noopener">
+              <a class="video-card" href="https://easy2live.net/assets/video/easy2baby-promo.mp4">
                 <span class="play">▶</span>
                 <span><b>30 秒認識輕鬆寶貝</b><span>照片依月齡排好、每個第一次、選好角色用一組碼邀請家人加入。</span><span class="fmt">VIDEO — MP4 ↗</span></span>
               </a>
@@ -662,17 +734,48 @@
 
       </main>
 
-    <footer class="site-foot">
+    <!-- ================= FOOTER ================= -->
+    <footer>
       <div class="wrap">
-        <span class="fbrand">easy<b>2</b>live</span>
-        <nav aria-label="頁尾連結">
-          <a href="https://easy2live.net/" target="_blank" rel="noopener">easy2live 首頁</a>
-          <a href="https://apps.apple.com/tw/app/easy2baby/id6760773878" target="_blank" rel="noopener">App Store 下載</a>
-          <a href="https://play.google.com/store/apps/details?id=com.easy2live.easy2baby" target="_blank" rel="noopener">Google Play 下載</a>
-          <a href="https://rigatw.github.io/easy2baby-legal/" target="_blank" rel="noopener">隱私權政策與條款</a>
-          <a href="mailto:service@easy2live.net">service@easy2live.net</a>
-        </nav>
-        <div class="copy">EASY2LIVE — INDEPENDENT APP STUDIO, TAIPEI, TAIWAN</div>
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <span class="word">easy<b>2</b>live</span>
+            <p>把生活的小麻煩，做成好用的 App。台灣獨立 App 工作室。</p>
+          </div>
+          <nav aria-label="App 產品頁">
+            <h3>APPS</h3>
+            <ul>
+              <li><a href="https://easy2live.net/easy2baby/">Easy2Baby 輕鬆寶貝</a></li>
+              <li><a href="https://easy2live.net/easy2ride/">車伴 Easy2Ride</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/">Easy2Delivery 易送</a></li>
+              <li><a href="https://easy2live.net/easy2link/">Easy2Link 模擬器遠端</a></li>
+              <li><a href="https://easy2live.net/tw-tower-defender/">台灣公仔塔防</a></li>
+              <li><a href="https://easy2live.net/design/">空間設計作品集</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="支援">
+            <h3>SUPPORT</h3>
+            <ul>
+              <li><a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a></li>
+              <li><a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/feedback.html">易送意見回饋</a></li>
+              <li><a href="https://github.com/RigaTW/Easy2Link/issues" target="_blank" rel="noopener">Easy2Link 問題回報</a></li>
+              <li><a href="mailto:service@easy2live.net">service@easy2live.net</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="隱私權政策">
+            <h3>PRIVACY</h3>
+            <ul>
+              <li><a href="https://rigatw.github.io/easy2baby-legal/" target="_blank" rel="noopener">Easy2Baby 隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2ride/privacy.html">車伴隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/privacy.html">Easy2Delivery 隱私權政策</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 EASY2LIVE STUDIO — TAIPEI, TW</span>
+          <span>MOD.01 EASY2BABY — ANIMATED EDITION</span>
+        </div>
       </div>
     </footer>
 
@@ -805,6 +908,24 @@
         lb.addEventListener("click", function (ev) { if (ev.target === lb) closeLb(); });
         document.addEventListener("keydown", function (ev) {
           if (ev.key === "Escape" && lb.classList.contains("open")) closeLb();
+        });
+      })();
+    </script>
+
+    <script>
+      /* 手機選單 */
+      (function () {
+        var btn = document.getElementById("menuBtn");
+        var nav = document.getElementById("siteNav");
+        if (!btn || !nav) return;
+        function setOpen(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
         });
       })();
     </script>

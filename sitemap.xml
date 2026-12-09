@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://easy2live.net/</loc></url>
-  <url><loc>https://easy2live.net/easy2baby/</loc></url>
-  <url><loc>https://easy2live.net/easy2ride/</loc></url>
-  <url><loc>https://easy2live.net/easy2ride/beta/</loc></url>
-  <url><loc>https://easy2live.net/easy2delivery/</loc></url>
-  <url><loc>https://easy2live.net/easy2delivery/privacy.html</loc></url>
-  <url><loc>https://easy2live.net/easy2delivery/feedback.html</loc></url>
-  <url><loc>https://easy2live.net/design/</loc></url>
+  <url><loc>https://easy2live.net/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2baby/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2ride/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2ride/beta/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2ride/privacy.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2delivery/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2delivery/privacy.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2delivery/feedback.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/easy2link/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/tw-tower-defender/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://easy2live.net/design/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

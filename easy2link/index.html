@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Easy2Link｜手機遠端操作模擬器、掛機斷線通知 — easy2live</title>
+    <meta name="description" content="Easy2Link：用手機或另一台電腦遠端看、操作家裡的雷電、MuMu 模擬器，掛機時斷線、角色死亡、畫面卡住會通知手機。點對點連線、不需要伺服器，免費開源。" />
+    <link rel="canonical" href="https://easy2live.net/easy2link/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="easy2live" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="Easy2Link｜手機遠端操作模擬器、掛機斷線通知 — easy2live" />
+    <meta property="og:description" content="Easy2Link：用手機或另一台電腦遠端看、操作家裡的雷電、MuMu 模擬器，掛機時斷線、角色死亡、畫面卡住會通知手機。點對點連線、不需要伺服器，免費開源。" />
+    <meta property="og:url" content="https://easy2live.net/easy2link/" />
+    <meta property="og:image" content="https://easy2live.net/assets/og/easy2link.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      /* Theme before first paint: saved choice wins, default is the dark console. */
+      (function () {
+        var t = "dark";
+        try {
+          var saved = localStorage.getItem("e2l-anim-theme");
+          if (saved === "light" || saved === "dark") t = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============ TOKENS ============ */
+      :root {
+        --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        --font-mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+        --header-h: 64px;
+        --maxw: 1240px;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-pop: cubic-bezier(0.34, 1.3, 0.64, 1);
+        --mc: var(--link);
+      }
+      [data-theme="dark"] {
+        --bg: #0d1013;
+        --bg-2: #11151a;
+        --panel: #141920;
+        --panel-2: #171d26;
+        --ink: #eef1f0;
+        --ink-2: #b8c1bb;
+        --ink-3: #8f9a94;
+        --line: rgba(238, 241, 240, 0.16);
+        --line-soft: rgba(238, 241, 240, 0.08);
+        --grid: rgba(238, 241, 240, 0.045);
+        --accent: #ff6a2b;
+        --accent-deep: #ff6a2b;
+        --accent-ink: #14100c;
+        --ok: #3ddc84;
+        --warn: #ffb02e;
+        --baby: #f0a6bd;
+        --ride: #57d992;
+        --deliv: #6db1ff;
+        --link: #a99bff;
+        --twtd: #ffc145;
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        --spec-bg: #101820;
+      }
+      [data-theme="light"] {
+        --bg: #f2f3f0;
+        --bg-2: #eceee9;
+        --panel: #ffffff;
+        --panel-2: #f7f8f5;
+        --ink: #161a1e;
+        --ink-2: #3e4942;
+        --ink-3: #5d6861;
+        --line: rgba(22, 26, 30, 0.2);
+        --line-soft: rgba(22, 26, 30, 0.1);
+        --grid: rgba(22, 26, 30, 0.055);
+        --accent: #ff6a2b;
+        --accent-deep: #c24308;
+        --accent-ink: #ffffff;
+        --ok: #0d9d58;
+        --warn: #c07f00;
+        --baby: #b53c66;
+        --ride: #0d7a3f;
+        --deliv: #1a62b8;
+        --link: #5a43d6;
+        --twtd: #a05c00;
+        --shadow: 0 18px 44px rgba(22, 26, 30, 0.14);
+        --spec-bg: #eef3f6;
+      }
+
+      /* ============ BASE ============ */
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      html.theming body,
+      html.theming .site-header,
+      html.theming .indexbar,
+      html.theming .mod,
+      html.theming .shot,
+      html.theming .route-panel,
+      html.theming .stat,
+      html.theming .btn,
+      html.theming .chip,
+      html.theming .contact-panel,
+      html.theming .plan-panel,
+      html.theming .other-card {
+        transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      button { font-family: inherit; cursor: pointer; }
+      ::selection { background: var(--accent); color: var(--accent-ink); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb { background: var(--ink-3); border-radius: 5px; border: 2px solid var(--bg); }
+
+      .mono { font-family: var(--font-mono); }
+      .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+      .grid-bg {
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
+
+      /* ============ SCROLL PROGRESS ============ */
+      .progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 90; pointer-events: none; background: transparent; }
+      .progress > i { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+      /* ============ HEADER ============ */
+      .site-header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+        height: var(--header-h);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(1.25);
+        backdrop-filter: blur(14px) saturate(1.25);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-header .wrap { height: 100%; display: flex; align-items: center; gap: 20px; }
+      .brand { display: flex; gap: 12px; text-decoration: none; min-height: 44px; align-items: center; }
+      .brand .word { font-weight: 900; font-size: 1.3rem; letter-spacing: 0.01em; }
+      .brand .word b { color: var(--accent); font-weight: 900; }
+      .brand .tag { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--ink-3); }
+      .head-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .head-nav a {
+        font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em;
+        color: var(--ink-2); text-decoration: none;
+        padding: 10px 12px; min-height: 40px; display: inline-flex; align-items: center;
+        transition: color 0.25s ease;
+      }
+      .head-nav a:hover { color: var(--ink); }
+      .sys { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--ink-2); }
+      .theme-btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 40px; padding: 8px 14px;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+        transition: transform 0.3s var(--ease-pop), border-color 0.3s ease;
+      }
+      .theme-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+      .theme-btn:active { transform: scale(0.96); }
+      .theme-btn .tdot {
+        width: 12px; height: 12px; border-radius: 50%;
+        border: 1px solid var(--line);
+        background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+        transition: transform 0.5s var(--ease-out);
+      }
+      [data-theme="light"] .theme-btn .tdot { transform: rotate(180deg); }
+
+      .lamp { position: relative; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .lamp::after {
+        content: ""; position: absolute; inset: -4px; border-radius: 50%;
+        border: 1px solid currentColor; opacity: 0;
+        animation: halo 2.6s ease-out infinite;
+      }
+      .lamp.ok { background: var(--ok); color: var(--ok); }
+      .lamp.warn { background: var(--warn); color: var(--warn); }
+      @keyframes halo {
+        0% { transform: scale(0.45); opacity: 0.7; }
+        70% { transform: scale(1.15); opacity: 0; }
+        100% { transform: scale(1.15); opacity: 0; }
+      }
+
+      main { padding-top: var(--header-h); }
+
+      /* ============ REVEAL SYSTEM ============ */
+      .rv, .rv-l, .rv-r { transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: var(--d, 0s); }
+      .rv.armed { opacity: 0; transform: translateY(24px); }
+      .rv-l.armed { opacity: 0; transform: translateX(-34px); }
+      .rv-r.armed { opacity: 0; transform: translateX(34px); }
+      .rv.armed.in, .rv-l.armed.in, .rv-r.armed.in { opacity: 1; transform: none; }
+
+      /* ============ HERO ============ */
+      .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+      .hero .wrap {
+        display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: clamp(28px, 5vw, 72px);
+        padding-top: clamp(44px, 7vh, 84px); padding-bottom: clamp(40px, 6vh, 72px);
+        align-items: center;
+      }
+      .h-in { opacity: 0; transform: translateY(30px); }
+      body.ready .h-in { animation: rise 0.9s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+
+      .hero-coord {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--ink-3);
+        margin-bottom: 26px;
+      }
+      .hero-coord .live { color: var(--accent-deep); }
+      .app-id { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+      .app-id img { width: 76px; height: 76px; border-radius: 18px; border: 1px solid var(--line-soft); }
+      .app-id .mod-no {
+        font-family: var(--font-mono); font-weight: 600;
+        font-size: 2.6rem; line-height: 0.95;
+        color: transparent; -webkit-text-stroke: 1.5px var(--mc);
+      }
+      .app-id .path { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--ink-3); margin-top: 6px; }
+      h1.hero-title { margin: 0 0 6px; font-weight: 900; font-size: clamp(2.6rem, 5.6vw, 4.2rem); line-height: 1.14; letter-spacing: 0.01em; }
+      h1.hero-title .en { font-family: var(--font-mono); font-weight: 500; font-size: 0.34em; letter-spacing: 0.14em; color: var(--ink-3); display: block; margin-top: 10px; }
+      .hero-tag { font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 700; margin: 14px 0 16px; }
+      .hero-tag .u { box-shadow: inset 0 -0.42em 0 color-mix(in srgb, var(--mc) 32%, transparent); }
+      .hero-sub { margin: 0 0 30px; font-size: clamp(1rem, 1.4vw, 1.13rem); color: var(--ink-2); max-width: 34em; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 48px; padding: 12px 22px;
+        font-size: 0.95rem; font-weight: 700; text-decoration: none;
+        border: 1px solid var(--line); border-radius: 4px;
+        background: var(--panel); color: var(--ink);
+        transition: transform 0.3s var(--ease-pop), border-color 0.3s ease, background-color 0.3s ease;
+      }
+      .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .btn:active { transform: translateY(0) scale(0.98); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn .arr { font-family: var(--font-mono); font-weight: 400; transition: transform 0.3s var(--ease-out); }
+      .btn:hover .arr { transform: translateX(4px); }
+      .store-btn {
+        display: inline-flex; align-items: center; gap: 12px;
+        min-height: 56px; padding: 10px 20px;
+        border: 1px solid var(--line); border-radius: 4px; background: var(--panel);
+        text-decoration: none;
+        transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .store-btn:hover { transform: translateY(-3px); border-color: var(--mc); box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
+      .store-btn .plat { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; color: var(--ink-3); display: block; line-height: 1.3; }
+      .store-btn .name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+      .store-btn .arr { font-family: var(--font-mono); color: var(--mc); }
+      .hero-status { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 38px; padding: 7px 14px;
+        border: 1px solid var(--line-soft); border-radius: 999px;
+        background: var(--bg-2); color: var(--ink-2);
+        font-size: 0.82rem; text-decoration: none;
+        transition: transform 0.3s var(--ease-pop), border-color 0.3s ease, color 0.3s ease;
+      }
+      .chip:hover { transform: translateY(-2px); border-color: var(--line); color: var(--ink); }
+      .chip b { color: var(--ink); font-weight: 700; }
+      .chip .st { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; }
+
+      /* --- hero route panel: two phones on a blueprint sheet --- */
+      .route-panel {
+        position: relative; background: var(--spec-bg);
+        border: 1px solid var(--line); border-radius: 6px;
+        padding: 30px 24px 18px;
+      }
+      .route-panel::before, .route-panel::after {
+        content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none;
+      }
+      .route-panel::before { top: -1px; left: -1px; border-top: 2px solid var(--mc); border-left: 2px solid var(--mc); }
+      .route-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--mc); border-right: 2px solid var(--mc); }
+      .spec-head {
+        display: flex; justify-content: space-between; gap: 12px;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.16em; color: var(--ink-3);
+        margin-bottom: 16px;
+      }
+      .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 20px); }
+      .phone-pair .shot { animation: floaty 7s ease-in-out infinite; }
+      .phone-pair .shot:nth-child(2) { animation-delay: -3.2s; }
+      @keyframes floaty {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
+      }
+      .route-foot { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .route-foot .name { font-weight: 900; font-size: 1rem; }
+      .route-foot .name span { font-family: var(--font-mono); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.14em; color: var(--ink-3); margin-left: 8px; }
+      .route-foot .seq { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--mc); }
+
+      /* ============ STAT STRIP ============ */
+      .stats { border-bottom: 1px solid var(--line); background: var(--bg-2); }
+      .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .stat { padding: 26px 22px 22px; border-left: 1px solid var(--line-soft); }
+      .stat:first-child { border-left: none; padding-left: 0; }
+      .stat .num { font-family: var(--font-mono); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1; color: var(--ink); }
+      .stat .num .unit { font-family: var(--font-sans); font-weight: 700; font-size: 0.42em; color: var(--mc); margin-left: 7px; }
+      .stat .lab { margin-top: 8px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--ink-3); }
+      .stat .lab b { display: block; font-family: var(--font-sans); font-size: 0.88rem; letter-spacing: 0; color: var(--ink-2); font-weight: 500; margin-top: 2px; }
+
+      /* ============ SECTION INDEX BAR ============ */
+      .indexbar { position: sticky; top: var(--header-h); z-index: 60; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .indexbar .wrap { display: flex; align-items: stretch; gap: 0; overflow-x: auto; scrollbar-width: none; }
+      .indexbar .wrap::-webkit-scrollbar { display: none; }
+      .indexbar .cap {
+        display: flex; align-items: center; padding: 0 18px 0 0;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.2em; color: var(--ink-3);
+        white-space: nowrap;
+      }
+      .idx-btn {
+        display: flex; align-items: center; gap: 10px;
+        min-height: 52px; padding: 10px 18px;
+        background: none; border: none; border-left: 1px solid var(--line-soft);
+        color: var(--ink-2); font-size: 0.9rem; font-weight: 700; white-space: nowrap;
+        position: relative;
+        transition: color 0.25s ease, background-color 0.25s ease;
+      }
+      .idx-btn .no { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--ink-3); letter-spacing: 0.1em; }
+      .idx-btn::after {
+        content: ""; position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px;
+        background: var(--mc); transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform 0.35s var(--ease-out);
+      }
+      .idx-btn:hover, .idx-btn.active { color: var(--ink); background: var(--bg-2); }
+      .idx-btn:hover::after, .idx-btn.active::after { transform: scaleX(1); }
+
+      /* ============ SECTIONS ============ */
+      .mod { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 60px); }
+      .mod .wrap { padding-top: clamp(52px, 8vh, 88px); padding-bottom: clamp(52px, 8vh, 88px); }
+      .sec-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+      .sec-head .no { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--mc); }
+      .sec-head h2 { margin: 0; font-size: clamp(1.8rem, 3.8vw, 2.7rem); font-weight: 900; line-height: 1.25; }
+      .sec-head h2 .en { font-family: var(--font-mono); font-weight: 500; font-size: 0.4em; letter-spacing: 0.14em; color: var(--ink-3); display: block; margin-top: 4px; }
+      .sec-lede { color: var(--ink-2); max-width: 40em; margin: 10px 0 34px; font-size: 1.02rem; }
+      .mod-status {
+        margin-left: auto; display: flex; align-items: center; gap: 9px; flex: none;
+        font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--ink-2);
+        border: 1px solid var(--line-soft); border-radius: 999px; padding: 8px 14px;
+        background: var(--bg-2);
+      }
+
+      .spec-table { border-top: 1px solid var(--line); }
+      .spec-row {
+        display: flex; gap: 18px; align-items: baseline;
+        padding: 17px 4px; border-bottom: 1px solid var(--line-soft);
+        transition: transform 0.3s var(--ease-out), background-color 0.3s ease;
+      }
+      .spec-row:hover { transform: translateX(6px); background: var(--bg-2); }
+      .spec-row .k { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--mc); flex: none; padding-top: 3px; }
+      .spec-row .v { font-size: 1.05rem; font-weight: 700; }
+      .spec-row .v small { display: block; font-size: 0.88rem; color: var(--ink-2); font-weight: 400; margin-top: 2px; max-width: 46em; }
+      .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(30px, 5vw, 68px); }
+      .feat-grid .spec-table { border-top: none; }
+      .feat-grid .spec-table .spec-row:first-child { border-top: 1px solid var(--line); }
+
+      /* screenshots */
+      .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
+      .shot {
+        margin: 0; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px;
+        padding: 12px 12px 0; text-align: left; width: 100%;
+        transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+      button.shot { font: inherit; color: inherit; }
+      .shot:hover { transform: translateY(-5px); border-color: var(--mc); box-shadow: var(--shadow); }
+      .shot img { width: 100%; height: auto; border-radius: 3px; }
+      .shot figcaption {
+        display: flex; justify-content: space-between; gap: 8px;
+        font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; color: var(--ink-3);
+        padding: 10px 2px 12px;
+      }
+      .shot figcaption .zoom { color: var(--mc); }
+      .phone-pair .shot { padding: 10px 10px 0; }
+      .phone-pair .shot figcaption { padding: 8px 2px 10px; }
+
+      /* plan */
+      .plan-panel {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: clamp(26px, 4vw, 44px);
+        display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 28px; align-items: center;
+        position: relative; overflow: hidden;
+      }
+      .plan-panel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--mc); }
+      .plan-panel h3 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; }
+      .plan-panel p { margin: 0; color: var(--ink-2); }
+      .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .ticks li {
+        display: flex; gap: 12px; align-items: baseline;
+        font-weight: 700; font-size: 1.02rem;
+        border: 1px solid var(--line-soft); border-radius: 6px; background: var(--bg-2);
+        padding: 14px 18px;
+      }
+      .ticks li .tick { font-family: var(--font-mono); color: var(--mc); font-size: 0.8rem; }
+      .ticks li small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.86rem; }
+
+      /* faq */
+      .faq { border-top: 1px solid var(--line); }
+      .faq details { border-bottom: 1px solid var(--line-soft); }
+      .faq summary {
+        display: flex; align-items: center; gap: 16px;
+        min-height: 56px; padding: 14px 4px;
+        font-size: 1.05rem; font-weight: 700; cursor: pointer; list-style: none;
+        transition: color 0.25s ease;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary:hover { color: var(--mc); }
+      .faq summary .q { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--mc); flex: none; }
+      .faq summary .pm { margin-left: auto; font-family: var(--font-mono); color: var(--ink-3); transition: transform 0.35s var(--ease-out); flex: none; }
+      .faq details[open ] summary .pm { transform: rotate(45deg); }
+      .faq details p { margin: 0; padding: 0 4px 20px calc(0.68rem + 32px); color: var(--ink-2); max-width: 46em; }
+
+      /* support + others */
+      .help-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
+      .help-card {
+        display: block; text-decoration: none;
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px;
+        padding: 20px 22px;
+        transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
+      }
+      .help-card:hover { transform: translateY(-3px); border-color: var(--mc); }
+      .help-card b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+      .help-card span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--ink-3); word-break: break-all; }
+      .help-card .arr { font-family: var(--font-mono); color: var(--mc); float: right; }
+      .others { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 22px); }
+      .other-card {
+        display: flex; align-items: center; gap: 18px; text-decoration: none;
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px;
+        padding: 20px 22px;
+        transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
+      }
+      .other-card:hover { transform: translateY(-3px); border-color: var(--oc, var(--line)); }
+      .other-card img { width: 56px; height: 56px; border-radius: 13px; border: 1px solid var(--line-soft); flex: none; }
+      .other-card b { display: block; font-size: 1.08rem; }
+      .other-card span { color: var(--ink-2); font-size: 0.9rem; }
+      .other-card .arr { margin-left: auto; font-family: var(--font-mono); color: var(--oc, var(--ink-3)); flex: none; }
+
+      /* ============ CONTACT + FOOTER ============ */
+      .contact { border-top: 1px solid var(--line); }
+      .contact .wrap { padding-top: clamp(48px, 7vh, 76px); padding-bottom: clamp(48px, 7vh, 76px); }
+      .contact-panel {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: clamp(26px, 4vw, 44px);
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center;
+        position: relative; overflow: hidden;
+      }
+      .contact-panel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+      .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; }
+      .contact-panel p { margin: 0; color: var(--ink-2); }
+      .mail-link {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-family: var(--font-mono); font-size: clamp(1.05rem, 2.6vw, 1.5rem); font-weight: 600;
+        color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent);
+        padding: 10px 2px; min-height: 48px;
+        transition: color 0.25s ease, transform 0.3s var(--ease-out);
+      }
+      .mail-link:hover { color: var(--accent-deep); transform: translateY(-2px); }
+      .support-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .support-row a {
+        font-size: 0.85rem; color: var(--ink-2); text-decoration: none;
+        border: 1px solid var(--line-soft); border-radius: 999px; padding: 9px 16px; min-height: 40px;
+        display: inline-flex; align-items: center;
+        transition: transform 0.3s var(--ease-out), color 0.25s ease, border-color 0.25s ease;
+      }
+      .support-row a:hover { transform: translateY(-2px); color: var(--ink); border-color: var(--line); }
+
+      footer { border-top: 1px solid var(--line); background: var(--bg-2); }
+      footer .wrap { padding-top: 44px; padding-bottom: 30px; }
+      .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; }
+      .foot-grid h3 { margin: 0 0 14px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.2em; color: var(--ink-3); font-weight: 500; }
+      .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .foot-grid a {
+        color: var(--ink-2); text-decoration: none; font-size: 0.92rem;
+        display: inline-flex; align-items: center; min-height: 36px; padding: 4px 0;
+        transition: color 0.25s ease, transform 0.25s var(--ease-out);
+      }
+      .foot-grid a:hover { color: var(--ink); transform: translateX(3px); }
+      .foot-brand .word { font-weight: 900; font-size: 1.25rem; }
+      .foot-brand .word b { color: var(--accent); }
+      .foot-brand p { margin: 8px 0 0; color: var(--ink-3); font-size: 0.86rem; max-width: 24em; }
+      .foot-base {
+        margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+        display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--ink-3);
+      }
+      .more-link {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em;
+        color: var(--ink-2); text-decoration: none; min-height: 40px; padding: 6px 2px;
+        transition: color 0.25s ease;
+      }
+      .more-link:hover { color: var(--accent-deep); }
+
+      /* ============ LIGHTBOX ============ */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 120;
+        display: flex; align-items: center; justify-content: center;
+        padding: 22px;
+        visibility: hidden; opacity: 0;
+        transition: opacity 0.32s ease, visibility 0s linear 0.32s;
+      }
+      .lightbox.open { visibility: visible; opacity: 1; transition: opacity 0.32s ease; }
+      .lightbox[hidden] { display: none; }
+      .lb-backdrop { position: absolute; inset: 0; background: rgba(5, 7, 9, 0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: none; padding: 0; cursor: zoom-out; }
+      .lb-fig {
+        position: relative; margin: 0; max-height: 92vh;
+        transform: scale(0.92) translateY(14px); opacity: 0;
+        transition: transform 0.38s var(--ease-out), opacity 0.3s ease;
+      }
+      .lightbox.open .lb-fig { transform: none; opacity: 1; }
+      .lb-fig img { max-height: 84vh; width: auto; max-width: min(92vw, 480px); border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 30px 80px rgba(0,0,0,0.55); margin: 0 auto; }
+      .lb-fig figcaption {
+        margin-top: 14px; text-align: center; color: #cfd6d2;
+        font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em;
+      }
+      .lb-close {
+        position: absolute; top: 16px; right: 16px; z-index: 2;
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.35); background: rgba(10,12,14,0.6); color: #fff;
+        font-family: var(--font-mono); font-size: 1rem;
+        transition: transform 0.3s var(--ease-out), background-color 0.25s ease;
+      }
+      .lb-close:hover { transform: rotate(90deg); background: rgba(10,12,14,0.9); }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 960px) {
+        .hero .wrap { grid-template-columns: 1fr; }
+        .route-panel { max-width: 560px; }
+        .feat-grid { grid-template-columns: 1fr; }
+        .feat-grid .spec-table:last-child .spec-row:first-child { border-top: none; }
+        .shots { grid-template-columns: 1fr 1fr; }
+        .plan-panel { grid-template-columns: 1fr; }
+        .help-row { grid-template-columns: 1fr; }
+        .contact-panel { grid-template-columns: 1fr; }
+        .foot-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 640px) {
+        .brand .tag, .sys, .head-nav { display: none; }
+        .site-header .wrap { gap: 10px; }
+        .brand { margin-right: auto; }
+        .brand .word { font-size: 1.15rem; }
+        .theme-btn { padding: 8px 12px; margin-left: auto; }
+        .indexbar .wrap { flex-wrap: wrap; overflow-x: visible; padding-top: 6px; padding-bottom: 6px; row-gap: 4px; }
+        .idx-btn { flex: 1 1 auto; justify-content: center; border: 1px solid var(--line-soft); border-radius: 4px; min-height: 46px; }
+        .idx-btn::after { left: 10px; right: 10px; }
+        .indexbar .cap { display: none; }
+        .stats .wrap { grid-template-columns: 1fr 1fr; padding: 0; }
+        .stat { padding: 20px 18px; border-top: 1px solid var(--line-soft); }
+        .stat:first-child { padding-left: 18px; }
+        .stat:nth-child(-n+2) { border-top: none; }
+        .stat:nth-child(odd) { border-left: none; }
+        .mod-status { margin-left: 0; }
+        .sec-head { flex-wrap: wrap; }
+        .shots { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .others { grid-template-columns: 1fr; }
+        .spec-head { font-size: 0.58rem; letter-spacing: 0.1em; }
+        .spec-head span { white-space: nowrap; }
+        .app-id img { width: 62px; height: 62px; border-radius: 15px; }
+        .faq details p { padding-left: 4px; }
+      }
+
+      /* ============ REDUCED MOTION ============ */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0s !important;
+        }
+        .rv.armed, .rv-l.armed, .rv-r.armed, .h-in { opacity: 1 !important; transform: none !important; }
+        .phone-pair .shot { animation: none; }
+      }
+
+      /* ============ MOBILE MENU ============ */
+      .menu-btn {
+        display: none; align-items: center; gap: 8px;
+        min-height: 40px; padding: 8px 13px;
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      }
+      .menu-btn .bars { display: inline-block; width: 14px; height: 10px; position: relative; }
+      .menu-btn .bars::before, .menu-btn .bars::after {
+        content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+        transition: transform 0.3s var(--ease-out), top 0.3s var(--ease-out);
+      }
+      .menu-btn .bars::before { top: 1px; }
+      .menu-btn .bars::after { top: 7px; }
+      .menu-btn[aria-expanded="true"] .bars::before { top: 4px; transform: rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { top: 4px; transform: rotate(-45deg); }
+      @media (max-width: 640px) {
+        .menu-btn { display: inline-flex; }
+        .theme-btn { margin-left: auto; }
+        .head-nav.open {
+          display: flex; position: fixed; top: var(--header-h); left: 0; right: 0;
+          flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+          background: var(--bg); border-bottom: 1px solid var(--line);
+          padding: 6px clamp(18px, 4vw, 44px) 14px;
+          box-shadow: var(--shadow);
+        }
+        .head-nav.open a { min-height: 50px; border-bottom: 1px solid var(--line-soft); font-size: 0.82rem; padding: 12px 4px; }
+        .head-nav.open a:last-child { border-bottom: none; }
+      }
+      .lightbox.wide .lb-fig img { max-width: min(94vw, 1280px); }
+
+      /* Easy2Link：橫式截圖 */
+      .wide-shot .shot { padding: 10px 10px 0; }
+      .shots.wide { grid-template-columns: 1fr 1fr; }
+      .shot-note { margin: 14px 0 0; font-size: 0.82rem; color: var(--ink-3); }
+      .route-panel.solo { padding-bottom: 14px; }
+      .steps { list-style: none; margin: 0; padding: 0; counter-reset: st; border-top: 1px solid var(--line); }
+      .steps li { display: flex; gap: 18px; padding: 18px 4px; border-bottom: 1px solid var(--line-soft); }
+      .steps li::before {
+        counter-increment: st; content: counter(st, decimal-leading-zero);
+        font-family: var(--font-mono); font-size: 0.72rem; color: var(--mc); letter-spacing: 0.1em; padding-top: 4px; flex: none;
+      }
+      .steps b { display: block; font-size: 1.04rem; }
+      .steps span { color: var(--ink-2); font-size: 0.92rem; }
+      .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 68px); align-items: start; }
+      .fine { margin: 18px 0 0; color: var(--ink-3); font-size: 0.84rem; max-width: 46em; }
+      @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+      @media (max-width: 640px) { .shots.wide { grid-template-columns: 1fr; } }
+
+    </style>
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="easy2live 首頁">
+          <span class="word">easy<b>2</b>live</span>
+          <span class="tag">INDEPENDENT APP STUDIO</span>
+        </a>
+        <nav class="head-nav" id="siteNav" aria-label="主要導覽">
+          <a href="#features">FEATURES</a>
+          <a href="#watch">WATCH</a>
+          <a href="#install">DOWNLOAD</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+        <div class="sys" aria-hidden="true"><span class="lamp ok"></span>SYS.ONLINE</div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換深色與淺色主題">
+          <span class="tdot" aria-hidden="true"></span><span id="themeLabel">DARK</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">
+          <span class="bars" aria-hidden="true"></span>MENU
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section class="hero grid-bg">
+        <div class="wrap">
+          <div>
+            <div class="hero-coord h-in" style="--d:.05s">
+              <span>MOD.04 — REMOTE &amp; WATCH</span>
+              <span class="live">● REC — ANIMATED EDITION</span>
+            </div>
+            <div class="app-id h-in" style="--d:.12s">
+              <img src="assets/easy2link-icon.webp" alt="Easy2Link App 圖示" width="256" height="256" />
+              <div>
+                <div class="mod-no" aria-hidden="true">04</div>
+                <div class="path">easy2live / apps / easy2link</div>
+              </div>
+            </div>
+            <h1 class="hero-title h-in" style="--d:.2s">Easy2Link<span class="en">EASY2LINK — 模擬器遠端與掛機監控</span></h1>
+            <p class="hero-tag h-in" style="--d:.3s">人在外面，<span class="u">也看得到家裡的模擬器</span>。</p>
+            <p class="hero-sub h-in" style="--d:.4s">
+              用手機或另一台電腦，遠端看畫面並操作家裡電腦上的雷電、MuMu 模擬器。掛機時斷線、角色死亡、畫面卡住，會通知你的手機。免費、開源，不需要架伺服器。
+            </p>
+            <div class="hero-cta h-in" style="--d:.52s">
+              <a class="store-btn" href="https://github.com/RigaTW/Easy2Link/releases/latest" target="_blank" rel="noopener"><span><span class="plat">WINDOWS・ANDROID・LINUX — GITHUB</span><span class="name">免費下載 Easy2Link</span></span><span class="arr">↗</span></a>
+              <a class="btn" href="#install">安裝步驟 <span class="arr">→</span></a>
+            </div>
+            <div class="hero-status h-in" style="--d:.64s">
+              <span class="chip"><span class="lamp ok"></span><b>狀態</b><span class="st">免費・開源</span></span>
+              <a class="chip" href="#install"><b>平台</b><span class="st">Windows・Android・Linux</span></a>
+              <a class="chip" href="#rules"><b>聲明</b><span class="st">不自動練功・不碰遊戲</span></a>
+            </div>
+          </div>
+
+          <figure class="route-panel solo h-in" style="--d:.5s" aria-label="Easy2Link 控制台畫面">
+            <div class="spec-head"><span>FIG. 04 — CONSOLE</span><span>PEERS 01 → N</span></div>
+            <div class="wide-shot">
+              <button class="shot " type="button" data-wide data-full="assets/easy2link-console.webp" data-cap="FIG. 04-A — 控制台：同一個群組裡所有電腦的模擬器">
+              <img src="assets/easy2link-console.webp" alt="Easy2Link 畫面：控制台，列出同一個群組裡所有電腦的模擬器" width="1600" height="950" />
+              <figcaption><span>FIG. 04-A</span><span class="zoom">ZOOM +</span></figcaption>
+            </button>
+            </div>
+            <figcaption class="route-foot">
+              <span class="name">點對點直連<span>P2P — NO SERVER</span></span>
+              <span class="seq">PHONE ⇄ PC</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= STATS ================= -->
+      <section class="stats" aria-label="Easy2Link 數據">
+        <div class="wrap">
+          <div class="stat rv"><div class="num"><span data-count="0">0</span><span class="unit">台</span></div><div class="lab">SERVERS<b>不用架伺服器</b></div></div>
+          <div class="stat rv" style="--d:.08s"><div class="num"><span data-count="6">0</span><span class="unit">種</span></div><div class="lab">ALERTS<b>掛機狀況通知手機</b></div></div>
+          <div class="stat rv" style="--d:.16s"><div class="num"><span data-count="60">0</span><span class="unit">格</span></div><div class="lab">4K SCREEN<b>電腦螢幕每秒 60 格</b></div></div>
+          <div class="stat rv" style="--d:.24s"><div class="num"><span data-count="3">0</span><span class="unit">個平台</span></div><div class="lab">PLATFORMS<b>Windows・Android・Linux</b></div></div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION INDEX ================= -->
+      <nav class="indexbar" aria-label="章節索引">
+        <div class="wrap">
+          <span class="cap">SECTION INDEX —</span>
+          <button class="idx-btn" type="button" data-target="features"><span class="no">SEC.01</span>功能</button>
+          <button class="idx-btn" type="button" data-target="watch"><span class="no">SEC.02</span>掛機監控</button>
+          <button class="idx-btn" type="button" data-target="rules"><span class="no">SEC.03</span>使用聲明</button>
+          <button class="idx-btn" type="button" data-target="install"><span class="no">SEC.04</span>下載安裝</button>
+          <button class="idx-btn" type="button" data-target="faq"><span class="no">SEC.05</span>常見問題</button>
+        </div>
+      </nav>
+
+      <!-- ================= SEC.01 FEATURES ================= -->
+      <section class="mod" id="features">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 01 — FEATURES</span>
+            <h2>家裡的模擬器，口袋裡就能顧。<span class="en">SEE IT — TAP IT — ANYWHERE</span></h2>
+            <div class="mod-status"><span class="lamp ok"></span>LIVE — 免費下載</div>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">每台跑模擬器的電腦裝一次，手機配對一次。之後在外面打開手機，就能看到家裡每一台電腦、每一個模擬器，點進去就能操作。</p>
+          <div class="feat-grid">
+            <div class="spec-table rv-l">
+              <div class="spec-row"><span class="k">F.01</span><span class="v">在外面也能連<small>手機和電腦點對點直接傳畫面（WebRTC），不經過轉送伺服器。大部分網路不用開路由器的埠，也不用 Tailscale。</small></span></div>
+              <div class="spec-row"><span class="k">F.02</span><span class="v">一次看所有電腦<small>家裡幾台電腦、幾十個模擬器都在同一個清單裡，可以遠端啟動、重新開機。</small></span></div>
+              <div class="spec-row"><span class="k">F.03</span><span class="v">掛機監控<small>遊戲閃退、畫面停住、斷線，或畫面上出現「死亡」「斷線」時通知手機，並自動存下出事前的截圖。</small></span></div>
+              <div class="spec-row"><span class="k">F.04</span><span class="v">畫質<small>預設 720p，1080p 每秒 24 格。模擬器視窗縮到最小也能看。</small></span></div>
+            </div>
+            <div class="spec-table rv-r">
+              <div class="spec-row"><span class="k">F.05</span><span class="v">整台電腦的螢幕<small>除了模擬器，也能遠端操作整台電腦：滑鼠、鍵盤、滾輪都可以，4K 原始畫質每秒 60 格，還會傳聲音。</small></span></div>
+              <div class="spec-row"><span class="k">F.06</span><span class="v">剪貼簿同步<small>在電腦控制台按 Ctrl+V，會先把你這邊的剪貼簿送過去再貼上；那台電腦複製的文字也會回到你這邊。</small></span></div>
+              <div class="spec-row"><span class="k">F.07</span><span class="v">分享給好友<small>模擬器、整個螢幕或單一視窗都能分享給好友，或用連結分享。分享視窗時，對方只看得到那個視窗。</small></span></div>
+              <div class="spec-row"><span class="k">F.08</span><span class="v">群組隔離<small>只有配對過的手機和電腦看得到你的模擬器，連線全程加密。</small></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.02 WATCH ================= -->
+      <section class="mod" id="watch">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 02 — WATCH</span>
+            <h2>掛機出狀況，手機先知道。<span class="en">IDLE MONITOR — 6 ALERTS</span></h2>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">在模擬器的「⋯」選單（手機 App 長按模擬器）打開「掛機監控」，之後每分鐘檢查一次。出狀況就通知手機，也會存下出事前約 3 分鐘的截圖。</p>
+          <div class="two-col">
+            <div class="spec-table rv-l">
+              <div class="spec-row"><span class="k">A.01</span><span class="v">模擬器被關掉了<small>模擬器閃退或被關閉（用 Easy2Link 自己關的不算）</small></span></div>
+              <div class="spec-row"><span class="k">A.02</span><span class="v">模擬器沒有回應<small>模擬器開著，但連不上超過 3 分鐘</small></span></div>
+              <div class="spec-row"><span class="k">A.03</span><span class="v">遊戲掉回桌面<small>遊戲閃退、回到 Android 桌面</small></span></div>
+              <div class="spec-row"><span class="k">A.04</span><span class="v">畫面停住不動<small>畫面完全沒變超過設定的時間（預設 10 分鐘，可以關掉）</small></span></div>
+              <div class="spec-row"><span class="k">A.05</span><span class="v">遊戲連線中斷<small>遊戲還開著，但連到遊戲伺服器的連線消失超過 2 分鐘</small></span></div>
+              <div class="spec-row"><span class="k">A.06</span><span class="v">畫面顯示斷線或死亡<small>用 Windows 內建的文字辨識讀遊戲畫面，看到「重新連線」「死亡」「復活」之類的字就通知</small></span></div>
+            </div>
+            <div class="rv-r">
+              <button class="shot " type="button" data-wide data-full="assets/easy2link-monitor.webp" data-cap="FIG. 04-B — 掛機監控設定：畫面卡住、斷線、角色死亡時通知手機">
+              <img src="assets/easy2link-monitor.webp" alt="Easy2Link 畫面：掛機監控設定視窗" width="1600" height="950" loading="lazy" />
+              <figcaption><span>FIG. 04-B</span><span class="zoom">ZOOM +</span></figcaption>
+            </button>
+              <p class="shot-note">截圖中的遊戲畫面已模糊處理，名稱為示意。文字辨識需要 Windows 安裝「中文（繁體，台灣）」語言。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.03 RULES ================= -->
+      <section class="mod" id="rules">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 03 — RULES</span>
+            <h2>使用聲明<span class="en">WHAT IT DOES — WHAT IT DOESN'T</span></h2>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">Easy2Link 是遠端操作工具，不是外掛。使用前請先了解它會做什麼、不會做什麼。</p>
+          <div class="plan-panel rv">
+            <div>
+              <h3>只轉送你的操作，不替你玩。</h3>
+              <p>每款遊戲的使用條款不同，有些遊戲禁止任何第三方工具或遠端操作。使用前請自行確認，因違反遊戲規範造成的後果由使用者自行負責。</p>
+              <p class="fine">為了能連線，Easy2Link 會自動開啟雷電模擬器的「ADB 本地連接」設定，修改前會留一份備份，也可以關掉這個行為。LDPlayer（雷電模擬器）、MuMu 模擬器等名稱屬於各自的權利人，本專案與他們沒有關係。</p>
+            </div>
+            <ul class="ticks">
+              <li><span class="tick">✓</span><span>會轉送你的操作<small>你在手機或另一台電腦上的點擊、滑動、按鍵，會原封不動送進模擬器，就像你本人坐在電腦前。</small></span></li>
+              <li><span class="tick">✓</span><span>沒有自動練功<small>沒有巨集、自動點擊、自動戰鬥，也不會替你決定遊戲裡的任何動作。</small></span></li>
+              <li><span class="tick">✓</span><span>不碰遊戲本身<small>不讀、不改遊戲記憶體，不注入遊戲程式，不攔截或修改遊戲的網路連線。</small></span></li>
+              <li><span class="tick">✓</span><span>監控只讀取畫面<small>定時截圖、用 Windows 內建的文字辨識看畫面上的字，不會替你按任何東西。</small></span></li>
+              <li><span class="tick">✓</span><span>自動重開遊戲預設關閉<small>打開後，遊戲掉回桌面時只會重新開啟遊戲 App，不會在遊戲裡做任何操作。</small></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.04 INSTALL ================= -->
+      <section class="mod" id="install">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 04 — INSTALL</span>
+            <h2>下載與安裝<span class="en">GITHUB RELEASES</span></h2>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">所有檔案都在 GitHub Releases。每台跑模擬器的電腦都要裝 Windows 版；裝好之後會自動更新，不用再回來下載。</p>
+          <div class="two-col">
+            <div class="rv-l">
+              <div class="spec-table">
+                <div class="spec-row"><span class="k">WIN</span><span class="v">Easy2LinkSetup.exe<small>Windows 安裝檔，每台跑模擬器的電腦都要裝</small></span></div>
+                <div class="spec-row"><span class="k">APK</span><span class="v">Easy2Link-arm64.apk<small>Android 手機 App（iPhone 版準備中）</small></span></div>
+                <div class="spec-row"><span class="k">LNX</span><span class="v">Easy2Link-linux.tar.gz<small>Linux 版（Ubuntu 等），加入群組後用瀏覽器看其他電腦的模擬器</small></span></div>
+              </div>
+              <div class="hero-cta" style="margin:26px 0 0">
+                <a class="store-btn" href="https://github.com/RigaTW/Easy2Link/releases/latest" target="_blank" rel="noopener"><span><span class="plat">GITHUB — RELEASES</span><span class="name">下載最新版</span></span><span class="arr">↗</span></a>
+                <a class="btn" href="https://github.com/RigaTW/Easy2Link" target="_blank" rel="noopener">看原始碼 <span class="arr">↗</span></a>
+              </div>
+            </div>
+            <ol class="steps rv-r">
+              <li><div><b>執行 Easy2LinkSetup.exe</b><span>Windows 跳出「已保護您的電腦」時，按「其他資訊」→「仍要執行」。詢問防火牆時按「是」。</span></div></li>
+              <li><div><b>第一台電腦：建立群組</b><span>雙擊工作列右下角的 Easy2Link 圖示開啟控制台，按「建立群組」，取個名字。</span></div></li>
+              <li><div><b>綁定手機和其他電腦</b><span>在第一台電腦按「綁定手機／新電腦」，用畫面上的 6 位數配對碼加入。</span></div></li>
+              <li><div><b>照「開始使用」清單打勾</b><span>控制台最上面會一步步帶你檢查：在外面能不能連、模擬器能不能連線。</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEC.05 FAQ ================= -->
+      <section class="mod" id="faq">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 05 — FAQ</span>
+            <h2>常見問題<span class="en">QUESTIONS</span></h2>
+          </div>
+          <div class="faq rv">
+            <details>
+              <summary><span class="q">Q.01</span>要自己架伺服器嗎？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>不用。畫面由手機和電腦點對點直接傳送；配對訊息透過公共 Nostr 中繼站傳遞，內容加密。少數行動網路或公司網路可能連不上。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.02</span>要錢嗎？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>不用，Easy2Link 免費，原始碼以 GPL-3.0 授權公開在 GitHub。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.03</span>iPhone 可以用嗎？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>手機 App 目前只有 Android 版，iPhone 版準備中。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.04</span>會不會違反遊戲規範？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>每款遊戲的使用條款不同，有些遊戲禁止任何第三方工具或遠端操作。使用前請自行確認，因違反遊戲規範造成的後果由使用者自行負責。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.05</span>安裝時 Windows 說「已保護您的電腦」？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>安裝檔沒有數位簽章，所以 Windows 會提醒。按「其他資訊」→「仍要執行」即可。之後的自動更新都由發行者的金鑰簽章。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.06</span>雷電模擬器點了沒反應？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>雷電以系統管理員權限執行，Windows 不讓一般程式遠端操作它。在「電腦螢幕」卡片的「⋯」→「系統管理員模式…」開啟一次就好。</p>
+            </details>
+          </div>
+          <a class="more-link rv" href="https://github.com/RigaTW/Easy2Link#readme" target="_blank" rel="noopener">→ 完整說明在 GitHub README</a>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <div class="contact-panel rv">
+            <div>
+              <h2>有問題或想合作？</h2>
+              <p>App 使用問題、功能建議、設計委託，都可以寫信來。</p>
+              <div class="support-row">
+                <a href="https://github.com/RigaTW/Easy2Link/issues" target="_blank" rel="noopener">Easy2Link 問題回報</a>
+                <a href="https://easy2live.net/easy2delivery/feedback.html">易送意見回饋</a>
+                <a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a>
+              </div>
+            </div>
+            <a class="mail-link" href="mailto:service@easy2live.net">service@easy2live.net <span aria-hidden="true">✉</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <span class="word">easy<b>2</b>live</span>
+            <p>把生活的小麻煩，做成好用的 App。台灣獨立 App 工作室。</p>
+          </div>
+          <nav aria-label="App 產品頁">
+            <h3>APPS</h3>
+            <ul>
+              <li><a href="https://easy2live.net/easy2baby/">Easy2Baby 輕鬆寶貝</a></li>
+              <li><a href="https://easy2live.net/easy2ride/">車伴 Easy2Ride</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/">Easy2Delivery 易送</a></li>
+              <li><a href="https://easy2live.net/easy2link/">Easy2Link 模擬器遠端</a></li>
+              <li><a href="https://easy2live.net/tw-tower-defender/">台灣公仔塔防</a></li>
+              <li><a href="https://easy2live.net/design/">空間設計作品集</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="支援">
+            <h3>SUPPORT</h3>
+            <ul>
+              <li><a href="https://easy2live.net/easy2baby/#faq">Easy2Baby 常見問題</a></li>
+              <li><a href="https://easy2ride.web.app/support" target="_blank" rel="noopener">車伴支援</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/feedback.html">易送意見回饋</a></li>
+              <li><a href="https://github.com/RigaTW/Easy2Link/issues" target="_blank" rel="noopener">Easy2Link 問題回報</a></li>
+              <li><a href="mailto:service@easy2live.net">service@easy2live.net</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="隱私權政策">
+            <h3>PRIVACY</h3>
+            <ul>
+              <li><a href="https://rigatw.github.io/easy2baby-legal/" target="_blank" rel="noopener">Easy2Baby 隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2ride/privacy.html">車伴隱私權政策</a></li>
+              <li><a href="https://easy2live.net/easy2delivery/privacy.html">Easy2Delivery 隱私權政策</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 EASY2LIVE STUDIO — TAIPEI, TW</span>
+          <span>MOD.04 EASY2LINK — ANIMATED EDITION</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截圖放大檢視" hidden>
+      <button class="lb-backdrop" id="lbBackdrop" type="button" aria-label="關閉放大檢視"></button>
+      <button class="lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
+      <figure class="lb-fig">
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+    </div>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+
+        /* ---------- hero entrance ---------- */
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { document.body.classList.add("ready"); });
+        });
+
+        /* ---------- theme toggle ---------- */
+        var themeBtn = document.getElementById("themeBtn");
+        var themeLabel = document.getElementById("themeLabel");
+        function syncThemeBtn() {
+          var t = root.getAttribute("data-theme");
+          themeLabel.textContent = t === "dark" ? "DARK" : "LIGHT";
+          themeBtn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+        }
+        syncThemeBtn();
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.classList.add("theming");
+          root.setAttribute("data-theme", next);
+          root.style.colorScheme = next;
+          try { localStorage.setItem("e2l-anim-theme", next); } catch (e) {}
+          syncThemeBtn();
+          window.setTimeout(function () { root.classList.remove("theming"); }, 600);
+        });
+
+        /* ---------- scroll progress (transform only) ---------- */
+        var bar = document.getElementById("progressBar");
+        var ticking = false;
+        function paintProgress() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var p = max > 0 ? window.scrollY / max : 0;
+          bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+          ticking = false;
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(paintProgress); }
+        }, { passive: true });
+        paintProgress();
+
+        /* ---------- reveal on scroll ---------- */
+        var revealEls = document.querySelectorAll(".rv, .rv-l, .rv-r");
+        if (!reduced && "IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { threshold: 0.1, rootMargin: "0px 0px 30% 0px" });
+          revealEls.forEach(function (el) {
+            if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+              el.classList.add("armed");
+              io.observe(el);
+            } else {
+              el.classList.add("in");
+            }
+          });
+          window.setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.add("in"); });
+          }, 500);
+        } else {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        /* ---------- count-up stats ---------- */
+        function countUp(el) {
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          if (reduced) { el.textContent = target; return; }
+          var dur = 1100, t0 = null;
+          function step(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased);
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        var counters = document.querySelectorAll("[data-count]");
+        if ("IntersectionObserver" in window) {
+          var cio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); }
+            });
+          }, { threshold: 0.5 });
+          counters.forEach(function (el) { cio.observe(el); });
+        } else {
+          counters.forEach(countUp);
+        }
+
+        /* ---------- section index: smooth scroll + active state ---------- */
+        var idxBtns = document.querySelectorAll(".idx-btn");
+        idxBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = document.getElementById(btn.getAttribute("data-target"));
+            if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          });
+        });
+        var modSections = document.querySelectorAll(".mod");
+        if ("IntersectionObserver" in window) {
+          var sio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                idxBtns.forEach(function (b) {
+                  b.classList.toggle("active", b.getAttribute("data-target") === en.target.id);
+                });
+              }
+            });
+          }, { rootMargin: "-40% 0px -55% 0px" });
+          modSections.forEach(function (s) { sio.observe(s); });
+        }
+
+        /* ---------- lightbox ---------- */
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lbImg");
+        var lbCap = document.getElementById("lbCap");
+        var lastFocus = null;
+        function openLb(btn) {
+          lastFocus = btn;
+          lbImg.src = btn.getAttribute("data-full");
+          lbImg.alt = btn.querySelector("img").alt;
+          lbCap.textContent = btn.getAttribute("data-cap");
+          lb.classList.toggle("wide", btn.hasAttribute("data-wide"));
+          lb.hidden = false;
+          document.body.style.overflow = "hidden";
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              lb.classList.add("open");
+              document.getElementById("lbClose").focus();
+            });
+          });
+        }
+        function closeLb() {
+          lb.classList.remove("open");
+          document.body.style.overflow = "";
+          window.setTimeout(function () {
+            lb.hidden = true;
+            lbImg.removeAttribute("src");
+            if (lastFocus) lastFocus.focus();
+          }, reduced ? 0 : 340);
+        }
+        document.querySelectorAll(".shot").forEach(function (btn) {
+          btn.addEventListener("click", function () { openLb(btn); });
+        });
+        document.getElementById("lbClose").addEventListener("click", closeLb);
+        document.getElementById("lbBackdrop").addEventListener("click", closeLb);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !lb.hidden) closeLb();
+        });
+      })();
+    </script>
+
+    <script>
+      /* 手機選單 */
+      (function () {
+        var btn = document.getElementById("menuBtn");
+        var nav = document.getElementById("siteNav");
+        if (!btn || !nav) return;
+        function setOpen(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
+        });
+      })();
+    </script>
+  </body>
+</html>
