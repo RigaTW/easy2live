@@ -755,12 +755,14 @@
               <div class="spec-row"><span class="k">F.02</span><span class="v">一次看所有電腦<small>家裡幾台電腦、幾十個模擬器都在同一個清單裡，可以遠端啟動、重新開機。</small></span></div>
               <div class="spec-row"><span class="k">F.03</span><span class="v">掛機監控<small>遊戲閃退、畫面停住、斷線，或畫面上出現「死亡」「斷線」時通知手機，並自動存下出事前的截圖。</small></span></div>
               <div class="spec-row"><span class="k">F.04</span><span class="v">畫質<small>預設 720p，1080p 每秒 24 格。模擬器視窗縮到最小也能看。</small></span></div>
+              <div class="spec-row"><span class="k">F.05</span><span class="v">高畫質（電腦對電腦）<small>在電腦控制台按其他電腦卡片上的「高畫質」，用開源的 Sunshine＋Moonlight 看那台的整個螢幕：解析度跟那台螢幕一樣，最高每秒 240 格，延遲很低。同一個區網直接連，不在同一個區網時透過 Tailscale。</small></span></div>
             </div>
             <div class="spec-table rv-r">
-              <div class="spec-row"><span class="k">F.05</span><span class="v">整台電腦的螢幕<small>除了模擬器，也能遠端操作整台電腦：滑鼠、鍵盤、滾輪都可以，4K 原始畫質每秒 60 格，還會傳聲音。</small></span></div>
-              <div class="spec-row"><span class="k">F.06</span><span class="v">剪貼簿同步<small>在電腦控制台按 Ctrl+V，會先把你這邊的剪貼簿送過去再貼上；那台電腦複製的文字也會回到你這邊。</small></span></div>
-              <div class="spec-row"><span class="k">F.07</span><span class="v">分享給好友<small>模擬器、整個螢幕或單一視窗都能分享給好友，或用連結分享。分享視窗時，對方只看得到那個視窗。</small></span></div>
-              <div class="spec-row"><span class="k">F.08</span><span class="v">群組隔離<small>只有配對過的手機和電腦看得到你的模擬器，連線全程加密。</small></span></div>
+              <div class="spec-row"><span class="k">F.06</span><span class="v">整台電腦的螢幕<small>除了模擬器，也能遠端操作整台電腦：滑鼠、鍵盤、滾輪都可以，4K 原始畫質每秒 60 格，還會傳聲音。</small></span></div>
+              <div class="spec-row"><span class="k">F.07</span><span class="v">剪貼簿同步<small>在電腦控制台按 Ctrl+V，會先把你這邊的剪貼簿送過去再貼上；那台電腦複製的文字也會回到你這邊。</small></span></div>
+              <div class="spec-row"><span class="k">F.08</span><span class="v">分享給好友<small>模擬器、整個螢幕或單一視窗都能分享給好友，或用連結分享。分享視窗時，對方只看得到那個視窗。</small></span></div>
+              <div class="spec-row"><span class="k">F.09</span><span class="v">USB 橋接<small>同群組的電腦可以互相使用對方插著的 USB 裝置，像隨身碟、讀卡機、加密狗、印表機，就像拔下來插到這台一樣。預設關閉，在「設定」打開。</small></span></div>
+              <div class="spec-row"><span class="k">F.10</span><span class="v">群組隔離<small>只有配對過的手機和電腦看得到你的模擬器，連線全程加密。</small></span></div>
             </div>
           </div>
         </div>
@@ -826,7 +828,7 @@
             <span class="no">SEC. 04 — INSTALL</span>
             <h2>下載與安裝<span class="en">GITHUB RELEASES</span></h2>
           </div>
-          <p class="sec-lede rv" style="--d:.08s">所有檔案都在 GitHub Releases。每台跑模擬器的電腦都要裝 Windows 版；裝好之後會自動更新，不用再回來下載。</p>
+          <p class="sec-lede rv" style="--d:.08s">所有檔案都在 GitHub Releases。每台跑模擬器的電腦都要裝 Windows 版；裝好之後會自動更新，不用再回來下載；不想自動更新的話，可以在「設定」關掉。</p>
           <div class="two-col">
             <div class="rv-l">
               <div class="spec-table">
@@ -878,7 +880,19 @@
               <p>安裝檔沒有數位簽章，所以 Windows 會提醒。按「其他資訊」→「仍要執行」即可。之後的自動更新都由發行者的金鑰簽章。</p>
             </details>
             <details>
-              <summary><span class="q">Q.06</span>雷電模擬器點了沒反應？<span class="pm" aria-hidden="true">+</span></summary>
+              <summary><span class="q">Q.06</span>USB 橋接可以分享哪些裝置？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>隨身碟、讀卡機、加密狗、印表機等都可以；鍵盤、滑鼠、藍牙、USB 集線器不能分享。目前只支援 Windows 電腦之間，裝了 Oracle VirtualBox 的電腦只能連接別台的 USB、不能分享自己的。USB 資料一律經過群組驗證過的連線，其他電腦不能直接連。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.07</span>在外面也能用高畫質嗎？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>可以。不在同一個區網時，兩台電腦都要安裝 Tailscale（個人使用免費）並登入同一個帳號，透過 Tailscale 時每秒最多 60 格。在同一個區網不需要。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.08</span>可以關掉自動更新嗎？<span class="pm" aria-hidden="true">+</span></summary>
+              <p>可以。在控制台「設定」關掉「自動更新」，之後有新版只會在「設定」提示，按「檢查更新」才安裝。檢查新版時只會連到 GitHub，不會送出任何群組或模擬器資料。</p>
+            </details>
+            <details>
+              <summary><span class="q">Q.09</span>雷電模擬器點了沒反應？<span class="pm" aria-hidden="true">+</span></summary>
               <p>雷電以系統管理員權限執行，Windows 不讓一般程式遠端操作它。在「電腦螢幕」卡片的「⋯」→「系統管理員模式…」開啟一次就好。</p>
             </details>
           </div>
