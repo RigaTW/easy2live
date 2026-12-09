@@ -625,14 +625,40 @@
       .lightbox.wide .lb-fig img { max-width: min(94vw, 1280px); }
 
       /* 公仔塔防 */
-      .pets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .pet-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+      .lv-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
+      .lv-tabs button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: 700 0.88rem var(--font-sans); cursor: pointer; }
+      .lv-tabs button[aria-pressed="true"] { background: var(--mc); color: #1a1205; }
+      .pet-hint { font-size: 0.84rem; color: var(--ink-3); }
+      .pets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
       .pet {
-        border: 1px solid var(--line-soft); border-radius: 6px; background: var(--panel);
-        padding: 12px 12px 10px; transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
+        display: flex; flex-direction: column; align-items: stretch; text-align: left; font: inherit; color: inherit; cursor: pointer;
+        border: 1px solid var(--line-soft); border-radius: 8px; background: var(--panel); padding: 8px 12px 12px;
+        transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
       }
-      .pet:hover { transform: translateY(-3px); border-color: var(--mc); }
-      .pet b { display: block; font-size: 1.02rem; }
-      .pet span { font-size: 0.8rem; color: var(--ink-3); }
+      .pet:hover, .pet:focus-visible { transform: translateY(-3px); border-color: var(--mc); }
+      .pet img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+      .pet b { display: block; font-size: 1.05rem; margin-top: 2px; }
+      .pet .what { font-size: 0.8rem; color: var(--ink-3); }
+      .pet .look { margin-top: 8px; font-size: 0.76rem; color: var(--mc); }
+      .pet-dlg { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+      .pet-dlg::backdrop { background: rgba(0, 0, 0, 0.6); }
+      .pet-dlg .in { padding: clamp(18px, 3vw, 30px); }
+      .pet-dlg .close { position: sticky; top: 0; float: right; margin: 10px 10px 0 0; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+      .pet-dlg h3 { margin: 0; font-size: 1.6rem; }
+      .pet-dlg .sub { color: var(--ink-3); font-size: 0.9rem; margin: 2px 0 16px; }
+      .pet-dlg .lvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 18px; }
+      .pet-dlg figure { margin: 0; text-align: center; background: var(--panel); border-radius: 8px; padding: 6px 6px 10px; }
+      .pet-dlg figure img { width: 100%; height: auto; }
+      .pet-dlg figcaption { font-size: 0.82rem; color: var(--ink-2); }
+      .pet-dlg figcaption span { display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--mc); letter-spacing: 0.1em; }
+      .pet-dlg p { margin: 0 0 12px; color: var(--ink-2); line-height: 1.8; }
+      .pet-dlg h4 { margin: 18px 0 6px; font-size: 1rem; }
+      .pet-dlg ul { margin: 0; padding-left: 1.2em; color: var(--ink-2); line-height: 1.8; }
+      .pet-dlg .fight { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+      .pet-dlg .fight div { background: var(--panel); border-radius: 8px; padding: 12px 14px; }
+      .pet-dlg .fight b { display: block; }
+      .pet-dlg .fight small { color: var(--ink-3); font-size: 0.84rem; }
       .regions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
       .region { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line-soft); }
       .region .k { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--mc); }
@@ -645,8 +671,8 @@
       .btn.wait { color: var(--ink-3); border-style: dashed; cursor: default; }
       .btn.wait:hover { transform: none; border-color: var(--line); }
       .fine { margin: 14px 0 0; color: var(--ink-3); font-size: 0.84rem; }
-      @media (max-width: 960px) { .pets { grid-template-columns: repeat(3, 1fr); } .regions { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 640px) { .pets { grid-template-columns: 1fr 1fr; } .stages { grid-template-columns: 1fr 1fr; } .stages .stage:last-child { display: none; } }
+      @media (max-width: 960px) { .pets { grid-template-columns: repeat(3, minmax(0, 1fr)); } .regions { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 640px) { .pets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pet-dlg .fight { grid-template-columns: 1fr; } .stages { grid-template-columns: 1fr 1fr; } .stages .stage:last-child { display: none; } }
 
     </style>
   </head>
@@ -783,24 +809,48 @@
             <span class="no">SEC. 02 — FIGURES</span>
             <h2>15 隻台灣公仔<span class="en">SNACKS — ANIMALS — FOLKLORE</span></h2>
           </div>
-          <p class="sec-lede rv" style="--d:.08s">台灣小吃、台灣動物和民俗，每一隻都有自己的攻擊方式和一招絕招。</p>
-          <div class="pets rv">
-            <div class="pet"><b>波波</b><span>珍珠奶茶</span></div>
-            <div class="pet"><b>黑寶</b><span>台灣黑熊</span></div>
-            <div class="pet"><b>阿臭</b><span>臭豆腐</span></div>
-            <div class="pet"><b>小酥</b><span>鳳梨酥</span></div>
-            <div class="pet"><b>藍藍</b><span>台灣藍鵲</span></div>
-            <div class="pet"><b>麵麵</b><span>牛肉麵</span></div>
-            <div class="pet"><b>丸丸</b><span>貢丸</span></div>
-            <div class="pet"><b>燈燈</b><span>天燈</span></div>
-            <div class="pet"><b>芒芒</b><span>芒果冰</span></div>
-            <div class="pet"><b>琵琵</b><span>黑面琵鷺</span></div>
-            <div class="pet"><b>炮炮</b><span>蜂炮</span></div>
-            <div class="pet"><b>蔥仔</b><span>蔥油餅</span></div>
-            <div class="pet"><b>獅爺</b><span>風獅爺</span></div>
-            <div class="pet"><b>包包</b><span>小籠包</span></div>
-            <div class="pet"><b>迦迦</b><span>釋迦</span></div>
+          <p class="sec-lede rv" style="--d:.08s">台灣小吃、台灣動物和民俗，每一隻都有自己的攻擊方式和一招絕招。升級到 2 級、3 級，外型也會跟著變。點公仔可以看牠的由來和台灣小知識。</p>
+          <div class="pet-bar rv">
+            <div class="lv-tabs" role="group" aria-label="切換公仔等級">
+              <button type="button" data-lv="1" aria-pressed="true">Lv1</button>
+              <button type="button" data-lv="2" aria-pressed="false">Lv2</button>
+              <button type="button" data-lv="3" aria-pressed="false">Lv3</button>
+            </div>
+            <span class="pet-hint">一開始就有波波和黑寶，其他公仔過關就送。</span>
           </div>
+          <div class="pets rv">
+            <button class="pet" type="button" data-pet="3" data-looks="一杯珍奶|頭巾勇者|金冠英雄"><img src="assets/pets/pet-3-1.webp" alt="波波（珍珠奶茶）公仔" width="320" height="320" loading="lazy" /><b>波波</b><span class="what">珍珠奶茶・台中</span><span class="look">Lv1 一杯珍奶</span></button>
+            <button class="pet" type="button" data-pet="1" data-looks="山林小熊|山林盔甲|戰斧熊將"><img src="assets/pets/pet-1-1.webp" alt="黑寶（台灣黑熊）公仔" width="320" height="320" loading="lazy" /><b>黑寶</b><span class="what">台灣黑熊・南投</span><span class="look">Lv1 山林小熊</span></button>
+            <button class="pet" type="button" data-pet="13" data-looks="炸臭豆腐|紙傘俠客|攤車老闆"><img src="assets/pets/pet-13-1.webp" alt="阿臭（臭豆腐）公仔" width="320" height="320" loading="lazy" /><b>阿臭</b><span class="what">臭豆腐・新北</span><span class="look">Lv1 炸臭豆腐</span></button>
+            <button class="pet" type="button" data-pet="11" data-looks="一塊鳳梨酥|披風勇者|鳳梨騎士"><img src="assets/pets/pet-11-1.webp" alt="小酥（鳳梨酥）公仔" width="320" height="320" loading="lazy" /><b>小酥</b><span class="what">鳳梨酥・南投</span><span class="look">Lv1 一塊鳳梨酥</span></button>
+            <button class="pet" type="button" data-pet="14" data-looks="長尾山娘|頭巾斥候|花冠鳥王"><img src="assets/pets/pet-14-1.webp" alt="藍藍（台灣藍鵲）公仔" width="320" height="320" loading="lazy" /><b>藍藍</b><span class="what">台灣藍鵲・新北</span><span class="look">Lv1 長尾山娘</span></button>
+            <button class="pet" type="button" data-pet="21" data-looks="一碗牛肉麵|加蛋加辣|龍紋大碗"><img src="assets/pets/pet-21-1.webp" alt="麵麵（牛肉麵）公仔" width="320" height="320" loading="lazy" /><b>麵麵</b><span class="what">牛肉麵・台北</span><span class="look">Lv1 一碗牛肉麵</span></button>
+            <button class="pet" type="button" data-pet="26" data-looks="一顆貢丸|頭巾力士|鐵甲大力士"><img src="assets/pets/pet-26-1.webp" alt="丸丸（貢丸）公仔" width="320" height="320" loading="lazy" /><b>丸丸</b><span class="what">貢丸・新竹</span><span class="look">Lv1 一顆貢丸</span></button>
+            <button class="pet" type="button" data-pet="25" data-looks="一盞天燈|梅花彩燈|元宵大燈"><img src="assets/pets/pet-25-1.webp" alt="燈燈（天燈）公仔" width="320" height="320" loading="lazy" /><b>燈燈</b><span class="what">天燈・新北</span><span class="look">Lv1 一盞天燈</span></button>
+            <button class="pet" type="button" data-pet="27" data-looks="一碗芒果冰|雙球加量|豪華冰山"><img src="assets/pets/pet-27-1.webp" alt="芒芒（芒果冰）公仔" width="320" height="320" loading="lazy" /><b>芒芒</b><span class="what">芒果冰・台南</span><span class="look">Lv1 一碗芒果冰</span></button>
+            <button class="pet" type="button" data-pet="22" data-looks="湯匙嘴|漁網旅人|黃金騎士"><img src="assets/pets/pet-22-1.webp" alt="琵琵（黑面琵鷺）公仔" width="320" height="320" loading="lazy" /><b>琵琵</b><span class="what">黑面琵鷺・台南</span><span class="look">Lv1 湯匙嘴</span></button>
+            <button class="pet" type="button" data-pet="24" data-looks="一箱沖天炮|鞭炮串串|金龍炮城"><img src="assets/pets/pet-24-1.webp" alt="炮炮（蜂炮）公仔" width="320" height="320" loading="lazy" /><b>炮炮</b><span class="what">蜂炮・台南</span><span class="look">Lv1 一箱沖天炮</span></button>
+            <button class="pet" type="button" data-pet="28" data-looks="一張蔥油餅|煎蛋盾牌|青蔥劍士"><img src="assets/pets/pet-28-1.webp" alt="蔥仔（蔥油餅）公仔" width="320" height="320" loading="lazy" /><b>蔥仔</b><span class="what">蔥油餅・宜蘭</span><span class="look">Lv1 一張蔥油餅</span></button>
+            <button class="pet" type="button" data-pet="23" data-looks="石刻獅爺|彩球守衛|金鬃守護神"><img src="assets/pets/pet-23-1.webp" alt="獅爺（風獅爺）公仔" width="320" height="320" loading="lazy" /><b>獅爺</b><span class="what">風獅爺・金門</span><span class="look">Lv1 石刻獅爺</span></button>
+            <button class="pet" type="button" data-pet="29" data-looks="一籠小籠包|雙層蒸籠|三層大蒸籠"><img src="assets/pets/pet-29-1.webp" alt="包包（小籠包）公仔" width="320" height="320" loading="lazy" /><b>包包</b><span class="what">小籠包・台北</span><span class="look">Lv1 一籠小籠包</span></button>
+            <button class="pet" type="button" data-pet="30" data-looks="一顆釋迦|果肉外露|護甲果王"><img src="assets/pets/pet-30-1.webp" alt="迦迦（釋迦）公仔" width="320" height="320" loading="lazy" /><b>迦迦</b><span class="what">釋迦・台東</span><span class="look">Lv1 一顆釋迦</span></button>
+          </div>
+          <template id="pet-3"><h3>波波</h3><p class="sub">珍珠奶茶・來自台中</p><div class="lvs"><figure><img src="assets/pets/pet-3-1.webp" alt="波波 Lv1：一杯珍奶" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一杯珍奶</figcaption></figure><figure><img src="assets/pets/pet-3-2.webp" alt="波波 Lv2：頭巾勇者" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>頭巾勇者</figcaption></figure><figure><img src="assets/pets/pet-3-3.webp" alt="波波 Lv3：金冠英雄" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>金冠英雄</figcaption></figure></div><p>珍珠奶茶是 1980 年代在台灣出現的飲料：奶茶裡加進大顆的粉圓，用粗吸管一邊喝一邊嚼。現在全世界都喝得到，是台灣最有名的飲料之一。</p><p>台中的老茶館被認為是珍珠奶茶的發源地之一，台南也有店家說是自己先賣的。</p><h4>台灣小知識</h4><ul><li>「珍珠」就是用樹薯粉做的大顆粉圓，煮好要趁 Q 的時候喝。</li><li>吸管特別粗，是為了讓珍珠吸得上來。</li><li>甜度、冰塊都可以自己選，「半糖少冰」是很常見的點法。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>珍珠連射</b><small>攻擊方式</small></div><div><b>絕招：珍珠風暴</b><small>4 秒內吐珍珠的速度變成 4 倍。</small></div></div></template>
+          <template id="pet-1"><h3>黑寶</h3><p class="sub">台灣黑熊・來自南投・中央山脈</p><div class="lvs"><figure><img src="assets/pets/pet-1-1.webp" alt="黑寶 Lv1：山林小熊" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>山林小熊</figcaption></figure><figure><img src="assets/pets/pet-1-2.webp" alt="黑寶 Lv2：山林盔甲" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>山林盔甲</figcaption></figure><figure><img src="assets/pets/pet-1-3.webp" alt="黑寶 Lv3：戰斧熊將" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>戰斧熊將</figcaption></figure></div><p>台灣黑熊是台灣唯一的原生熊，全身黑毛，胸前有一塊白色的 V 字（月牙）。牠們數量不多，是保育類動物，遇到時要保持距離、不要餵食。</p><p>台灣黑熊住在中高海拔的山林，南投的玉山、合歡山一帶都有牠們的蹤跡。</p><h4>台灣小知識</h4><ul><li>胸前的 V 字每隻都長得不太一樣，可以用來認出是哪一隻。</li><li>很會爬樹，秋天會爬上樹吃青剛櫟的果實。</li><li>雖然叫黑熊，小時候也是一身黑毛，像一顆毛球。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>近身重擊</b><small>攻擊方式</small></div><div><b>絕招：山林怒吼</b><small>重擊身邊一大圈敵人，並震暈 1.5 秒。</small></div></div></template>
+          <template id="pet-13"><h3>阿臭</h3><p class="sub">臭豆腐・來自新北・深坑</p><div class="lvs"><figure><img src="assets/pets/pet-13-1.webp" alt="阿臭 Lv1：炸臭豆腐" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>炸臭豆腐</figcaption></figure><figure><img src="assets/pets/pet-13-2.webp" alt="阿臭 Lv2：紙傘俠客" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>紙傘俠客</figcaption></figure><figure><img src="assets/pets/pet-13-3.webp" alt="阿臭 Lv3：攤車老闆" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>攤車老闆</figcaption></figure></div><p>臭豆腐是把豆腐泡進發酵的滷水裡做成的，聞起來很臭、吃起來很香。最常見的是炸得外酥內嫩，再配上酸酸甜甜的台式泡菜。</p><p>深坑老街以豆腐料理出名，炸臭豆腐、麻辣臭豆腐都是招牌。</p><h4>台灣小知識</h4><ul><li>臭味來自發酵的滷水，每家店的配方都不一樣。</li><li>除了炸的，還有清蒸、麻辣鍋和烤的吃法。</li><li>夜市裡常常是「先聞到味道，才看到攤子」。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>臭氣減速</b><small>攻擊方式</small></div><div><b>絕招：臭氣沖天</b><small>全場敵人都被薰到，緩速 4 秒。</small></div></div></template>
+          <template id="pet-11"><h3>小酥</h3><p class="sub">鳳梨酥・來自南投・八卦山台地</p><div class="lvs"><figure><img src="assets/pets/pet-11-1.webp" alt="小酥 Lv1：一塊鳳梨酥" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一塊鳳梨酥</figcaption></figure><figure><img src="assets/pets/pet-11-2.webp" alt="小酥 Lv2：披風勇者" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>披風勇者</figcaption></figure><figure><img src="assets/pets/pet-11-3.webp" alt="小酥 Lv3：鳳梨騎士" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>鳳梨騎士</figcaption></figure></div><p>鳳梨酥是台灣最受歡迎的伴手禮：奶油酥皮包著酸甜的鳳梨餡，一口咬下會掉酥屑。台語的鳳梨叫「旺來」，所以也有好運旺旺來的意思。</p><p>南投和彰化交界的八卦山台地種了很多土鳳梨，是做鳳梨酥的好材料。</p><h4>台灣小知識</h4><ul><li>有的鳳梨酥加了冬瓜讓餡比較甜，用土鳳梨做的會比較酸、纖維比較多。</li><li>方方正正的形狀方便裝盒子送人。</li><li>台語「旺來」的發音和鳳梨一樣，拜拜常常會擺鳳梨。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>酥塊爆破</b><small>攻擊方式</small></div><div><b>絕招：鳳梨酥轟炸</b><small>對跑最前面的 5 隻敵人各丟一顆大酥塊。</small></div></div></template>
+          <template id="pet-14"><h3>藍藍</h3><p class="sub">台灣藍鵲・來自新北・山區</p><div class="lvs"><figure><img src="assets/pets/pet-14-1.webp" alt="藍藍 Lv1：長尾山娘" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>長尾山娘</figcaption></figure><figure><img src="assets/pets/pet-14-2.webp" alt="藍藍 Lv2：頭巾斥候" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>頭巾斥候</figcaption></figure><figure><img src="assets/pets/pet-14-3.webp" alt="藍藍 Lv3：花冠鳥王" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>花冠鳥王</figcaption></figure></div><p>台灣藍鵲是台灣特有種的鳥：藍色的身體、紅色的嘴和腳、一條長長的白斑尾巴。牠們常常一隻接一隻排成一列飛，所以又叫「長尾山娘」。</p><p>台灣藍鵲住在低海拔的山區和森林邊緣，新北的山裡常看得到牠們一家子飛過。</p><h4>台灣小知識</h4><ul><li>2007 年的國鳥票選，台灣藍鵲拿到第一名。</li><li>一家子會一起照顧小鳥，連哥哥姊姊都會幫忙。</li><li>保護巢的時候很兇，會俯衝趕走靠近的人。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>遠距狙擊</b><small>攻擊方式</small></div><div><b>絕招：風神羽刃</b><small>羽刃掃過全場，每一隻敵人都中一刀。</small></div></div></template>
+          <template id="pet-21"><h3>麵麵</h3><p class="sub">牛肉麵・來自台北</p><div class="lvs"><figure><img src="assets/pets/pet-21-1.webp" alt="麵麵 Lv1：一碗牛肉麵" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一碗牛肉麵</figcaption></figure><figure><img src="assets/pets/pet-21-2.webp" alt="麵麵 Lv2：加蛋加辣" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>加蛋加辣</figcaption></figure><figure><img src="assets/pets/pet-21-3.webp" alt="麵麵 Lv3：龍紋大碗" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>龍紋大碗</figcaption></figure></div><p>紅燒牛肉麵是台灣的代表小吃：湯頭用豆瓣醬和香料慢慢燉，配上大塊牛肉、Q 彈的麵條和青菜，桌上還有酸菜可以自己加。</p><p>台北每年都會舉辦牛肉麵節，大大小小的牛肉麵店到處都有。</p><h4>台灣小知識</h4><ul><li>有人說紅燒牛肉麵和戰後高雄岡山的眷村有關。</li><li>除了紅燒，還有湯色清澈的「清燉」口味。</li><li>牛筋、牛肚也能加進去，叫做「半筋半肉」或「綜合」。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>麵條拉回</b><small>攻擊方式</small></div><div><b>絕招：長麵大捲</b><small>把身邊一大圈的敵人全部往回拉一大段。</small></div></div></template>
+          <template id="pet-26"><h3>丸丸</h3><p class="sub">貢丸・來自新竹</p><div class="lvs"><figure><img src="assets/pets/pet-26-1.webp" alt="丸丸 Lv1：一顆貢丸" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一顆貢丸</figcaption></figure><figure><img src="assets/pets/pet-26-2.webp" alt="丸丸 Lv2：頭巾力士" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>頭巾力士</figcaption></figure><figure><img src="assets/pets/pet-26-3.webp" alt="丸丸 Lv3：鐵甲大力士" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>鐵甲大力士</figcaption></figure></div><p>貢丸是用豬後腿肉捶打做成的肉丸，咬起來特別 Q 彈，煮湯、烤成串都好吃，常常灑上芹菜末一起吃。</p><p>新竹的貢丸很有名，配上新竹米粉就是經典的一餐。</p><h4>台灣小知識</h4><ul><li>「貢」來自台語的「摃」，就是捶打的意思。</li><li>新竹風很大，有「風城」的稱號，也很適合曬米粉。</li><li>好的貢丸丟到地上會彈起來，所以才說它很 Q。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>彈跳連鎖</b><small>攻擊方式</small></div><div><b>絕招：彈彈連發</b><small>一顆貢丸在敵人之間連彈 12 下，越彈越用力。</small></div></div></template>
+          <template id="pet-25"><h3>燈燈</h3><p class="sub">天燈・來自新北・平溪</p><div class="lvs"><figure><img src="assets/pets/pet-25-1.webp" alt="燈燈 Lv1：一盞天燈" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一盞天燈</figcaption></figure><figure><img src="assets/pets/pet-25-2.webp" alt="燈燈 Lv2：梅花彩燈" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>梅花彩燈</figcaption></figure><figure><img src="assets/pets/pet-25-3.webp" alt="燈燈 Lv3：元宵大燈" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>元宵大燈</figcaption></figure></div><p>天燈是用竹子做骨架、糊上紙的大燈籠，底下點火，熱空氣讓它飛上天。以前山裡的人用天燈報平安，現在大家會在紙上寫下願望再放上天。</p><p>平溪的天燈最有名，每年元宵節都有天燈節，滿天都是飛上去的燈。</p><h4>台灣小知識</h4><ul><li>天燈會飛和熱氣球是同一個道理：熱空氣比冷空氣輕。</li><li>傳說是諸葛亮發明的，所以又叫「孔明燈」。</li><li>常說「北天燈、南蜂炮」，是台灣元宵節最有名的兩個活動。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>祈福招財</b><small>攻擊方式</small></div><div><b>絕招：祈福升空</b><small>馬上得到一袋金幣，身邊的敵人也被砸一下。</small></div></div></template>
+          <template id="pet-27"><h3>芒芒</h3><p class="sub">芒果冰・來自台南・玉井</p><div class="lvs"><figure><img src="assets/pets/pet-27-1.webp" alt="芒芒 Lv1：一碗芒果冰" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一碗芒果冰</figcaption></figure><figure><img src="assets/pets/pet-27-2.webp" alt="芒芒 Lv2：雙球加量" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>雙球加量</figcaption></figure><figure><img src="assets/pets/pet-27-3.webp" alt="芒芒 Lv3：豪華冰山" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>豪華冰山</figcaption></figure></div><p>芒果冰是台灣夏天的代表甜點：一大碗剉冰鋪滿新鮮芒果塊，淋上煉乳和芒果醬，最上面再放一球芒果冰淇淋。</p><p>玉井是台灣有名的芒果產地，夏天到處都是賣芒果和芒果冰的店。</p><h4>台灣小知識</h4><ul><li>台灣最常見的「愛文芒果」，品種是從美國引進的。</li><li>芒果季大約在六到八月，那時候的芒果冰最好吃。</li><li>雪花冰和剉冰不一樣，雪花冰是一片一片像緞帶的冰。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>冰凍定身</b><small>攻擊方式</small></div><div><b>絕招：急凍冰風</b><small>把身邊一大圈的敵人凍住 3 秒。</small></div></div></template>
+          <template id="pet-22"><h3>琵琵</h3><p class="sub">黑面琵鷺・來自台南・七股</p><div class="lvs"><figure><img src="assets/pets/pet-22-1.webp" alt="琵琵 Lv1：湯匙嘴" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>湯匙嘴</figcaption></figure><figure><img src="assets/pets/pet-22-2.webp" alt="琵琵 Lv2：漁網旅人" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>漁網旅人</figcaption></figure><figure><img src="assets/pets/pet-22-3.webp" alt="琵琵 Lv3：黃金騎士" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>黃金騎士</figcaption></figure></div><p>黑面琵鷺的臉是黑色的，嘴巴又長又扁、前端像一支湯匙。牠們在淺水裡把嘴巴左右掃來掃去，碰到魚蝦就一口夾住。</p><p>每年冬天，黑面琵鷺會從北方飛到七股的濕地過冬，台江國家公園就是牠們的家。</p><h4>台灣小知識</h4><ul><li>全世界大約一半的黑面琵鷺會到台灣過冬。</li><li>快要繁殖的時候，頭後面的羽毛和胸前會變成黃色。</li><li>牠們是瀕危的保育鳥類，賞鳥時要保持距離、不要驚擾。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>直線穿透</b><small>攻擊方式</small></div><div><b>絕招：千里一啄</b><small>長嘴一口氣貫穿整條直線，打中的都重傷。</small></div></div></template>
+          <template id="pet-24"><h3>炮炮</h3><p class="sub">蜂炮・來自台南・鹽水</p><div class="lvs"><figure><img src="assets/pets/pet-24-1.webp" alt="炮炮 Lv1：一箱沖天炮" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一箱沖天炮</figcaption></figure><figure><img src="assets/pets/pet-24-2.webp" alt="炮炮 Lv2：鞭炮串串" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>鞭炮串串</figcaption></figure><figure><img src="assets/pets/pet-24-3.webp" alt="炮炮 Lv3：金龍炮城" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>金龍炮城</figcaption></figure></div><p>蜂炮是把很多支沖天炮排在架子上做成的「炮城」，點火之後一起射出去，聲音和火光很壯觀。傳說是以前發生瘟疫時，大家迎神遶境放鞭炮來驅邪。</p><p>鹽水蜂炮是元宵節的大活動，一座座炮城點燃後，沖天炮像蜂群一樣飛出來。</p><h4>台灣小知識</h4><ul><li>參加的人要戴安全帽、穿厚衣服、包好全身。</li><li>常說「北天燈、南蜂炮」，和平溪天燈一樣有名。</li><li>一座大炮城可以裝上萬支沖天炮。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>炮火燃燒</b><small>攻擊方式</small></div><div><b>絕招：萬炮齊發</b><small>全場敵人都著火 6 秒。</small></div></div></template>
+          <template id="pet-28"><h3>蔥仔</h3><p class="sub">蔥油餅・來自宜蘭・三星</p><div class="lvs"><figure><img src="assets/pets/pet-28-1.webp" alt="蔥仔 Lv1：一張蔥油餅" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一張蔥油餅</figcaption></figure><figure><img src="assets/pets/pet-28-2.webp" alt="蔥仔 Lv2：煎蛋盾牌" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>煎蛋盾牌</figcaption></figure><figure><img src="assets/pets/pet-28-3.webp" alt="蔥仔 Lv3：青蔥劍士" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>青蔥劍士</figcaption></figure></div><p>蔥油餅是把麵皮抹油、灑上滿滿的蔥花，捲起來再壓扁，煎到一層一層酥酥的。宜蘭的蔥油餅常常是現煎的，還可以加一顆蛋。</p><p>宜蘭三星鄉種的三星蔥，蔥白又長又甜，是做蔥油餅最好的材料。</p><h4>台灣小知識</h4><ul><li>三星蔥的蔥白特別長，是因為農民會一直把土堆在蔥的旁邊。</li><li>宜蘭雨多、水乾淨，種出來的蔥比較嫩。</li><li>咬開蔥油餅的時候，可以看到一圈一圈的層次。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>蔥鞭破甲</b><small>攻擊方式</small></div><div><b>絕招：蔥爆全場</b><small>全場敵人都被破甲 8 秒，身邊的還被狠抽一下。</small></div></div></template>
+          <template id="pet-23"><h3>獅爺</h3><p class="sub">風獅爺・來自金門</p><div class="lvs"><figure><img src="assets/pets/pet-23-1.webp" alt="獅爺 Lv1：石刻獅爺" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>石刻獅爺</figcaption></figure><figure><img src="assets/pets/pet-23-2.webp" alt="獅爺 Lv2：彩球守衛" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>彩球守衛</figcaption></figure><figure><img src="assets/pets/pet-23-3.webp" alt="獅爺 Lv3：金鬃守護神" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>金鬃守護神</figcaption></figure></div><p>風獅爺是金門的守護神，大多是用石頭刻的獅子，站在村子口或屋頂上，幫大家擋住強風。很多風獅爺會披著紅色的披風。</p><p>金門冬天的東北季風很強，以前風沙很大，村民就立起石獅子來鎮風。</p><h4>台灣小知識</h4><ul><li>金門有好幾十尊風獅爺，每一尊的長相都不一樣。</li><li>有站著的，也有蹲著的；有的嘴裡還咬著令旗。</li><li>居民會幫風獅爺換新的披風，表示感謝。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>鎮風護盾</b><small>攻擊方式</small></div><div><b>絕招：鎮風大吼</b><small>6 秒內全部公仔不受干擾，而且打得更痛。</small></div></div></template>
+          <template id="pet-29"><h3>包包</h3><p class="sub">小籠包・來自台北</p><div class="lvs"><figure><img src="assets/pets/pet-29-1.webp" alt="包包 Lv1：一籠小籠包" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一籠小籠包</figcaption></figure><figure><img src="assets/pets/pet-29-2.webp" alt="包包 Lv2：雙層蒸籠" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>雙層蒸籠</figcaption></figure><figure><img src="assets/pets/pet-29-3.webp" alt="包包 Lv3：三層大蒸籠" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>三層大蒸籠</figcaption></figure></div><p>小籠包的皮很薄，裡面包著豬肉餡和熱熱的湯汁，放在竹蒸籠裡蒸熟，一掀開蓋子熱氣就冒出來。</p><p>台北有很多有名的小籠包店，觀光客常常專程來排隊。</p><h4>台灣小知識</h4><ul><li>吃的時候先放在湯匙上，咬一個小口喝湯，才不會燙到。</li><li>頂端的摺子摺得又多又整齊，常說要摺十八摺。</li><li>配上薑絲和醋一起吃最對味。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>蒸氣提神</b><small>攻擊方式</small></div><div><b>絕招：熱氣蒸騰</b><small>5 秒內全部公仔出手快一倍。</small></div></div></template>
+          <template id="pet-30"><h3>迦迦</h3><p class="sub">釋迦・來自台東</p><div class="lvs"><figure><img src="assets/pets/pet-30-1.webp" alt="迦迦 Lv1：一顆釋迦" width="320" height="320" loading="lazy" /><figcaption><span>LV1</span>一顆釋迦</figcaption></figure><figure><img src="assets/pets/pet-30-2.webp" alt="迦迦 Lv2：果肉外露" width="320" height="320" loading="lazy" /><figcaption><span>LV2</span>果肉外露</figcaption></figure><figure><img src="assets/pets/pet-30-3.webp" alt="迦迦 Lv3：護甲果王" width="320" height="320" loading="lazy" /><figcaption><span>LV3</span>護甲果王</figcaption></figure></div><p>釋迦的外皮一顆一顆凸起來，像一顆綠色的松果。熟了之後會變軟，剝開是白白軟軟、很甜的果肉，裡面有黑色的種子。</p><p>台東是台灣最大的釋迦產地，台灣大部分的釋迦都是從台東來的。</p><h4>台灣小知識</h4><ul><li>因為外形像佛陀頭上一圈一圈的頭髮，所以叫做「釋迦」。</li><li>「鳳梨釋迦」是另一個品種，比較硬、可以切片吃。</li><li>買回家要放軟了再吃，太硬的還沒熟。</li></ul><h4>戰鬥能力</h4><div class="fight"><div><b>果籽連射</b><small>攻擊方式</small></div><div><b>絕招：果籽機槍</b><small>對身邊血最多的敵人連噴 12 發果籽。</small></div></div></template>
+          <dialog class="pet-dlg" id="petDlg" aria-label="公仔介紹"><button class="close" type="button" aria-label="關閉">✕</button><div class="in" id="petBody"></div></dialog>
         </div>
       </section>
 
@@ -1143,6 +1193,37 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
         });
+      })();
+    </script>
+    <script>
+      /* 公仔：切換等級、點開介紹 */
+      (function () {
+        var cards = [].slice.call(document.querySelectorAll(".pet"));
+        var tabs = [].slice.call(document.querySelectorAll(".lv-tabs button"));
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () {
+            var lv = t.getAttribute("data-lv");
+            tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+            cards.forEach(function (c) {
+              var id = c.getAttribute("data-pet"), looks = c.getAttribute("data-looks").split("|");
+              var img = c.querySelector("img");
+              img.src = "assets/pets/pet-" + id + "-" + lv + ".webp";
+              c.querySelector(".look").textContent = "Lv" + lv + " " + looks[lv - 1];
+            });
+          });
+        });
+        var dlg = document.getElementById("petDlg"), body = document.getElementById("petBody");
+        if (!dlg || !dlg.showModal) return;
+        cards.forEach(function (c) {
+          c.addEventListener("click", function () {
+            body.innerHTML = "";
+            body.appendChild(document.getElementById("pet-" + c.getAttribute("data-pet")).content.cloneNode(true));
+            dlg.showModal();
+            dlg.scrollTop = 0;
+          });
+        });
+        dlg.querySelector(".close").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
       })();
     </script>
   </body>
