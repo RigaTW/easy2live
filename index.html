@@ -255,9 +255,9 @@ h1{font-size:40px}.stat{padding:20px}}
 <div id="modules"></div>
 <div class="trust reveal">
 <div><span class="t-lab mono">Now Available</span><div style="font-weight:900;font-size:18px;margin-top:4px">已在商店上架</div></div>
-<div class="store"><span style="font-size:22px"></span><span><small>Download on the</small>App Store</span></div>
-<div class="store"><span style="font-size:20px">▶</span><span><small>Get it on</small>Google Play</span></div>
-<div><div style="font-weight:900;font-size:18px;margin-top:4px">五款作品，持續更新中</div><div class="note">點各 App 的按鈕，看完整介紹與下載連結</div></div>
+<a class="store" href="https://apps.apple.com/tw/app/id6760773878" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="font-size:22px"></span><span><small>Download on the</small>App Store</span></a>
+<a class="store" href="https://play.google.com/store/apps/developer?id=Easy2Live" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="font-size:20px">▶</span><span><small>Get it on</small>Google Play</span></a>
+<div><div style="font-weight:900;font-size:18px;margin-top:4px">輕鬆寶貝 App Store 4.0 ★</div><div class="note">1 則評分（2026-12 查核）· Google Play 10+ 次下載</div></div>
 </div>
 <div class="sec-head reveal" id="designer"><span class="no mono">SEC. 02</span><h2>做 App 的人，本業是室內設計。</h2></div>
 <div class="designer-copy reveal">
@@ -373,6 +373,7 @@ return '<div class="scard" style="text-align:center;padding:10px 4px"><div style
 +'<div class="fab">前往戰場</div>'+tabs("戰場","公仔","地圖","設定")}
 };
 function phoneHTML(app,scr){
+  if(scr.img){return '<div class="phone" style="--ac:'+app.ac+'"><div class="scr"><img src="'+scr.img+'" alt="'+app.zh+' '+scr.cap+' 實際畫面" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div>';}
   var dark=(scr.ui.indexOf("link")===0)?" dark-scr":(scr.ui.indexOf("game")===0?" game-scr":"");
   return '<div class="phone" style="--ac:'+app.ac+'"><div class="scr'+dark+'"><div class="notch"></div><div class="scr-in">'+UI[scr.ui]()+'</div></div></div>';
 }
@@ -433,12 +434,13 @@ function scene(kind,h){
   else body='<rect width="300" height="'+(H-46)+'" fill="#cfe4ef"/><circle cx="248" cy="52" r="24" fill="#f5c86e"/><path d="M0 '+(H-96)+' Q80 '+(H-140)+' 160 '+(H-104)+' T300 '+(H-118)+' V'+(H-46)+' H0 Z" fill="'+pal[1]+'" opacity=".6"/><rect y="'+(H-70)+'" width="300" height="8" fill="#8a6f4d"/>'+[30,90,150,210,262].map(function(x){return '<rect x="'+x+'" y="'+(H-70)+'" width="7" height="26" fill="#8a6f4d"/>'}).join("")+plant+'<rect x="46" y="'+(H-58)+'" width="86" height="14" rx="7" fill="'+pal[2]+'"/>';
   return '<svg viewBox="0 0 300 '+H+'" role="img" aria-label="室內設計示意圖">'+base+body+'</svg>';
 }
-var WORKS=[["living","客廳",300],["kitchen","廚房",240],["bed","主臥室",330],["bath","浴室",260],
-["study","書房",300],["dining","餐廳",250],["entry","玄關",320],["balcony","陽台",270]];
+var WORKS=[["46","客廳",1800,1198],["12","浴室",1352,1800],["44","餐廳",1198,1800],["08","書房",1800,1352],
+["45","玄關",1198,1800],["41","臥室",1800,1198],["26","餐廳 · 廚房",1800,1200],["22","陽台",1200,1800]];
 $("gallery").innerHTML=WORKS.map(function(w,i){
-  return '<a class="work reveal" href="#designer" aria-label="WORK 0'+(i+1)+' '+w[1]+'">'
-  +'<span class="wall-cta">查看作品 ↗</span>'+scene(w[0],w[2])
-  +'<span class="w-cap">'+w[1]+'<small>WORK 0'+(i+1)+'</small></span></a>'}).join("");
+  return '<a class="work reveal" href="/design/" aria-label="WORK '+w[0]+' '+w[1]+'">'
+  +'<span class="wall-cta">看完整作品集 ↗</span>'
+  +'<img src="/assets/img/design/'+w[0]+'-s.webp" alt="室內設計作品 '+w[0]+'：'+w[1]+'" width="'+w[2]+'" height="'+w[3]+'" loading="lazy" style="width:100%;height:auto;display:block">'
+  +'<span class="w-cap">'+w[1]+'<small>WORK '+w[0]+'</small></span></a>'}).join("");
 
 /* lightbox */
 var lb=$("lightbox");
