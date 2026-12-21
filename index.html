@@ -244,6 +244,11 @@ body{background:#e6ebec}
 .toys .shelf{grid-column:1/-1;grid-template-columns:repeat(6,1fr);max-width:none;margin:0;gap:18px}.toy{padding-bottom:0}.toy b{font-size:1.1rem}.toy span{font-size:.88rem}
 }
 @media (max-width:900px){.film .phone,.film .phone.two{width:158px;bottom:28px}}
+
+.btn.store{width:198px;padding:0;justify-content:center;gap:10px;white-space:nowrap}
+.btn.store svg{width:22px;height:22px;flex:none}
+@media (max-width:480px){.btn.store{width:calc(50% - 6px);min-width:158px;gap:8px;font-size:.95rem}.btn.store svg{width:20px;height:20px}}
+@media (min-width:901px){.baby .btn.store{width:calc(50% - 6px)}}
 </style>
 </head>
 <body>
@@ -274,7 +279,7 @@ body{background:#e6ebec}
     <div class="who"><img src="/assets/easy2baby-icon.webp" alt="">輕鬆寶貝</div>
     <h2>寶寶的每一天，<br>收成一本相簿。</h2>
     <p class="what">照片照著月齡自動排好，每個第一次都特別收著，還能做成相片書。全家用邀請碼加入，一起看、一起留言。</p>
-    <div class="do"><a class="btn" href="https://apps.apple.com/tw/app/easy2baby/id6760773878">App Store 下載</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.easy2live.easy2baby">Google Play 下載</a><a class="btn quiet" href="/easy2baby/">認識輕鬆寶貝</a></div>
+    <div class="do"><a class="btn store" href="https://apps.apple.com/tw/app/easy2baby/id6760773878" aria-label="從 App Store 下載"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a><a class="btn store" href="https://play.google.com/store/apps/details?id=com.easy2live.easy2baby" aria-label="從 Google Play 下載"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path transform="translate(-.7 0)" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path transform="translate(.1 -.6)" d="M16.8 8.9 13.8 12 3.6 1.8c.4-.2.9-.2 1.4.1z"/><path transform="translate(.8 0)" d="m16.8 8.9 3.8 2.2c.9.5.9 1.3 0 1.8l-3.8 2.2-3-3.1z"/><path transform="translate(.1 .6)" d="M16.8 15.1 5 22.1c-.5.3-1 .3-1.4.1L13.8 12z"/></g></svg>Google Play</a><a class="btn quiet" href="/easy2baby/">認識輕鬆寶貝</a></div>
   </div>
   <div class="trio"><figure><figcaption>成長回顧</figcaption><div class="phone"><img src="/assets/easy2baby-recap.webp?v=2" alt="輕鬆寶貝自動做的 6 個月回顧影片" width="600" height="1300" loading="lazy"></div></figure><figure><figcaption>時光軸</figcaption><div class="phone"><img src="/easy2baby/assets/easy2baby-timeline.webp" alt="輕鬆寶貝的相簿時光軸，照片依月齡排列" width="600" height="1300" loading="lazy"></div></figure><figure><figcaption>相片書</figcaption><div class="phone"><img src="/assets/easy2baby-book.webp?v=2" alt="輕鬆寶貝的相片書預覽" width="600" height="1300" loading="lazy"></div></figure></div>
 </section>
@@ -289,8 +294,8 @@ body{background:#e6ebec}
   <div class="copy">
     <div class="who"><img src="/assets/easy2delivery-icon.webp" alt="">易送</div>
     <h2>截圖丟進來，<br>順路排好了。</h2>
-    <p class="what">從外送訂單截圖抓出地址，5 單或 50 單都排成最順的跑法，再交給 Google Maps 或導航王帶路。</p>
-    <div class="do"><a class="btn" href="https://play.google.com/store/apps/details?id=com.rigataiwan.easy2delivery">Google Play 下載</a><a class="btn quiet" href="/easy2delivery/">認識易送</a></div>
+    <p class="what">從外送訂單截圖抓出地址，先取後送排成順路，再交給 Google 地圖或導航王帶路。</p>
+    <div class="do"><a class="btn store" href="https://play.google.com/store/apps/details?id=com.rigataiwan.easy2delivery" aria-label="從 Google Play 下載"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path transform="translate(-.7 0)" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path transform="translate(.1 -.6)" d="M16.8 8.9 13.8 12 3.6 1.8c.4-.2.9-.2 1.4.1z"/><path transform="translate(.8 0)" d="m16.8 8.9 3.8 2.2c.9.5.9 1.3 0 1.8l-3.8 2.2-3-3.1z"/><path transform="translate(.1 .6)" d="M16.8 15.1 5 22.1c-.5.3-1 .3-1.4.1L13.8 12z"/></g></svg>Google Play</a><a class="btn quiet" href="/easy2delivery/">認識易送</a></div>
   </div>
 </section>
 
