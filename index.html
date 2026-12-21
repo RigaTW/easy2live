@@ -226,6 +226,7 @@ body{font-size:16px}
 }
 .old{position:absolute;top:0;left:0}
 body{background:#e6ebec}
+.dev img,.trio .phone img{aspect-ratio:auto;height:auto;object-fit:fill}
 @media (min-width:901px){
 :root{--pad:56px}
 .open,main{width:min(1120px,100% - 48px);margin-inline:auto}
@@ -236,18 +237,19 @@ body{background:#e6ebec}
 .world,.end{border-radius:28px;margin-bottom:20px}
 .end{background:none;padding:80px var(--pad) 40px;margin-bottom:0}
 .copy h2{font-size:clamp(2.1rem,3.7vw,3.05rem)}
-.ride{min-height:700px}.ride .copy{padding:80px 116px 80px var(--pad)}.film .phone{left:-96px;width:226px}.film .phone.two{width:196px;right:22px}
+.ride{min-height:700px}.ride .copy{padding:80px 116px 80px var(--pad)}.film .phone{left:-96px;width:226px;bottom:44px}.film .phone.two{width:196px;right:22px;bottom:44px}
 .remote{min-height:560px;padding-top:84px}
 .baby .copy h2{font-size:clamp(1.9rem,3.3vw,2.6rem)}
 .toys{height:auto;padding:64px var(--pad) 44px;row-gap:34px}.toys .copy{align-self:center}.toys .trio{grid-row:1;margin-top:0}
 .toys .shelf{grid-column:1/-1;grid-template-columns:repeat(6,1fr);max-width:none;margin:0;gap:18px}.toy{padding-bottom:0}.toy b{font-size:1.1rem}.toy span{font-size:.88rem}
 }
+@media (max-width:900px){.film .phone,.film .phone.two{width:158px;bottom:28px}}
 </style>
 </head>
 <body>
 <header class="open"><div class="top"><a class="logo" href="#">easy2live</a><nav aria-label="主選單"><a href="#apps">App</a><a href="#about">關於</a><a href="#contact">聯絡</a></nav></div>
   <h1>把生活的<wbr>小麻煩，<wbr>做成好用的<wbr> App。</h1>
-  <nav class="show" aria-label="所有 App"><a class="lap" href="#link"><b>Easy2Link</b><span><img src="/easy2link/assets/easy2link-console.webp" alt=""></span><i></i></a><a class="dev d0" href="#delivery"><b>易送</b><span><img src="/assets/easy2delivery-hero.webp" alt=""></span></a><a class="dev d1" href="#ride"><b>車伴</b><span><img src="/easy2ride/assets/easy2ride-garage.webp?v=2" alt=""></span></a><a class="dev d2" href="#baby"><b>輕鬆寶貝</b><span><img src="/easy2baby/assets/easy2baby-timeline.webp" alt=""></span></a><a class="dev d3" href="#twtd"><b>公仔塔防</b><span><img src="/twtd/assets/twtd-stage-101.webp" alt=""></span></a></nav>
+  <nav class="show" aria-label="所有 App"><a class="lap" href="#link"><b>Easy2Link</b><span><img src="/easy2link/assets/easy2link-console.webp" alt=""></span><i></i></a><a class="dev d0" href="#delivery"><b>易送</b><span><img src="/assets/easy2delivery-hero.webp" alt=""></span></a><a class="dev d1" href="#ride"><b>車伴</b><span><img src="/easy2ride/assets/easy2ride-garage.webp?v=3" alt=""></span></a><a class="dev d2" href="#baby"><b>輕鬆寶貝</b><span><img src="/easy2baby/assets/easy2baby-timeline.webp" alt=""></span></a><a class="dev d3" href="#twtd"><b>公仔塔防</b><span><img src="/twtd/assets/twtd-battle.webp" alt=""></span></a></nav>
 </header>
 
 <main id="apps">
@@ -261,8 +263,8 @@ body{background:#e6ebec}
   </div>
   <div class="film">
     <video src="/easy2ride/assets/easy2ride-replay.mp4" poster="/easy2ride/assets/easy2ride-replay-poster.webp" muted loop playsinline preload="none" aria-label="旅程重播：沿仰德大道上陽明山的示範路線"></video>
-    <div class="phone"><img src="/easy2ride/assets/easy2ride-garage.webp?v=2" alt="車伴的車庫畫面：下次換機油還剩 318 公里" width="600" height="1260" loading="lazy"></div>
-    <div class="phone two"><img src="/easy2ride/assets/easy2ride-recap.webp" alt="車伴的年度騎乘回顧" width="600" height="1260" loading="lazy"></div>
+    <div class="phone"><img src="/easy2ride/assets/easy2ride-garage.webp?v=3" alt="車伴的車庫畫面：下次換機油還剩 318 公里" width="640" height="1391" loading="lazy"></div>
+    <div class="phone two"><img src="/easy2ride/assets/easy2ride-recap.webp?v=3" alt="車伴的年度騎乘回顧" width="640" height="1391" loading="lazy"></div>
   </div>
   <div class="lane" aria-hidden="true"></div>
 </section>
@@ -274,7 +276,7 @@ body{background:#e6ebec}
     <p class="what">照片照著月齡自動排好，每個第一次都特別收著，還能做成相片書。全家用邀請碼加入，一起看、一起留言。</p>
     <div class="do"><a class="btn" href="https://apps.apple.com/tw/app/easy2baby/id6760773878">App Store 下載</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.easy2live.easy2baby">Google Play 下載</a><a class="btn quiet" href="/easy2baby/">認識輕鬆寶貝</a></div>
   </div>
-  <div class="trio"><figure><figcaption>成長回顧</figcaption><div class="phone"><img src="/assets/easy2baby-recap.webp" alt="輕鬆寶貝自動做的 6 個月回顧影片" width="600" height="1300" loading="lazy"></div></figure><figure><figcaption>時光軸</figcaption><div class="phone"><img src="/easy2baby/assets/easy2baby-timeline.webp" alt="輕鬆寶貝的相簿時光軸，照片依月齡排列" width="600" height="1300" loading="lazy"></div></figure><figure><figcaption>相片書</figcaption><div class="phone"><img src="/assets/easy2baby-book.webp" alt="輕鬆寶貝的相片書預覽" width="600" height="1300" loading="lazy"></div></figure></div>
+  <div class="trio"><figure><figcaption>成長回顧</figcaption><div class="phone"><img src="/assets/easy2baby-recap.webp?v=2" alt="輕鬆寶貝自動做的 6 個月回顧影片" width="600" height="1300" loading="lazy"></div></figure><figure><figcaption>時光軸</figcaption><div class="phone"><img src="/easy2baby/assets/easy2baby-timeline.webp" alt="輕鬆寶貝的相簿時光軸，照片依月齡排列" width="600" height="1300" loading="lazy"></div></figure><figure><figcaption>相片書</figcaption><div class="phone"><img src="/assets/easy2baby-book.webp?v=2" alt="輕鬆寶貝的相片書預覽" width="600" height="1300" loading="lazy"></div></figure></div>
 </section>
 
 <section class="world deliv" id="delivery"><span class="old" id="mod-delivery"></span>
