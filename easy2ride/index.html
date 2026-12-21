@@ -8,15 +8,15 @@
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>車伴 Easy2Ride｜機車保養・揪團・騎乘紀錄 App — easy2live</title>
-    <meta name="description" content="車伴 Easy2Ride：給機車騎士的 App。保養紀錄、證件到期提醒、油耗花費，騎乘路線做成重播影片，還能揪團、組車隊。目前封閉測試中。" />
+    <meta name="description" content="車伴 Easy2Ride：給機車騎士的 App。保養紀錄、證件到期提醒、油耗花費，騎乘路線做成重播影片，還能揪團、組車隊。免費開始、沒有廣告，目前封閉測試中。" />
     <link rel="canonical" href="https://easy2live.net/easy2ride/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="easy2live" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:title" content="車伴 Easy2Ride｜機車保養・揪團・騎乘紀錄 App — easy2live" />
-    <meta property="og:description" content="車伴 Easy2Ride：給機車騎士的 App。保養紀錄、證件到期提醒、油耗花費，騎乘路線做成重播影片，還能揪團、組車隊。目前封閉測試中。" />
+    <meta property="og:description" content="車伴 Easy2Ride：給機車騎士的 App。保養紀錄、證件到期提醒、油耗花費，騎乘路線做成重播影片，還能揪團、組車隊。免費開始、沒有廣告，目前封閉測試中。" />
     <meta property="og:url" content="https://easy2live.net/easy2ride/" />
-    <meta property="og:image" content="https://easy2live.net/assets/og/easy2ride.png" />
+    <meta property="og:image" content="https://easy2live.net/assets/og/easy2ride.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -394,8 +394,6 @@
         padding: 12px 12px 0; text-align: left; width: 100%;
         transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
       }
-      .shot:nth-child(4) { grid-column: 2 / span 2; }
-      .shot:nth-child(5) { grid-column: 4 / span 2; }
       button.shot { font: inherit; color: inherit; cursor: zoom-in; }
       .shot:hover { transform: translateY(-5px); border-color: var(--mc); box-shadow: var(--shadow); }
       .shot img { width: 100%; height: auto; border-radius: 3px; }
@@ -405,6 +403,15 @@
         padding: 10px 2px 12px;
       }
       .shot figcaption .zoom { color: var(--mc); white-space: nowrap; }
+
+      .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
+      .plan { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px; padding: 22px 22px 20px; }
+      .plan.main { border-color: var(--mc); }
+      .plan h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
+      .plan .price { margin: 6px 0 14px; font-size: 1.9rem; font-weight: 900; line-height: 1.2; }
+      .plan .price small { font-size: 0.9rem; font-weight: 500; color: var(--ink-2); }
+      .plan ul { margin: 0; padding: 14px 0 0 1.1em; border-top: 1px dashed var(--line); color: var(--ink-2); font-size: 0.92rem; line-height: 1.8; }
+      .plan-note { margin: 18px 0 0; color: var(--ink-2); font-size: 0.87rem; }
 
       /* FAQ */
       .faq-list { display: grid; gap: 12px; max-width: 860px; }
@@ -533,8 +540,8 @@
         .contact-panel { grid-template-columns: 1fr; }
         .foot-grid { grid-template-columns: 1fr 1fr; }
         .shots { grid-template-columns: 1fr 1fr; }
-        .shot, .shot:nth-child(4), .shot:nth-child(5) { grid-column: auto; }
-        .shot:nth-child(5) { grid-column: 1 / -1; max-width: calc(50% - 7px); justify-self: center; width: 100%; }
+        .shot { grid-column: auto; }
+        .plans { grid-template-columns: 1fr; }
       }
       @media (max-width: 640px) {
         .brand .tag, .sys, .head-nav { display: none; }
@@ -542,9 +549,10 @@
         .brand { margin-right: auto; }
         .brand .word { font-size: 1.15rem; }
         .theme-btn { padding: 8px 12px; margin-left: auto; }
-        .indexbar .wrap { flex-wrap: wrap; overflow-x: visible; padding-top: 6px; padding-bottom: 6px; row-gap: 4px; }
+        .indexbar .wrap { gap: 4px; padding: 6px clamp(10px, 3vw, 18px); }
         .indexbar .cap { display: none; }
-        .idx-btn { flex: 1 1 40%; justify-content: center; border: 1px solid var(--line-soft); border-radius: 4px; min-height: 46px; padding: 10px 8px; font-size: 0.84rem; }
+        .idx-btn { flex: 1 0 auto; justify-content: center; border: 1px solid var(--line-soft); border-radius: 4px; min-height: 44px; padding: 8px 9px; font-size: 0.8rem; }
+        .idx-btn .no { display: none; }
         .idx-btn::after { left: 10px; right: 10px; }
         .stats .wrap { grid-template-columns: 1fr 1fr; padding: 0; }
         .stat { padding: 20px 18px; border-top: 1px solid var(--line-soft); }
@@ -654,7 +662,7 @@
             </p>
             <div class="store-row h-in" style="--d:.5s">
               <a class="store-btn" href="https://testflight.apple.com/join/gu1pxYQd" target="_blank" rel="noopener"><span><span class="plat">iOS — TESTFLIGHT</span><span class="name">加入 iPhone 封閉測試</span></span><span class="arr">↗</span></a>
-              <a class="store-btn" href="https://play.google.com/apps/testing/com.easy2.easy2ride" target="_blank" rel="noopener"><span><span class="plat">ANDROID — GOOGLE PLAY</span><span class="name">加入 Android 封閉測試</span></span><span class="arr">↗</span></a>
+              <a class="store-btn" href="/easy2ride/beta/#android"><span><span class="plat">ANDROID — GOOGLE PLAY</span><span class="name">加入 Android 封閉測試</span></span><span class="arr">→</span></a>
             </div>
             <div class="hero-status h-in" style="--d:.62s">
               <span class="chip"><span class="lamp warn"></span><b>封閉測試中</b><span class="st">iOS・Android 皆可加入</span></span>
@@ -663,15 +671,15 @@
           </div>
 
           <figure class="specimen h-in" style="--d:.5s" aria-label="車伴車庫畫面標本圖">
-            <div class="spec-head"><span>FIG. 02 — GARAGE</span><span>SCREEN 01 / 05</span></div>
+            <div class="spec-head"><span>FIG. 02 — GARAGE</span><span>SCREEN 01 / 06</span></div>
             <div class="spec-stage">
               <span class="measure top">— W 600 —</span>
-              <span class="measure side">H 1317</span>
-              <img src="assets/easy2ride-garage.webp" alt="車伴畫面：車庫，顯示下次換機油剩餘里程與其他保養項目" width="600" height="1317" />
+              <span class="measure side">H 1260</span>
+              <img src="assets/easy2ride-garage.webp?v=2" alt="車伴畫面：車庫，顯示下次換機油剩餘里程與快到期的證件" width="600" height="1260" />
             </div>
             <figcaption class="spec-foot">
               <span class="name">車庫<span>GARAGE — MAINTENANCE</span></span>
-              <p>下次換機油還剩多少、其他保養項目，一眼就知道。</p>
+              <p>下次換機油還剩多少、哪些證件快到期，一眼就知道。</p>
             </figcaption>
           </figure>
         </div>
@@ -680,8 +688,8 @@
       <!-- ================= STATS ================= -->
       <section class="stats" aria-label="車伴數據">
         <div class="wrap">
-          <div class="stat rv"><div class="num"><span data-count="8">8</span><span class="unit">項</span></div><div class="lab">FEATURES<b>保養、提醒、騎乘、揪團功能</b></div></div>
-          <div class="stat rv" style="--d:.08s"><div class="num"><span data-count="5">5</span><span class="unit">個</span></div><div class="lab">SCREENS<b>車庫、旅程、騎乘、服務、車友</b></div></div>
+          <div class="stat rv"><div class="num"><span data-count="12">12</span><span class="unit">項</span></div><div class="lab">FEATURES<b>保養、提醒、騎乘、揪團功能</b></div></div>
+          <div class="stat rv" style="--d:.08s"><div class="num"><span data-count="5">5</span><span class="unit">個</span></div><div class="lab">TABS<b>車庫、騎乘、車友、服務、我的</b></div></div>
           <div class="stat rv" style="--d:.16s"><div class="num"><span data-count="2">2</span><span class="unit">個平台</span></div><div class="lab">PLATFORMS<b>iOS 與 Android 封閉測試中</b></div></div>
           <div class="stat rv" style="--d:.24s"><div class="num"><span data-count="3">3</span><span class="unit">人起</span></div><div class="lab">GROUP MINIMUM<b>公開揪團至少 3 人，不開放一對一</b></div></div>
         </div>
@@ -694,7 +702,8 @@
           <button class="idx-btn" type="button" data-target="features"><span class="no">SEC.01</span>功能總覽</button>
           <button class="idx-btn" type="button" data-target="replay"><span class="no">SEC.02</span>旅程重播</button>
           <button class="idx-btn" type="button" data-target="screens"><span class="no">SEC.03</span>介面</button>
-          <button class="idx-btn" type="button" data-target="faq"><span class="no">SEC.04</span>常見問題</button>
+          <button class="idx-btn" type="button" data-target="plans"><span class="no">SEC.04</span>方案</button>
+          <button class="idx-btn" type="button" data-target="faq"><span class="no">SEC.05</span>常見問題</button>
         </div>
       </nav>
 
@@ -709,16 +718,20 @@
           <p class="sec-lede rv" style="--d:.08s">從保養、證件到每一次出發：車伴把騎士日常會忘記、會想回顧的事，全都收在同一個地方。</p>
           <div class="spec-grid">
             <div class="spec-table rv-l">
-              <div class="spec-row"><span class="k">F.01</span><span class="v">保養紀錄<small>機油、輪胎、煞車，換過什麼、花多少一目了然。</small></span></div>
-              <div class="spec-row"><span class="k">F.02</span><span class="v">到期提醒<small>驗車、保險、駕照、行照到期前通知你。</small></span></div>
-              <div class="spec-row"><span class="k">F.03</span><span class="v">油耗與花費<small>加油自動算油耗，每個月花多少看得到。</small></span></div>
+              <div class="spec-row"><span class="k">F.01</span><span class="v">保養紀錄<small>機油、輪胎、煞車，換過什麼、花多少一目了然。拍收據自動帶入金額與項目，還能匯出保養履歷 PDF。</small></span></div>
+              <div class="spec-row"><span class="k">F.02</span><span class="v">到期提醒<small>驗車、保險、駕照、行照到期前通知你。拍保險卡、停車單、罰單，自動建好期限。</small></span></div>
+              <div class="spec-row"><span class="k">F.03</span><span class="v">油耗與花費<small>加油自動算油耗，電動機車改記換電與充電，每個月花多少看得到。</small></span></div>
               <div class="spec-row"><span class="k">F.04</span><span class="v">記停車<small>拍下柱子編號，地下室收不到定位也記得住樓層。</small></span></div>
+              <div class="spec-row"><span class="k">F.05</span><span class="v">油價與下雨提醒<small>中油每週調價通知你；設好出門時間，會下雨就先提醒。登入後可以打開。</small></span></div>
+              <div class="spec-row"><span class="k">F.06</span><span class="v">緊急與事故處理<small>緊急電話一鍵撥打；出事時一步一步告訴你要拍哪些照片。</small></span></div>
             </div>
             <div class="spec-table rv-r">
-              <div class="spec-row"><span class="k">F.05</span><span class="v">騎乘紀錄<small>路線、里程、時間、爬升，途中隨手拍照。</small></span></div>
-              <div class="spec-row"><span class="k">F.06</span><span class="v">旅程重播<small>3D 地形空中跟拍，路線依速度上色，做成短片分享。</small></span></div>
-              <div class="spec-row"><span class="k">F.07</span><span class="v">揪團與車隊<small>集合點、路線、節奏一次說清楚，出發那小時的天氣也幫你看。</small></span></div>
-              <div class="spec-row"><span class="k">F.08</span><span class="v">安全機制<small>手機驗證、公開揪團至少 3 人、不開放一對一，可檢舉與封鎖。</small></span></div>
+              <div class="spec-row"><span class="k">F.07</span><span class="v">騎乘紀錄<small>路線、里程、時間、爬升與傾角，途中隨手拍照，還有測速照相提醒。</small></span></div>
+              <div class="spec-row"><span class="k">F.08</span><span class="v">旅程重播<small>3D 地形空中跟拍，路線依速度上色，做成短片分享。</small></span></div>
+              <div class="spec-row"><span class="k">F.09</span><span class="v">年度回顧與週報<small>每週日晚上告訴你這週騎了多少；一年的里程做成圖卡分享。</small></span></div>
+              <div class="spec-row"><span class="k">F.10</span><span class="v">揪團<small>集合點、路線、節奏一次說清楚，出發那小時的天氣和活動當天誰到了，都看得到。</small></span></div>
+              <div class="spec-row"><span class="k">F.11</span><span class="v">車隊<small>團內揪團、聊天室、每月里程榜，每週固定的團騎自動開好。</small></span></div>
+              <div class="spec-row"><span class="k">F.12</span><span class="v">安全機制<small>手機驗證、公開揪團至少 3 人、不開放一對一，可檢舉與封鎖。</small></span></div>
             </div>
           </div>
         </div>
@@ -733,7 +746,7 @@
           </div>
           <div class="video-grid">
             <div class="video-frame rv-l">
-              <video controls preload="metadata" poster="assets/easy2ride-detail.webp" playsinline>
+              <video controls preload="metadata" poster="assets/easy2ride-replay-poster.webp" playsinline>
                 <source src="assets/easy2ride-replay.mp4" type="video/mp4" />
                 你的瀏覽器不支援影片播放。
               </video>
@@ -755,47 +768,68 @@
             <span class="no">SEC. 03 — SCREENS</span>
             <h2>介面</h2>
           </div>
-          <p class="sec-lede rv" style="--d:.08s">五個主要畫面，點任何一張可以放大看。</p>
+          <p class="sec-lede rv" style="--d:.08s">App 實際畫面，車輛和車友都是示範資料。點任何一張可以放大看。</p>
           <div class="shots">
-            <button class="shot rv" type="button" data-full="assets/easy2ride-garage.webp" data-cap="FIG. 02-A — 車庫：下次換機油還剩多少、其他保養項目">
-              <img src="assets/easy2ride-garage.webp" alt="車伴畫面：車庫，顯示下次換機油剩餘里程與其他保養項目" width="600" height="1317" loading="lazy" />
+            <button class="shot rv" type="button" data-full="assets/easy2ride-garage.webp?v=2" data-cap="FIG. 02-A — 車庫：下次換機油還剩多少，接下來哪些證件快到期">
+              <img src="assets/easy2ride-garage.webp?v=2" alt="車伴畫面：車庫，下次換機油剩餘里程與快到期的證件" width="600" height="1260" loading="lazy" />
               <figcaption><span>FIG. 02-A 車庫</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
             </button>
-            <button class="shot rv" style="--d:.08s" type="button" data-full="assets/easy2ride-detail.webp" data-cap="FIG. 02-B — 旅程：路線依速度上色、爬升、停等與照片">
-              <img src="assets/easy2ride-detail.webp" alt="車伴畫面：旅程詳情，路線依速度上色，含爬升、停等與照片" width="600" height="1317" loading="lazy" />
-              <figcaption><span>FIG. 02-B 旅程</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            <button class="shot rv" style="--d:0.08s" type="button" data-full="assets/easy2ride-ride.webp?v=2" data-cap="FIG. 02-B — 騎乘：一鍵開始，自動記錄路線、里程與時間">
+              <img src="assets/easy2ride-ride.webp?v=2" alt="車伴畫面：騎乘，開始騎乘按鈕、本月里程與騎乘紀錄" width="600" height="1260" loading="lazy" />
+              <figcaption><span>FIG. 02-B 騎乘</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
             </button>
-            <button class="shot rv" style="--d:.16s" type="button" data-full="assets/easy2ride-ride.webp" data-cap="FIG. 02-C — 騎乘：一鍵開始，自動記錄路線與速度">
-              <img src="assets/easy2ride-ride.webp" alt="車伴畫面：騎乘，一鍵開始，自動記錄路線與速度" width="600" height="1317" loading="lazy" />
-              <figcaption><span>FIG. 02-C 騎乘</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            <button class="shot rv" style="--d:0.16s" type="button" data-full="assets/easy2ride-crew.webp?v=2" data-cap="FIG. 02-C — 車友：我的車隊，依類型找揪團">
+              <img src="assets/easy2ride-crew.webp?v=2" alt="車伴畫面：車友，我的車隊與可以報名的揪團" width="600" height="1260" loading="lazy" />
+              <figcaption><span>FIG. 02-C 車友</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
             </button>
-            <button class="shot rv" type="button" data-full="assets/easy2ride-service.webp" data-cap="FIG. 02-D — 服務：緊急電話、找附近機車行與加油站">
-              <img src="assets/easy2ride-service.webp" alt="車伴畫面：服務，緊急電話、找附近機車行與加油站" width="600" height="1317" loading="lazy" />
-              <figcaption><span>FIG. 02-D 服務</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            <button class="shot rv" type="button" data-full="assets/easy2ride-team.webp?v=2" data-cap="FIG. 02-D — 車隊：團內揪團、聊天室、每月里程榜">
+              <img src="assets/easy2ride-team.webp?v=2" alt="車伴畫面：車隊，團內揪團、聊天室、邀請碼與里程榜" width="600" height="1260" loading="lazy" />
+              <figcaption><span>FIG. 02-D 車隊</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
             </button>
-            <button class="shot rv" style="--d:.08s" type="button" data-full="assets/easy2ride-crew.webp" data-cap="FIG. 02-E — 車友：建立車隊、依類型找揪團">
-              <img src="assets/easy2ride-crew.webp" alt="車伴畫面：車友，建立車隊、依類型找揪團" width="600" height="1317" loading="lazy" />
-              <figcaption><span>FIG. 02-E 車友</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            <button class="shot rv" style="--d:0.08s" type="button" data-full="assets/easy2ride-recap.webp?v=2" data-cap="FIG. 02-E — 年度回顧：一年騎了多少，做成圖卡分享">
+              <img src="assets/easy2ride-recap.webp?v=2" alt="車伴畫面：年度回顧，今年總里程、趟數與每月里程圖" width="600" height="1260" loading="lazy" />
+              <figcaption><span>FIG. 02-E 年度回顧</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
+            </button>
+            <button class="shot rv" style="--d:0.16s" type="button" data-full="assets/easy2ride-service.webp?v=2" data-cap="FIG. 02-F — 服務：緊急電話、事故處理、找附近機車行與加油站">
+              <img src="assets/easy2ride-service.webp?v=2" alt="車伴畫面：服務，緊急電話、事故處理引導與找附近" width="600" height="1260" loading="lazy" />
+              <figcaption><span>FIG. 02-F 服務</span><span class="zoom">TAP TO ZOOM +</span></figcaption>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- ================= SEC.04 FAQ ================= -->
+      <!-- ================= SEC.04 PLANS ================= -->
+      <section class="sec" id="plans">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="no">SEC. 04 — PLANS</span>
+            <h2>免費就很夠用</h2>
+          </div>
+          <p class="sec-lede rv" style="--d:.08s">照顧愛車、報名揪團、加入車隊都免費，也沒有廣告。常揪團、帶車隊的人，再考慮車伴 Plus。</p>
+          <div class="plans">
+            <article class="plan rv"><h3>免費版</h3><p class="price">NT$0</p><ul><li>車庫、保養、加油、證件提醒與雲端備份</li><li>騎乘紀錄看得到最近 20 趟</li><li>報名揪團、加入車隊、聊天</li><li>每月可以發起 2 場揪團</li></ul></article>
+            <article class="plan main rv" style="--d:.08s"><h3>Plus 年訂</h3><p class="price">NT$590<small>／年</small></p><ul><li>14 天免費試用，隨時可以取消</li><li>建立車隊、不限次數發起揪團</li><li>每週固定團騎自動開好</li><li>全部騎乘紀錄與路線雲端備份</li></ul></article>
+            <article class="plan rv" style="--d:.16s"><h3>Plus 終身</h3><p class="price">NT$1,490</p><ul><li>一次付清，永久使用</li><li>功能和年訂完全相同</li><li>不會自動扣款</li></ul></article>
+          </div>
+          <p class="plan-note">封閉測試期間購買都是測試交易，不會真的扣款。實際價格以 App 內顯示為準。</p>
+        </div>
+      </section>
+
+      <!-- ================= SEC.05 FAQ ================= -->
       <section class="sec" id="faq">
         <div class="wrap">
           <div class="sec-head rv">
-            <span class="no">SEC. 04 — FAQ</span>
+            <span class="no">SEC. 05 — FAQ</span>
             <h2>常見問題</h2>
           </div>
           <div class="faq-list">
             <details class="faq-item rv">
               <summary><span class="q">Q.01</span>不登入也能用嗎？<span class="plus" aria-hidden="true">+</span></summary>
-              <div class="a"><p>可以。不登入時資料都只在你的手機上。登入後，車輛、保養、加油紀錄會自動備份到只有你讀得到的雲端，換手機登入就回來；騎乘路線一直留在手機上。</p></div>
+              <div class="a"><p>可以。不登入時資料都只在你的手機上。登入後，車輛、保養、加油紀錄和證件期限會自動備份到只有你讀得到的雲端，換手機登入就回來。騎乘路線在免費版只存在手機，可以自己匯出備份；車伴 Plus 會自動備份到雲端。</p></div>
             </details>
             <details class="faq-item rv" style="--d:.06s">
               <summary><span class="q">Q.02</span>揪團會不會遇到陌生人私訊？<span class="plus" aria-hidden="true">+</span></summary>
-              <div class="a"><p>不會。公開揪團至少 3 人、不開放一對一私訊，報名者都經過手機驗證；聯絡方式只給同團的人看，也可以檢舉與封鎖。</p></div>
+              <div class="a"><p>不會。公開揪團至少 3 人、不開放一對一私訊，發起的人要先驗證手機，預設也只讓驗證過手機的車友報名。聯絡方式要不要填、給誰看由你決定，也可以檢舉與封鎖。</p></div>
             </details>
             <details class="faq-item rv" style="--d:.12s">
               <summary><span class="q">Q.03</span>有計時或排名嗎？<span class="plus" aria-hidden="true">+</span></summary>
@@ -803,7 +837,7 @@
             </details>
             <details class="faq-item rv" style="--d:.18s">
               <summary><span class="q">Q.04</span>什麼時候可以下載？<span class="plus" aria-hidden="true">+</span></summary>
-              <div class="a"><p>現在正在封閉測試，iPhone 和 Android 都可以先加入，點本頁上方的 TestFlight 或 Google Play 按鈕就會看到加入步驟。正式上架後，本頁的按鈕會換成商店下載連結。</p></div>
+              <div class="a"><p>正式版正在等 App Store 和 Google Play 審查。現在可以先加入封閉測試：iPhone 點本頁上方的 TestFlight 按鈕；Android 要先加入測試群組，按鈕會帶你看<a href="/easy2ride/beta/#android">加入步驟</a>。正式上架後，本頁的按鈕會換成商店下載連結。</p></div>
             </details>
           </div>
         </div>
@@ -813,7 +847,7 @@
       <section class="sec" id="apps">
         <div class="wrap">
           <div class="sec-head rv">
-            <span class="no">SEC. 05 — MORE APPS</span>
+            <span class="no">SEC. 06 — MORE APPS</span>
             <h2>其他 App</h2>
           </div>
           <div class="apps-grid">

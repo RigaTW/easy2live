@@ -16,7 +16,7 @@
     <meta property="og:title" content="加入車伴封閉測試｜easy2live" />
     <meta property="og:description" content="車伴正在封閉測試，邀請騎車的朋友先試用：保養與加油紀錄、證件到期提醒、記停車、騎乘紀錄與旅程重播、揪團與車隊。" />
     <meta property="og:url" content="https://easy2live.net/easy2ride/beta/" />
-    <meta property="og:image" content="https://easy2live.net/assets/og/easy2ride-beta.png" />
+    <meta property="og:image" content="https://easy2live.net/assets/og/easy2ride-beta.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -708,13 +708,13 @@
           <figure class="route-panel h-in" style="--d:.5s" aria-label="車伴畫面">
             <div class="spec-head"><span>FIG. 02 — RIDE SHEET</span><span>BETA BUILD</span></div>
             <div class="phone-pair">
-              <button class="shot" type="button" data-full="/easy2ride/assets/easy2ride-garage.webp" data-cap="FIG. 02-A — 車庫：下次換機油還剩多少、其他保養項目">
-                <img src="/easy2ride/assets/easy2ride-garage.webp" alt="車伴畫面：車庫" width="600" height="1317" />
+              <button class="shot" type="button" data-full="/easy2ride/assets/easy2ride-garage.webp?v=2" data-cap="FIG. 02-A — 車庫：下次換機油還剩多少，接下來哪些證件快到期">
+                <img src="/easy2ride/assets/easy2ride-garage.webp?v=2" alt="車伴畫面：車庫" width="600" height="1260" />
                 <figcaption><span>02-A 車庫</span><span class="zoom">ZOOM +</span></figcaption>
               </button>
-              <button class="shot" type="button" data-full="/easy2ride/assets/easy2ride-detail.webp" data-cap="FIG. 02-B — 旅程：路線依速度上色、爬升、停等與照片">
-                <img src="/easy2ride/assets/easy2ride-detail.webp" alt="車伴畫面：旅程詳情" width="600" height="1317" />
-                <figcaption><span>02-B 旅程</span><span class="zoom">ZOOM +</span></figcaption>
+              <button class="shot" type="button" data-full="/easy2ride/assets/easy2ride-ride.webp?v=2" data-cap="FIG. 02-B — 騎乘：一鍵開始，自動記錄路線、里程與時間">
+                <img src="/easy2ride/assets/easy2ride-ride.webp?v=2" alt="車伴畫面：騎乘" width="600" height="1260" />
+                <figcaption><span>02-B 騎乘</span><span class="zoom">ZOOM +</span></figcaption>
               </button>
             </div>
             <figcaption class="route-foot"><span class="name">封閉測試中<span>CLOSED BETA</span></span><span class="seq">iOS・ANDROID</span></figcaption>
@@ -1022,8 +1022,8 @@
           });
           try { localStorage.setItem("beta-os", id); } catch (e) {}
         }
-        var start = /android/i.test(navigator.userAgent) ? "tab-android" : "tab-ios";
-        try { start = localStorage.getItem("beta-os") || start; } catch (e) {}
+        var start = location.hash === "#android" || (location.hash !== "#ios" && /android/i.test(navigator.userAgent)) ? "tab-android" : "tab-ios";
+        if (!/^#(ios|android)$/.test(location.hash)) { try { start = localStorage.getItem("beta-os") || start; } catch (e) {} }
         pick(start);
         tabs.forEach(function (t, i) {
           t.addEventListener("click", function () { pick(t.id); });
