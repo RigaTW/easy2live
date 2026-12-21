@@ -1,4 +1,4 @@
-// 網頁版試玩已搬到 /twtd/play/。這支用來清掉舊位置（/twtd/）留下的 service worker 與快取，
+// 網頁版試玩已下架。這支用來清掉舊位置（/twtd/）留下的 service worker 與快取，
 // 讓 /twtd/ 正常顯示介紹頁。
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) {
