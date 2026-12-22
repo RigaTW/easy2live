@@ -1,0 +1,15 @@
+/* 全站共用的手機外框：同寬、同邊框粗細，只有 iPhone 與 Android 兩種規格。
+   比例都用 %，放大縮小時圓角跟著等比。放在各頁 <style> 之後載入。 */
+.phone{display:flow-root;position:relative;padding:0!important;border:0!important;overflow:visible!important;background:#14191b!important;
+  border-radius:7.6%/3.46%!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 22px 34px -18px rgba(10,20,20,.55)!important}
+.phone img{display:block;width:93.6%!important;height:auto!important;max-width:none;margin:3.2%!important;aspect-ratio:auto!important;border-radius:4.7%/2.06%!important}
+.phone.ios{border-radius:11%/5.24%!important}
+.phone.ios img{border-radius:8.3%/3.82%!important}
+/* 側邊按鍵：右側電源；iPhone 左側多一顆音量鍵 */
+.phone::before,.phone.ios::after{content:"";position:absolute;width:1.3%;background:#14191b}
+.phone::before{right:-1.1%;top:24%;height:9%;border-radius:0 3px 3px 0}
+.phone.ios::after{left:-1.1%;top:21%;height:12%;border-radius:3px 0 0 3px}
+.phone:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.trio .phone{position:relative!important;inset:auto!important}
+@media (max-width:900px){.pair .phone,.bag .duo .phone:nth-child(n){position:relative!important;inset:auto!important}}
+dialog img{border-radius:14px!important}
