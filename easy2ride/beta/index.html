@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e6ebec">
-<title>加入車伴封閉測試｜easy2live</title>
-<meta name="description" content="車伴正在封閉測試，邀請騎車的朋友先試用：保養與加油紀錄、證件到期提醒、記停車、騎乘紀錄與旅程重播、揪團與車隊。">
+<title>加入車伴 Android 封閉測試｜easy2live</title>
+<meta name="description" content="車伴 Android 版正在封閉測試，邀請騎車的朋友先試用（iPhone 版已在 App Store 上架）：保養與加油紀錄、證件到期提醒、記停車、騎乘紀錄與旅程重播、揪團與車隊。">
 <link rel="canonical" href="https://easy2live.net/easy2ride/beta/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="easy2live">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="加入車伴封閉測試｜easy2live">
-<meta property="og:description" content="車伴正在封閉測試，邀請騎車的朋友先試用：保養與加油紀錄、證件到期提醒、記停車、騎乘紀錄與旅程重播、揪團與車隊。">
+<meta property="og:title" content="加入車伴 Android 封閉測試｜easy2live">
+<meta property="og:description" content="車伴 Android 版正在封閉測試，邀請騎車的朋友先試用（iPhone 版已在 App Store 上架）：保養與加油紀錄、證件到期提醒、記停車、騎乘紀錄與旅程重播、揪團與車隊。">
 <meta property="og:url" content="https://easy2live.net/easy2ride/beta/">
-<meta property="og:image" content="https://easy2live.net/assets/og/easy2ride-beta.png?v=7">
+<meta property="og:image" content="https://easy2live.net/assets/og/easy2ride-beta.png?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -214,6 +214,10 @@ details p{padding-right:0}
 .know{padding:56px var(--pad) 20px}
 .know .list div{grid-template-columns:1fr}
 }
+
+.btn.store{width:198px;padding:0;justify-content:center;gap:10px;white-space:nowrap}
+.btn.store svg{width:22px;height:22px;flex:none}
+@media (max-width:480px){.btn.store{width:calc(50% - 6px);min-width:158px;gap:8px;font-size:.95rem}.btn.store svg{width:20px;height:20px}}
 </style>
 <link rel="stylesheet" href="/assets/css/phone.css?v=4">
 </head>
@@ -222,18 +226,17 @@ details p{padding-right:0}
 <header class="top"><a class="logo" href="/">easy2live</a><nav aria-label="主選單"><a href="/easy2ride/">介紹</a><a href="#steps">步驟</a><a href="#notes">須知</a></nav></header>
 <main>
 <section class="world dark start">
-  <div class="copy"><div class="who"><img src="/easy2ride/assets/easy2ride-icon.webp" alt="" width="256" height="256">車伴封閉測試</div>
+  <div class="copy"><div class="who"><img src="/easy2ride/assets/easy2ride-icon.webp" alt="" width="256" height="256">車伴 Android 封閉測試</div>
   <h1>正式上路前，<br>先陪我們騎一段。</h1>
-  <p class="lead">加入大約 2 分鐘，全部免費。上架前，我們想先請騎車的朋友用用看。</p></div>
+  <p class="lead">加入大約 2 分鐘，全部免費。Android 版上架前，我們想先請騎車的朋友用用看。iPhone 版已經上架，直接下載就好。</p></div>
   <div class="solo"><div class="phone ios" style="cursor:default"><img src="/easy2ride/assets/easy2ride-garage.webp?v=6" alt="車伴的車庫畫面：下次換機油還剩 318 公里" width="640" height="1391"></div><div class="phone" style="cursor:default"><img src="/easy2ride/assets/easy2ride-garage-android.webp?v=6" alt="Android 上的車伴車庫畫面" width="640" height="1458"></div></div>
   <div class="lane" aria-hidden="true"></div>
 </section>
 <section class="world steps" id="steps">
   <div class="pick"><h2>你的手機是哪一種？</h2>
   <div class="tabs" role="tablist" aria-label="選擇手機系統"><button type="button" role="tab" id="tab-ios" aria-controls="p-ios" aria-selected="true">iPhone</button><button type="button" role="tab" id="tab-android" aria-controls="p-android" aria-selected="false">Android</button></div></div>
-  <div id="p-ios" role="tabpanel" aria-labelledby="tab-ios"><p class="need">需要 iOS 15.5 以上的 iPhone，和你平常用的 Apple 帳號。</p><ol class="route"><li><i aria-hidden="true">1</i><div><h3>安裝 TestFlight</h3><p>TestFlight 是 Apple 官方的測試版 App 商店，從 App Store 免費下載。</p></div><a class="btn" href="https://apps.apple.com/tw/app/testflight/id899247664">下載 TestFlight</a></li><li><i aria-hidden="true">2</i><div><h3>打開車伴的邀請連結</h3><p>在 iPhone 上點這個按鈕，TestFlight 會跳出車伴，按「接受」。</p></div><a class="btn" href="https://testflight.apple.com/join/gu1pxYQd">打開邀請連結</a></li><li><i aria-hidden="true">3</i><div><h3>安裝車伴，出門騎一趟</h3><p>按「安裝」就好。之後有新版本，TestFlight 會通知你更新。</p></div></li><li><i aria-hidden="true">4</i><div><h3>完成，開始用車伴</h3><p>不登入也能用車庫和騎乘紀錄；要揪團或加入車隊再登入就好。</p></div></li></ol></div>
-  <div id="p-android" role="tabpanel" aria-labelledby="tab-android"><p class="need">需要 Android 7.0 以上的手機，和一個 Google 帳號。加入群組、成為測試人員、安裝 App，三個步驟都要用<strong>同一個</strong> Google 帳號。</p><ol class="route"><li><i aria-hidden="true">1</i><div><h3>加入測試群組</h3><p>在 Google 群組頁面按「加入群組」（群組信箱 <span class="nb">e2l-testers@googlegroups.com</span>）。群組不會寄信給你，成員名單也不公開。</p></div><a class="btn" href="https://groups.google.com/g/e2l-testers">加入測試群組</a></li><li><i aria-hidden="true">2</i><div><h3>在 Google Play 成為測試人員</h3><p>用同一個 Google 帳號打開，按「成為測試人員」。剛加入群組的話，可能要等幾分鐘才會生效。</p></div><a class="btn" href="https://play.google.com/apps/testing/com.easy2.easy2ride">成為測試人員</a></li><li><i aria-hidden="true">3</i><div><h3>從 Google Play 安裝車伴</h3><p>一樣用同一個帳號安裝，之後會跟一般 App 一樣自動更新。</p></div><a class="btn" href="https://play.google.com/store/apps/details?id=com.easy2.easy2ride">到 Google Play 安裝</a></li><li><i aria-hidden="true">4</i><div><h3>完成，開始用車伴</h3><p>不登入也能用車庫和騎乘紀錄；要揪團或加入車隊再登入就好。</p></div></li></ol></div>
-  <p class="stuck">如果連結說 App 還不能用，通常是剛加入、還在生效中，請過幾分鐘再試。</p>
+  <div id="p-ios" role="tabpanel" aria-labelledby="tab-ios"><p class="need">iPhone 版已經正式上架，不用加入測試。需要 iOS 15.5 以上。</p><ol class="route"><li><i aria-hidden="true">1</i><div><h3>從 App Store 下載車伴</h3><p>之前用 TestFlight 測試過的朋友，也請改裝這個正式版。</p></div><a class="btn store" href="https://apps.apple.com/tw/app/id6834786724" aria-label="從 App Store 下載"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a></li><li><i aria-hidden="true">2</i><div><h3>完成，開始用車伴</h3><p>不登入也能用車庫和騎乘紀錄；要揪團或加入車隊再登入就好。</p></div></li></ol></div>
+  <div id="p-android" role="tabpanel" aria-labelledby="tab-android"><p class="need">需要 Android 7.0 以上的手機，和一個 Google 帳號。加入群組、成為測試人員、安裝 App，三個步驟都要用<strong>同一個</strong> Google 帳號。</p><ol class="route"><li><i aria-hidden="true">1</i><div><h3>加入測試群組</h3><p>在 Google 群組頁面按「加入群組」（群組信箱 <span class="nb">e2l-testers@googlegroups.com</span>）。群組不會寄信給你，成員名單也不公開。</p></div><a class="btn" href="https://groups.google.com/g/e2l-testers">加入測試群組</a></li><li><i aria-hidden="true">2</i><div><h3>在 Google Play 成為測試人員</h3><p>用同一個 Google 帳號打開，按「成為測試人員」。剛加入群組的話，可能要等幾分鐘才會生效。</p></div><a class="btn" href="https://play.google.com/apps/testing/com.easy2.easy2ride">成為測試人員</a></li><li><i aria-hidden="true">3</i><div><h3>從 Google Play 安裝車伴</h3><p>一樣用同一個帳號安裝，之後會跟一般 App 一樣自動更新。</p></div><a class="btn" href="https://play.google.com/store/apps/details?id=com.easy2.easy2ride">到 Google Play 安裝</a></li><li><i aria-hidden="true">4</i><div><h3>完成，開始用車伴</h3><p>不登入也能用車庫和騎乘紀錄；要揪團或加入車隊再登入就好。</p></div></li></ol><p class="stuck">如果連結說 App 還不能用，通常是剛加入、還在生效中，請過幾分鐘再試。</p></div>
 </section>
 <script>
 (function(){
@@ -253,11 +256,11 @@ details p{padding-right:0}
   });
 })();
 </script>
-<section class="world days" id="notes"><h2>請陪我們騎滿 14 天</h2>
+<section class="world days" id="notes"><h2>Android 車友，請陪我們騎滿 14 天</h2>
 <p class="lead">Google Play 規定，新 App 要有測試者連續使用 14 天才能正式上架。這段時間請留著車伴、不要退出測試，偶爾打開記一筆加油、騎一趟就很夠了。</p>
 <ul class="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul><div class="ends" aria-hidden="true"><span>第 1 天</span><span>第 14 天</span></div></section>
 <section class="know"><h2>先知道這幾件事</h2>
-<dl class="list"><div><dt>測試期間買 Plus 不會扣款</dt><dd>在 App 裡訂閱或買斷車伴 Plus，都是商店的測試交易：iPhone 會顯示「沙盒環境」，Android 付款畫面會標示「測試」，不會真的收錢。</dd></div><div><dt>遇到問題，直接告訴我們</dt><dd>任何卡住、看不懂、想要的功能，都歡迎寫信到 <a href="mailto:service@easy2live.net">service@easy2live.net</a>。iPhone 也可以在 TestFlight 裡截圖回報。</dd></div><div><dt>你的資料</dt><dd>加入 Google 群組時，只有開發者看得到你的 Google 帳號信箱，名單不公開。車伴怎麼處理資料，請看<a href="/easy2ride/privacy.html">隱私權政策</a>。</dd></div></dl></section>
+<dl class="list"><div><dt>Android 測試期間買 Plus 不會扣款</dt><dd>在 App 裡訂閱或買斷車伴 Plus，都是 Google Play 的測試交易，付款畫面會標示「測試」，不會真的收錢。iPhone 是正式版，購買會依 App Store 顯示的價格收費。</dd></div><div><dt>遇到問題，直接告訴我們</dt><dd>任何卡住、看不懂、想要的功能，都歡迎寫信到 <a href="mailto:service@easy2live.net">service@easy2live.net</a>。也可以從 App 裡「我的 → 意見回饋」回報。</dd></div><div><dt>你的資料</dt><dd>加入 Google 群組時，只有開發者看得到你的 Google 帳號信箱，名單不公開。車伴怎麼處理資料，請看<a href="/easy2ride/privacy.html">隱私權政策</a>。</dd></div></dl></section>
 </main>
 <footer class="end" id="contact"><section id="apps"><h2>也看看其他作品</h2>
 <nav class="more" aria-label="其他 App"><a href="/easy2baby/"><img src="/easy2ride/assets/easy2baby-icon.webp" alt="" loading="lazy">輕鬆寶貝</a><a href="/twtd/"><img src="/assets/twtd-icon.webp?v=2" alt="" loading="lazy">台灣公仔塔防</a><a href="/easy2link/"><img src="/assets/easy2link-icon.webp?v=2" alt="" loading="lazy">Easy2Link</a><a href="/easy2delivery/"><img src="/easy2ride/assets/easy2delivery-icon.webp" alt="" loading="lazy">易送</a><a href="/design/"><img src="/assets/img/design/44-icon.webp" alt="" loading="lazy">室內設計</a></nav></section>
