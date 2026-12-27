@@ -70,8 +70,6 @@ h1,h2{font-weight:900;line-height:1.22;text-wrap:balance;word-break:keep-all;ove
 .ride .btn{--b:var(--lane);--t:#1d2122}
 .ride .btn.quiet{color:#fff}
 .film{position:relative;z-index:1}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film .phone{position:absolute;left:-118px;bottom:-70px;width:min(266px,46%)}
 .lane{position:absolute;left:0;bottom:44px;height:12px;width:56%;background:repeating-linear-gradient(90deg,var(--lane) 0 74px,transparent 74px 130px)}
 .baby{background:var(--fog);color:var(--fog-ink);min-height:800px;padding:100px var(--pad) 0}
 .baby .copy{position:relative;z-index:3;max-width:640px}
@@ -126,8 +124,6 @@ body{font-size:16px}
 .ride,.deliv,.remote,.me{grid-template-columns:minmax(0,1fr)}
 .ride{min-height:0}
 .ride .copy{padding:72px var(--pad) 60px}
-.film{height:600px}
-.film .phone{left:20px;bottom:-60px;width:200px}
 .lane{display:none}
 .baby{min-height:0;padding:72px var(--pad) 440px}
 .baby .phone{right:auto;left:50%;margin-left:-125px;bottom:-130px;width:250px}
@@ -155,7 +151,6 @@ body{font-size:16px}
 .baby .trio{align-self:start;padding-top:80px}
 .deliv{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:760px}
 .map .trio{padding:70px clamp(20px,3vw,48px) 0;color:#17262d}
-.film .phone.two{left:auto;right:28px;bottom:-190px;width:min(232px,38%)}
 .toys{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:clamp(24px,4vw,64px);text-align:left;padding-top:0;height:900px;align-content:center}
 .toys .copy{align-self:end}
 .toys .who,.toys .do{justify-content:flex-start}
@@ -184,8 +179,6 @@ body{font-size:16px}
 .deliv{display:flex;flex-direction:column}
 .trio,.map .trio,.baby .trio,.toys .trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px var(--pad) 44px;margin:0;gap:16px;scrollbar-width:none}
 .trio figure,.trio figure:nth-child(2){flex:0 0 min(64vw,250px);max-width:none;padding-top:0;scroll-snap-align:center}
-.film .phone.two{right:20px;width:150px;bottom:-60px}
-.film .phone{width:178px}
 }
 .old{position:absolute;top:0;left:0}
 body{background:#e6ebec}
@@ -197,13 +190,12 @@ body{background:#e6ebec}
 .world,.end{border-radius:28px;margin-bottom:20px}
 .end{background:none;padding:80px var(--pad) 40px;margin-bottom:0}
 .copy h2{font-size:clamp(2.1rem,3.7vw,3.05rem)}
-.ride{min-height:700px}.ride .copy{padding:80px 116px 80px var(--pad)}.film .phone{left:-96px;width:226px;bottom:44px}.film .phone.two{width:196px;right:22px;bottom:44px}
+.ride{min-height:700px}.ride .copy{padding:64px 0 64px var(--pad)}
 .remote{min-height:560px;padding-top:84px}
 .baby .copy h2{font-size:clamp(1.9rem,3.3vw,2.6rem)}
 .toys{height:auto;padding:64px var(--pad) 44px;row-gap:34px}.toys .copy{align-self:center}.toys .trio{grid-row:1;margin-top:0}
 .toys .shelf{grid-column:1/-1;grid-template-columns:repeat(6,1fr);max-width:none;margin:0;gap:18px}.toy{padding-bottom:0}.toy b{font-size:1.1rem}.toy span{font-size:.88rem}
 }
-@media (max-width:900px){.film .phone,.film .phone.two{width:158px;bottom:28px}}
 
 .btn.store{width:198px;padding:0;justify-content:center;gap:10px;white-space:nowrap}
 .btn.store svg{width:22px;height:22px;flex:none}
@@ -238,7 +230,6 @@ body{background:#e6ebec}
 .baby{padding:64px var(--pad)}.baby .trio{padding:0;align-self:center}
 .map .trio{padding:56px 40px}
 .toys .trio{align-self:center}
-.film .phone,.film .phone.two{width:212px;bottom:50%;transform:translateY(50%)}
 }
 @media (min-width:901px) and (max-width:1080px){.dev b{font-size:.84rem;padding:5px 8px}}
 @media (max-width:900px){
@@ -277,6 +268,15 @@ body{background:#e6ebec}
 @media (min-width:700px) and (max-width:900px){.stage{height:470px}.act{grid-template-columns:.8fr 1.2fr;grid-template-rows:none;padding:0 32px}.kit .screen{width:310px}.kit .screen+.phone{width:120px;margin:60px 0 0 -70px}.kit .phone{width:158px}.pick{grid-template-columns:repeat(6,1fr);gap:2px}.pick button{font-size:.86rem}}
 .pick button:focus-visible,.act .go:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.act,.act.on{transition:none}}
+/* 車伴：影片完整露出，手機截圖排旁邊（電腦一支、手機版兩支在下面），不疊在影片上 */
+.ride{grid-template-columns:minmax(0,1fr) auto}
+.film{display:flex;align-items:center;gap:28px;padding:44px 48px 44px 28px}
+.film video{width:344px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0d1112;flex:none;order:2}
+.film .phone{width:196px;flex:none}
+@media (min-width:901px){.film .phone.two{display:none}}
+@media (min-width:901px) and (max-width:1080px){.film{gap:20px;padding:40px 32px 40px 16px}.film video{width:290px}.film .phone{width:150px;border-width:6px;border-radius:26px}.film .phone img{border-radius:20px}}
+@media (max-width:900px){.ride{grid-template-columns:minmax(0,1fr)}.ride .copy{padding-bottom:36px}
+.film{flex-wrap:wrap;justify-content:center;gap:24px 18px;padding:0 var(--pad) 64px}.film video{order:0;width:min(100%,400px);margin:0 calc(50% - 200px)}.film .phone{width:min(calc(50% - 9px),191px)}}
 @media (max-width:480px){.top{gap:12px}.logo{gap:8px;font-size:1.2rem}.logo img{width:36px;height:36px;border-radius:9px}.top nav{gap:16px}.top nav a{white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="/assets/css/phone.css?v=4">
@@ -297,7 +297,7 @@ body{background:#e6ebec}
     <p class="state">iPhone 版已在 App Store 上架。Android 封閉測試中，<a href="/easy2ride/beta/#android">歡迎加入</a>。</p>
   </div>
   <div class="film">
-    <video src="/easy2ride/assets/easy2ride-replay.mp4" poster="/easy2ride/assets/easy2ride-replay-poster.webp" muted loop playsinline preload="none" aria-label="旅程重播：沿仰德大道上陽明山的示範路線"></video>
+    <video src="/easy2ride/assets/easy2ride-replay.mp4?v=2" poster="/easy2ride/assets/easy2ride-replay-poster.webp?v=2" muted loop playsinline preload="none" aria-label="旅程重播：沿大漢溪的一段騎乘，經過拍照點停下來看照片"></video>
     <div class="phone ios"><img src="/easy2ride/assets/easy2ride-garage.webp?v=6" alt="車伴的車庫畫面：下次換機油還剩 318 公里" width="640" height="1391" loading="lazy"></div>
     <div class="phone ios two"><img src="/easy2ride/assets/easy2ride-recap.webp?v=6" alt="車伴的年度騎乘回顧" width="640" height="1391" loading="lazy"></div>
   </div>
