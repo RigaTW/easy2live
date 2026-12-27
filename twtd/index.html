@@ -220,7 +220,17 @@ details p{padding-right:0}
 .join .tag{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;color:var(--ink2)}
 .join .tag p{margin-top:10px;max-width:34em}.join .do{margin:0}
 dialog img{height:auto;width:auto;max-height:88vh;max-width:94vw;border-radius:16px}
-@media (min-width:901px) and (max-width:1100px){.bag{grid-template-columns:minmax(0,1fr) 400px}.bag .duo .phone:nth-child(n){width:192px}.team{width:430px}.shelf{grid-template-columns:repeat(7,1fr)}.stage{grid-template-columns:320px minmax(0,1fr)}.land{grid-template-columns:minmax(0,1fr) 440px}.trip{grid-template-columns:200px 200px minmax(0,1fr)}}
+.run{background:var(--r);color:#fff}.run .copy{grid-column:1;grid-row:1;padding:0}.run{grid-template-columns:minmax(0,1fr) 250px 250px}.run .phone:nth-child(2){margin-top:0}.run .phone:nth-child(3){margin-top:60px}
+.run .list div{border-color:rgba(255,255,255,.32)}
+/* 加入測試 */
+.join .tag{display:block}.join .tag>p{max-width:36em}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:34px}
+.ways>div{border-top:3px solid var(--ink2);padding-top:20px}
+.ways h3{font-size:1.5rem;font-weight:900}
+.ways ol{margin:12px 0 0;padding-left:1.4em}.ways li{margin-top:8px}.ways li::marker{font-weight:900}
+.join .ways .do{margin-top:24px}
+.join .tag .talk{margin-top:36px}
+@media (min-width:901px) and (max-width:1100px){.run{grid-template-columns:minmax(0,1fr) 200px 200px!important}.bag{grid-template-columns:minmax(0,1fr) 400px}.bag .duo .phone:nth-child(n){width:192px}.team{width:430px}.shelf{grid-template-columns:repeat(7,1fr)}.stage{grid-template-columns:320px minmax(0,1fr)}.land{grid-template-columns:minmax(0,1fr) 440px}.trip{grid-template-columns:200px 200px minmax(0,1fr)}}
 @media (max-width:900px){
 .top nav{gap:14px}.top nav a{white-space:nowrap;font-size:.92rem}
 .bag{display:block;height:auto;padding:22px 16px 0}
@@ -238,19 +248,20 @@ dialog img{height:auto;width:auto;max-height:88vh;max-width:94vw;border-radius:1
 .stage .list div{grid-template-columns:1fr;gap:0}
 .phone{border-width:5px;border-radius:24px}.phone img{border-radius:19px}
 .join{padding:22px 16px}.join .do{width:100%}
+.ways{grid-template-columns:1fr}.run{grid-template-columns:1fr 1fr}.run .copy{grid-column:1/-1}.run .phone:nth-child(3){margin-top:34px}
 }
 </style>
 <link rel="stylesheet" href="/assets/css/phone.css?v=4">
 </head>
 <body>
 <div class="page" id="top">
-<header class="top"><a class="logo" href="/">easy2live</a><nav aria-label="主選單"><a href="#play">玩法</a><a href="#pets">公仔</a><a href="#map">關卡</a><a href="#faq">常見問題</a></nav></header>
+<header class="top"><a class="logo" href="/">easy2live</a><nav aria-label="主選單"><a href="#play">玩法</a><a href="#pets">公仔</a><a href="#map">關卡</a><a href="#join">加入測試</a></nav></header>
 <main>
 <section class="world bag">
   <div class="tag"><div class="who"><img src="assets/twtd-icon.webp?v=2" alt="" width="256" height="256">台灣公仔塔防</div>
   <h1>珍奶和黑熊，<br>守護台灣。</h1>
   <p class="lead">把台灣公仔放到路邊，擋下灰塵球、詐騙來電和颱風。完全免費，沒有內購、廣告和抽卡。</p>
-  <div class="do"><a class="btn" href="#play">看怎麼玩</a><a class="btn quiet" href="#pets">看 42 隻公仔</a></div></div>
+  <div class="do"><a class="btn" href="#join">加入測試</a><a class="btn quiet" href="#play">看怎麼玩</a></div></div>
   <div class="duo"><button class="phone zoom" type="button" aria-label="放大看：在北門守關，五隻公仔擋住怪物"><img src="assets/twtd-battle.webp?v=6" alt="在北門守關，五隻公仔擋住怪物" width="640" height="1458"></button><button class="phone zoom" type="button" aria-label="放大看：公仔圖鑑，波波三級的金冠造型"><img src="assets/twtd-dex.webp?v=6" alt="公仔圖鑑，波波三級的金冠造型" width="640" height="1458"></button></div>
   <div class="team"><img src="assets/pets/pet-1-3.webp?v=2" alt="台灣黑熊黑寶" width="480" height="480"><img src="assets/pets/pet-3-3.webp?v=2" alt="珍珠奶茶波波" width="480" height="480"><img src="assets/pets/pet-46-1.webp?v=2" alt="鹽酥雞塔塔" width="480" height="480"><img src="assets/pets/pet-51-1.webp?v=2" alt="藍白拖拖拖" width="480" height="480"></div>
 </section>
@@ -281,15 +292,24 @@ dialog img{height:auto;width:auto;max-height:88vh;max-width:94vw;border-radius:1
   <ul><li><img src="assets/foe-scam_call.webp" alt="" width="256" height="256" loading="lazy"><b>詐騙來電</b><span>前三分之一的路半透明，公仔瞄不到</span></li><li><img src="assets/foe-fake_news.webp" alt="" width="256" height="256" loading="lazy"><b>假訊息</b><span>會飛，打散變成兩則小謠言</span></li><li><img src="assets/foe-road_hog.webp" alt="" width="256" height="256" loading="lazy"><b>路霸三角錐</b><span>有護甲，1 級公仔打不太動</span></li><li><img src="assets/foe-scalper.webp" alt="" width="256" height="256" loading="lazy"><b>黃牛</b><span>跑超快，不扣命，但會偷走金幣</span></li><li><img src="assets/foe-loud_scooter.webp" alt="" width="256" height="256" loading="lazy"><b>炸街機車</b><span>很吵，還會突然往前衝</span></li><li><img src="assets/foe-fake_drink.webp" alt="" width="256" height="256" loading="lazy"><b>黑心飲料</b><span>幫身邊的同伴補血</span></li><li><img src="assets/foe-truck.webp" alt="" width="256" height="256" loading="lazy"><b>宣傳車</b><span>太吵了，公仔的射程變短</span></li><li><img src="assets/foe-boss_blackout.webp" alt="" width="256" height="256" loading="lazy"><b>大停電</b><span>頭目，讓附近的公仔斷電</span></li></ul>
 </section>
 
+<section class="world trip run" id="endless">
+  <div class="copy"><h2>拿到三星，<br>就來挑戰無限。</h2>
+  <dl class="list"><div><dt>沒有最後一波</dt><dd>怪物越來越強，看你能撐到第幾波。</dd></div><div><dt>每 5 波選強化</dt><dd>三選一，夜市開張、平安符、財神到，共 9 種。</dd></div><div><dt>滿級還能突破</dt><dd>升到 3 級的公仔，可以繼續花金幣變強。</dd></div><div><dt>最佳紀錄</dt><dd>每一關各記各的，下次再來破。</dd></div></dl></div>
+  <button class="phone zoom" type="button" aria-label="放大看：無限挑戰準備開始第 10 波，下一波是頭目戰"><img src="assets/twtd-endless.webp?v=1" alt="無限挑戰準備開始第 10 波，下一波是頭目戰" width="640" height="1458" loading="lazy"></button><button class="phone zoom" type="button" aria-label="放大看：守住第 5 波後，三張強化選一張"><img src="assets/twtd-boon.webp?v=1" alt="守住第 5 波後，三張強化選一張" width="640" height="1458" loading="lazy"></button>
+</section>
+
 <section class="world trip" id="travel">
   <button class="phone zoom" type="button" aria-label="放大看：旅行頁：在外面的公仔、旅行相簿和可以去的地方"><img src="assets/twtd-travel.webp?v=6" alt="旅行頁：在外面的公仔、旅行相簿和可以去的地方" width="640" height="1458" loading=lazy></button><button class="phone zoom" type="button" aria-label="放大看：塔塔在西門町的旅行照和旅行日記"><img src="assets/twtd-photo.webp?v=6" alt="塔塔在西門町的旅行照和旅行日記" width="640" height="1458" loading=lazy></button>
   <div class="copy"><h2>打完仗，<br>派牠去玩。</h2>
   <dl class="list"><div><dt>116 個景點</dt><dd>全台都能去，不用先過關。</dd></div><div><dt>旅行照</dt><dd>回來會帶照片和日記，每次都不一樣。</dd></div><div><dt>紀念品</dt><dd>也會帶補給金幣，下一關開局多一點。</dd></div><div><dt>集章冊</dt><dd>第一次去的地方，蓋一個章。</dd></div></dl></div>
 </section>
 
-<section class="faq" id="faq"><h2>常見問題</h2><div><details><summary>要錢嗎？</summary><p>不用。沒有內購、廣告和訂閱。金幣只在關卡裡用，不能用錢買。</p></details><details><summary>現在可以在哪裡玩？</summary><p>目前是測試版，還沒上架 Google Play 和 App Store。上架後會在這裡放下載連結。</p></details><details><summary>iPhone 可以玩嗎？</summary><p>還沒有 iPhone 版。</p></details><details><summary>全台灣都能玩嗎？</summary><p>關卡目前開放台北 28 關和新北 30 關，其他縣市準備中。旅行景點則是全台都有。</p></details><details><summary>42 隻公仔都拿得到嗎？</summary><p>現在拿得到 21 隻。另外 21 隻的家鄉關卡還沒開放，可以先在圖鑑看造型和介紹。</p></details><details><summary>進度會不見嗎？</summary><p>進度自動存在手機裡。Android 版可以登入 Google 帳號，把進度存到雲端，換手機也能接著玩。</p></details><details><summary>測試版會傳什麼資料？</summary><p>測試版會傳送匿名的遊玩紀錄，用來調整關卡難度，不記名字和帳號，在設定裡可以關掉。</p></details></div></section>
+<section class="faq" id="faq"><h2>常見問題</h2><div><details><summary>要錢嗎？</summary><p>不用。沒有內購、廣告和訂閱。金幣只在關卡裡用，不能用錢買。</p></details><details><summary>現在可以在哪裡玩？</summary><p>目前是測試版，還沒上架 Google Play 和 App Store。Android 手機可以<a href="#join">直接下載測試版</a>。</p></details><details><summary>iPhone 可以玩嗎？</summary><p>iPhone 版正在內部測試，還沒開放加入。開放後會把 TestFlight 加入連結放在<a href="#join">這裡</a>。</p></details><details><summary>全台灣都能玩嗎？</summary><p>關卡目前開放台北 28 關和新北 30 關，其他縣市準備中。旅行景點則是全台都有。</p></details><details><summary>42 隻公仔都拿得到嗎？</summary><p>現在拿得到 21 隻。另外 21 隻的家鄉關卡還沒開放，可以先在圖鑑看造型和介紹。</p></details><details><summary>進度會不見嗎？</summary><p>進度自動存在手機裡。Android 版可以登入 Google 帳號，把進度存到雲端，換手機也能接著玩。</p></details><details><summary>測試版會傳什麼資料？</summary><p>Android 測試版會傳送匿名的遊玩紀錄，用來調整關卡難度，不記名字和帳號，在設定裡可以關掉。</p></details></div></section>
 
-<section class="world join" id="contact"><div class="tag"><div><h2>還在測試中</h2><p>還沒上架商店，上架後會在這裡放下載連結。有想法或想合作，歡迎寫信。</p></div><div class="do"><a class="btn" href="mailto:service@easy2live.net?subject=%5B%E5%8F%B0%E7%81%A3%E5%85%AC%E4%BB%94%E5%A1%94%E9%98%B2%5D">寫信給我們</a></div></div></section>
+<section class="world join" id="join"><div class="tag"><h2>一起來測試</h2><p>免費，不用申請。遊戲還在調整，難度和畫面會變。</p>
+  <div class="ways"><div><h3>Android</h3><ol><li>用手機打開下載頁，點 Assets 裡的 <b>.apk</b> 檔。</li><li>手機會問要不要允許安裝，選允許。</li><li>之後打開遊戲就會檢查新版，不用再回來下載。</li></ol><div class="do"><a class="btn" href="https://github.com/RigaTW/TaiwanTowerDefender-beta/releases/latest">下載 Android 測試版</a></div></div>
+  <div id="ios"><h3>iPhone 和 iPad</h3><p>正在內部測試，還沒開放加入。開放後這裡會放 TestFlight 連結，點了就能自己加入，不用等我們邀請。</p></div></div>
+  <p class="talk">有想法或想合作，歡迎<a href="mailto:service@easy2live.net?subject=%5B%E5%8F%B0%E7%81%A3%E5%85%AC%E4%BB%94%E5%A1%94%E9%98%B2%5D">寫信給我們</a>。</p></div></section>
 </main>
 <footer class="end" id="contact"><section id="apps"><h2>也看看其他作品</h2>
 <nav class="more" aria-label="其他 App"><a href="/easy2ride/"><img src="/easy2ride/assets/easy2ride-icon.webp" alt="" loading="lazy">車伴</a><a href="/easy2baby/"><img src="/easy2ride/assets/easy2baby-icon.webp" alt="" loading="lazy">輕鬆寶貝</a><a href="/easy2link/"><img src="/assets/easy2link-icon.webp?v=2" alt="" loading="lazy">Easy2Link</a><a href="/easy2delivery/"><img src="/easy2ride/assets/easy2delivery-icon.webp" alt="" loading="lazy">易送</a><a href="/design/"><img src="/assets/img/design/44-icon.webp" alt="" loading="lazy">室內設計</a></nav></section>
