@@ -200,8 +200,8 @@ body{background:#e6ebec}
 .btn.store{width:198px;padding:0;justify-content:center;gap:10px;white-space:nowrap}
 .btn.store svg{width:22px;height:22px;flex:none}
 @media (max-width:480px){.btn.store{width:calc(50% - 6px);min-width:158px;gap:8px;font-size:.95rem}.btn.store svg{width:20px;height:20px}}
-@media (min-width:901px){.baby .btn.store{width:calc(50% - 6px)}}
-@media (min-width:901px) and (max-width:1080px){.baby .btn.store{gap:6px;font-size:.86rem}.baby .btn.store svg{width:18px;height:18px}}
+@media (min-width:901px){.baby .btn.store,.toys .btn.store{width:calc(50% - 6px)}}
+@media (min-width:901px) and (max-width:1080px){.baby .btn.store,.toys .btn.store{gap:6px;font-size:.86rem}.baby .btn.store svg,.toys .btn.store svg{width:18px;height:18px}}
 .remote{padding-bottom:84px}.remote .copy{padding-bottom:0;align-self:center}.desk{margin:0;padding-left:44px;align-self:center}.monitor{border-width:9px;border-radius:16px}.monitor img{border-radius:7px}.desk .hand{left:0;padding:0;border:7px solid #0d1c42;border-radius:26px;overflow:hidden;bottom:-34px;background:#0d1c42;width:178px}.desk .hand img{display:block;width:100%;height:auto;border-radius:19px}@media (max-width:900px){.remote{padding-bottom:104px}.remote .copy{padding-bottom:44px}.desk{padding-left:0}.monitor{border-width:5px;border-radius:11px}.desk .hand{left:-6px;width:118px;bottom:-66px;border-width:5px;border-radius:20px}.desk .hand img{border-radius:15px}}
 /* 2026-12-23 開場：同一條底線，名稱在下 */
 .show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.62fr) repeat(2,minmax(0,1fr));gap:15px;align-items:end;margin-top:52px;padding-bottom:76px}
@@ -326,8 +326,8 @@ body{background:#e6ebec}
     <div class="who"><img src="/assets/twtd-icon.webp?v=2" alt="">台灣公仔塔防</div>
     <h2>珍奶和黑熊，<wbr>一起守護台灣。</h2>
     <p class="what">42 隻台灣公仔、58 個真實地標，擋下灰塵球、詐騙來電和颱風。沒有內購，也不用抽卡。點公仔可以升級看看。</p>
-    <div class="do"><a class="btn" href="/twtd/">看玩法和公仔</a></div>
-    <p class="state">還沒有上架，可以先加入測試：<a href="/twtd/#join">Android 下載</a>、<a href="/twtd/#ios">iPhone 和 iPad 加入</a>。</p>
+    <div class="do"><a class="btn store" href="https://testflight.apple.com/join/1fHednXN"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>iPhone 公開測試</a><a class="btn store" href="/twtd/#join">Android 測試版</a><a class="btn quiet" href="/twtd/">看玩法和公仔</a></div>
+    <p class="state">還沒有上架，現在開放測試。iPhone 和 iPad 名額 50 人，要先安裝 TestFlight，<a href="/twtd/#ios">看加入步驟</a>。</p>
   </div>
   <div class="shelf" id="shelf"></div><div class="trio"><figure><div class="phone"><img src="/twtd/assets/twtd-map.webp?v=6" alt="公仔塔防的台灣關卡地圖" width="640" height="1458" loading="lazy"></div><figcaption>關卡地圖</figcaption></figure><figure><div class="phone"><img src="/twtd/assets/twtd-battle.webp?v=6" alt="公仔塔防在北門守關" width="640" height="1458" loading="lazy"></div><figcaption>守關</figcaption></figure><figure><div class="phone"><img src="/twtd/assets/twtd-dex.webp?v=6" alt="公仔塔防的公仔圖鑑" width="640" height="1458" loading="lazy"></div><figcaption>收集公仔</figcaption></figure></div>
 </section>
