@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e6ebec">
 <title>easy2live｜把生活的小麻煩，做成好用的 App</title>
-<meta name="description" content="easy2live 是台灣的獨立 App 工作室。車伴照顧愛車和一起騎車，輕鬆寶貝把寶寶的照片收成相簿，還有台灣公仔塔防、遠端顧模擬器的 Easy2Link 和規劃外送路線的易送。">
+<meta name="description" content="easy2live 是台灣的獨立 App 工作室。車伴照顧愛車和一起騎車，輕鬆寶貝把寶寶的照片收成相簿，還有每天一題的拍一格、台灣公仔塔防、遠端顧模擬器的 Easy2Link 和規劃外送路線的易送。">
 <link rel="canonical" href="https://easy2live.net/">
 <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta property="og:title" content="easy2live｜把生活的小麻煩，做成好用的 App">
-<meta property="og:description" content="車伴、輕鬆寶貝、台灣公仔塔防、Easy2Link、易送：每一款都從自己的日常開始。">
+<meta property="og:description" content="車伴、輕鬆寶貝、台灣公仔塔防、拍一格、Easy2Link、易送：每一款都從自己的日常開始。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://easy2live.net/">
@@ -278,13 +278,20 @@ body{background:#e6ebec}
 @media (max-width:900px){.ride{grid-template-columns:minmax(0,1fr)}.ride .copy{padding-bottom:36px}
 .film{flex-wrap:wrap;justify-content:center;gap:24px 18px;padding:0 var(--pad) 64px}.film video{order:0;width:min(100%,400px);margin:0 calc(50% - 200px)}.film .phone{width:min(calc(50% - 9px),191px)}}
 @media (max-width:480px){.top{gap:12px}.logo{gap:8px;font-size:1.2rem}.logo img{width:36px;height:36px;border-radius:9px}.top nav{gap:16px}.top nav a{white-space:nowrap}}
+/* 拍一格 */
+.pic{background:#dce4ec;color:#1c232b;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:center;padding:72px var(--pad)}
+.win{padding:9px;border-radius:24px;background:#14191b;box-shadow:0 22px 34px -18px rgba(10,20,20,.55)}.win img{width:100%;border-radius:16px}
+.pick{grid-template-columns:repeat(7,1fr)}
+@media (max-width:900px){.pic{display:block;padding:72px var(--pad)}.win{margin-top:40px;padding:6px;border-radius:17px}.win img{border-radius:12px}}
+@media (max-width:699px){.pick{grid-template-columns:repeat(4,1fr);gap:4px}.pick button{font-size:.84rem;padding-inline:0}}
+@media (min-width:700px) and (max-width:900px){.pick{grid-template-columns:repeat(7,1fr)}.pick button{font-size:.8rem}}
 </style>
 <link rel="stylesheet" href="/assets/css/phone.css?v=4">
 </head>
 <body>
 <header class="open"><div class="top"><a class="logo" href="#"><img src="/assets/easy2live-logo-s.webp" alt="" width="44" height="44">easy2live</a><nav aria-label="主選單"><a href="#apps">App</a><a href="#about">關於</a><a href="#contact">聯絡</a></nav></div>
   <h1>把生活的<wbr>小麻煩，<wbr>做成好用的<wbr> App。</h1>
-  <div class="stage"><div class="act on" id="act-ride" style="--c:#262c2c;--t:#fff"><div><strong>下次保養，<br>它記得。</strong><p>保養、騎乘紀錄、揪團</p><a class="go" href="#ride">看車伴</a></div><div class="kit"><span class="phone ios"><img src="/easy2ride/assets/easy2ride-garage.webp?v=6" alt=""></span><span class="phone ios"><img src="/easy2ride/assets/easy2ride-ride.webp?v=6" alt=""></span></div></div><div class="act" id="act-baby" style="--c:#a9cbd9;--t:#17323f"><div><strong>每一天，<br>都收好了。</strong><p>全家一起看的寶寶相簿</p><a class="go" href="#baby">看輕鬆寶貝</a></div><div class="kit"><span class="phone"><img src="/easy2baby/assets/easy2baby-timeline.webp?v=6" alt=""></span><span class="phone"><img src="/easy2baby/assets/easy2baby-growth.webp?v=6" alt=""></span></div></div><div class="act" id="act-twtd" style="--c:#1f7a55;--t:#fff"><div><strong>珍奶和黑熊，<br>守護台灣。</strong><p>42 隻台灣公仔，58 關</p><a class="go" href="#twtd">看台灣公仔塔防</a></div><div class="kit"><span class="phone"><img src="/twtd/assets/twtd-battle.webp?v=6" alt=""></span><span class="phone"><img src="/twtd/assets/twtd-dex.webp?v=6" alt=""></span></div></div><div class="act" id="act-link" style="--c:#1c50dd;--t:#fff"><div><strong>人在外面，<br>模擬器照樣顧。</strong><p>用手機看畫面、直接操作</p><a class="go" href="#link">看 Easy2Link</a></div><div class="kit"><span class="screen"><img src="/easy2link/assets/easy2link-console.webp?v=2" alt=""></span><span class="phone"><img src="/easy2link/assets/easy2link-app.webp?v=6" alt=""></span></div></div><div class="act" id="act-delivery" style="--c:#cf3f25;--t:#fff"><div><strong>截圖丟進來，<br>順路排好了。</strong><p>外送、快遞的路線排序</p><a class="go" href="#delivery">看易送</a></div><div class="kit"><span class="phone"><img src="/easy2delivery/assets/easy2delivery-hero.webp?v=6" alt=""></span><span class="phone"><img src="/easy2delivery/assets/easy2delivery-list.webp?v=6" alt=""></span></div></div><div class="act" id="act-design" style="--c:#3a2c21;--t:#fff"><div><strong>把日子，<br>住得舒服。</strong><p>住宅與店面</p><a class="go" href="#design">看室內設計</a></div><div class="kit"><span class="shot"><img src="/assets/img/design/14.webp" alt=""></span></div></div><button type="button" class="hold" hidden></button></div><div class="pick" role="group" aria-label="選一個作品"><button type="button" data-a="ride" aria-pressed="true"><img src="/easy2ride/assets/easy2ride-icon.webp" alt="">車伴</button><button type="button" data-a="baby" aria-pressed="false"><img src="/assets/easy2baby-icon.webp" alt="">輕鬆寶貝</button><button type="button" data-a="twtd" aria-pressed="false"><img src="/assets/twtd-icon.webp?v=2" alt="">台灣公仔塔防</button><button type="button" data-a="link" aria-pressed="false"><img src="/assets/easy2link-icon.webp?v=2" alt="">Easy2Link</button><button type="button" data-a="delivery" aria-pressed="false"><img src="/assets/easy2delivery-icon.webp" alt="">易送</button><button type="button" data-a="design" aria-pressed="false"><img src="/assets/design-icon.svg" alt="">室內設計</button></div>
+  <div class="stage"><div class="act on" id="act-ride" style="--c:#262c2c;--t:#fff"><div><strong>下次保養，<br>它記得。</strong><p>保養、騎乘紀錄、揪團</p><a class="go" href="#ride">看車伴</a></div><div class="kit"><span class="phone ios"><img src="/easy2ride/assets/easy2ride-garage.webp?v=6" alt=""></span><span class="phone ios"><img src="/easy2ride/assets/easy2ride-ride.webp?v=6" alt=""></span></div></div><div class="act" id="act-baby" style="--c:#a9cbd9;--t:#17323f"><div><strong>每一天，<br>都收好了。</strong><p>全家一起看的寶寶相簿</p><a class="go" href="#baby">看輕鬆寶貝</a></div><div class="kit"><span class="phone"><img src="/easy2baby/assets/easy2baby-timeline.webp?v=6" alt=""></span><span class="phone"><img src="/easy2baby/assets/easy2baby-growth.webp?v=6" alt=""></span></div></div><div class="act" id="act-twtd" style="--c:#1f7a55;--t:#fff"><div><strong>珍奶和黑熊，<br>守護台灣。</strong><p>42 隻台灣公仔，58 關</p><a class="go" href="#twtd">看台灣公仔塔防</a></div><div class="kit"><span class="phone"><img src="/twtd/assets/twtd-battle.webp?v=6" alt=""></span><span class="phone"><img src="/twtd/assets/twtd-dex.webp?v=6" alt=""></span></div></div><div class="act" id="act-pic" style="--c:#dce4ec;--t:#1c232b"><div><strong>每天一個題目，<br>拍一格。</strong><p>和大家拼成今天的九宮格</p><a class="go" href="#pic">看拍一格</a></div><div class="kit"><span class="screen"><img src="/easy2pic/assets/fold-wide.webp" alt=""></span><span class="phone"><img src="/easy2pic/assets/fog.webp" alt=""></span></div></div><div class="act" id="act-link" style="--c:#1c50dd;--t:#fff"><div><strong>人在外面，<br>模擬器照樣顧。</strong><p>用手機看畫面、直接操作</p><a class="go" href="#link">看 Easy2Link</a></div><div class="kit"><span class="screen"><img src="/easy2link/assets/easy2link-console.webp?v=2" alt=""></span><span class="phone"><img src="/easy2link/assets/easy2link-app.webp?v=6" alt=""></span></div></div><div class="act" id="act-delivery" style="--c:#cf3f25;--t:#fff"><div><strong>截圖丟進來，<br>順路排好了。</strong><p>外送、快遞的路線排序</p><a class="go" href="#delivery">看易送</a></div><div class="kit"><span class="phone"><img src="/easy2delivery/assets/easy2delivery-hero.webp?v=6" alt=""></span><span class="phone"><img src="/easy2delivery/assets/easy2delivery-list.webp?v=6" alt=""></span></div></div><div class="act" id="act-design" style="--c:#3a2c21;--t:#fff"><div><strong>把日子，<br>住得舒服。</strong><p>住宅與店面</p><a class="go" href="#design">看室內設計</a></div><div class="kit"><span class="shot"><img src="/assets/img/design/14.webp" alt=""></span></div></div><button type="button" class="hold" hidden></button></div><div class="pick" role="group" aria-label="選一個作品"><button type="button" data-a="ride" aria-pressed="true"><img src="/easy2ride/assets/easy2ride-icon.webp" alt="">車伴</button><button type="button" data-a="baby" aria-pressed="false"><img src="/assets/easy2baby-icon.webp" alt="">輕鬆寶貝</button><button type="button" data-a="twtd" aria-pressed="false"><img src="/assets/twtd-icon.webp?v=2" alt="">台灣公仔塔防</button><button type="button" data-a="pic" aria-pressed="false"><img src="/easy2pic/assets/icon.webp" alt="">拍一格</button><button type="button" data-a="link" aria-pressed="false"><img src="/assets/easy2link-icon.webp?v=2" alt="">Easy2Link</button><button type="button" data-a="delivery" aria-pressed="false"><img src="/assets/easy2delivery-icon.webp" alt="">易送</button><button type="button" data-a="design" aria-pressed="false"><img src="/assets/design-icon.svg" alt="">室內設計</button></div>
 </header>
 
 <main id="apps">
@@ -323,6 +330,17 @@ body{background:#e6ebec}
     <p class="state">還沒有上架，可以先加入測試：<a href="/twtd/#join">Android 下載</a>、<a href="/twtd/#ios">iPhone 和 iPad 加入</a>。</p>
   </div>
   <div class="shelf" id="shelf"></div><div class="trio"><figure><div class="phone"><img src="/twtd/assets/twtd-map.webp?v=6" alt="公仔塔防的台灣關卡地圖" width="640" height="1458" loading="lazy"></div><figcaption>關卡地圖</figcaption></figure><figure><div class="phone"><img src="/twtd/assets/twtd-battle.webp?v=6" alt="公仔塔防在北門守關" width="640" height="1458" loading="lazy"></div><figcaption>守關</figcaption></figure><figure><div class="phone"><img src="/twtd/assets/twtd-dex.webp?v=6" alt="公仔塔防的公仔圖鑑" width="640" height="1458" loading="lazy"></div><figcaption>收集公仔</figcaption></figure></div>
+</section>
+
+<section class="world pic" id="pic">
+  <div class="copy">
+    <div class="who"><img src="/easy2pic/assets/icon.webp" alt="">拍一格</div>
+    <h2>每天一個題目，<br>拍下你的一格。</h2>
+    <p class="what">拍完，霧就散開，看到大家怎麼拍同一個題目。每天拼成一張九宮格，直的、橫的、摺疊手機都放得剛剛好。</p>
+    <div class="do"><a class="btn" href="/easy2pic/">認識拍一格</a></div>
+    <p class="state">還沒有上架。Android 可以先<a href="/easy2pic/#join">下載測試版</a>。</p>
+  </div>
+  <div class="win"><img src="/easy2pic/assets/fold-wide.webp" alt="拍一格在摺疊手機上：左邊是題目一點點黃，右邊是九宮格" width="1600" height="1208" loading="lazy"></div>
 </section>
 
 <section class="world remote" id="link"><span class="old" id="mod-link"></span>
