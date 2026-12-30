@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6ebec">
+<title>Easy2Pic Privacy — easy2live</title>
+<meta name="description" content="What Easy2Pic collects, what it is used for, who can see it, how long it is kept, and how to delete it.">
+<link rel="canonical" href="https://easy2live.net/easy2pic/privacy-en.html">
+<link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="easy2live">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Easy2Pic Privacy — easy2live">
+<meta property="og:description" content="What Easy2Pic collects, what it is used for, who can see it, how long it is kept, and how to delete it.">
+<meta property="og:url" content="https://easy2live.net/easy2pic/privacy-en.html">
+<meta property="og:image" content="https://easy2live.net/assets/og/easy2pic.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6ebec;--ink:#1d2526;--asphalt:#262b2c;--lane:#f4b90a;--paper:#f6f4ef;--red:#c8321f;--pad:clamp(20px,5vw,56px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:17px;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-weight:900;line-height:1.22;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.page{width:min(1120px,100% - 48px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
+.logo{font-weight:900;font-size:1.5rem;text-decoration:none;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:10px}.logo img{width:44px;height:44px;border-radius:11px}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:700;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.world{position:relative;overflow:hidden;border-radius:28px;margin-bottom:20px}
+.dark{background:var(--asphalt);color:#fff}
+h2{font-size:clamp(2.1rem,3.7vw,3.05rem)}
+.lead{margin-top:18px;font-size:1.12rem;max-width:27em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:8px;font-weight:900;text-decoration:none;background:var(--lane);color:#1d2122}
+.btn.quiet{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.do{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.phone{display:block;width:100%;padding:0;border:7px solid #101415;border-radius:32px;overflow:hidden;background:#101415;box-shadow:0 26px 40px -18px rgba(10,20,20,.5);cursor:zoom-in}
+.phone img{width:100%;border-radius:25px}
+.phone:focus-visible{border-radius:32px}
+/* 開場 */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);height:640px}
+.hero .copy{padding:0 0 40px var(--pad);align-self:center;position:relative;z-index:2}
+.who{display:flex;align-items:center;gap:14px;font-weight:900;font-size:1.35rem;margin-bottom:22px}
+.who img{width:58px;height:58px;border-radius:14px;background:#fff}
+h1{font-size:clamp(2.5rem,4.6vw,3.7rem)}
+.state{margin-top:18px;font-size:.95rem}
+.pair{position:relative;z-index:1}
+.pair .phone{position:absolute;width:266px}
+.pair .a{left:26px;top:38px;z-index:2}
+.pair .b{left:258px;top:103px;width:236px}
+.lane{position:absolute;left:0;right:0;bottom:44px;height:12px;background:repeating-linear-gradient(90deg,var(--lane) 0 74px,transparent 74px 130px)}
+/* 平常 */
+.care{background:var(--paper);display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(32px,5vw,72px);padding:72px var(--pad);align-items:center}
+.list{margin-top:32px}
+.list div{padding:15px 0;border-top:2px solid rgba(29,37,38,.14);display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:18px}
+.list dt{font-weight:900;font-size:1.1rem;line-height:1.6}
+.dark .list div{border-color:rgba(255,255,255,.2)}
+/* 上路 */
+.road{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:auto}
+.road .copy{padding:72px clamp(28px,4vw,52px) 72px var(--pad);align-self:center}
+.film{position:relative;min-height:676px;background:#0d1112}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.year{padding:56px var(--pad);display:grid;grid-template-columns:230px 230px minmax(0,1fr);gap:28px;align-items:center;border-top:2px solid rgba(255,255,255,.14)}
+.year .txt{align-self:center;padding-left:18px}
+.year h3{font-size:1.7rem;font-weight:900;line-height:1.35}
+.year p{margin-top:12px}
+/* 一起騎 */
+.crew{background:var(--lane);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);padding:0 var(--pad);height:660px}
+.crew .copy{align-self:center}
+.crew .list div{border-color:rgba(29,37,38,.26)}
+.crew .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-self:start;align-items:start;padding-top:64px}
+.crew .two .phone:nth-child(2){margin-top:76px}
+/* 出狀況 */
+.help{background:var(--red);color:#fff;display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,72px);padding:56px var(--pad)}
+.help .copy{align-self:center}
+.help .list div{border-color:rgba(255,255,255,.36)}
+/* 方案 */
+.plans,.faq,.end{padding:72px var(--pad)}
+.price{width:100%;border-collapse:collapse;margin-top:36px;background:var(--paper);border-radius:20px;overflow:hidden;font-size:1rem}
+.price th,.price td{padding:15px 20px;text-align:center;border-top:2px solid rgba(29,37,38,.1);line-height:1.5}
+.price thead th{border-top:0;padding:26px 20px 22px;font-weight:900;font-size:1.1rem;vertical-align:top}
+.price thead b{display:block;font-size:1.95rem;line-height:1.25}
+.price thead small{display:block;font-weight:500;font-size:.92rem}
+.price tbody th{text-align:left;font-weight:700}
+.price .plus{background:rgba(244,185,10,.2)}
+.price thead .plus{background:var(--lane)}
+.note{margin-top:16px;font-size:.95rem}
+.faq{padding-top:20px;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+details{border-top:3px solid var(--ink)}
+details:last-child{border-bottom:3px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:900;font-size:1.18rem;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1.1;flex:none}
+details[open] summary::after{content:"−"}
+details p{padding:0 40px 22px 0;max-width:36em}
+/* 結尾 */
+.join{padding:56px var(--pad) 100px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.join .do{margin:0}
+.end{padding:52px 0 44px}
+.more{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:20px;margin-top:24px}
+.more a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;padding:8px 0}
+.more a:hover{text-decoration:underline;text-underline-offset:5px}
+.more img{width:50px;height:50px;border-radius:12px;background:#fff}
+.end h2{font-size:1.7rem}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:52px;padding-top:26px;border-top:3px solid var(--ink);font-size:.95rem}
+.foot a{padding:6px 0;text-underline-offset:4px}
+.foot span{margin-left:auto;padding:6px 0}
+dialog{border:0;padding:0;background:none;max-height:96vh;max-width:96vw;overflow:visible}
+dialog::backdrop{background:rgba(16,20,21,.86)}
+dialog img{height:min(88vh,1260px);width:auto;border-radius:26px}
+dialog button{position:fixed;top:16px;right:16px;min-height:48px;padding:0 20px;border:0;border-radius:8px;background:#fff;color:#1d2526;font:inherit;font-weight:900;cursor:pointer}
+@media (min-width:901px) and (max-width:1100px){
+.pair .b{display:none}.pair .a{left:auto;right:70px}
+.year{grid-template-columns:210px 210px minmax(0,1fr)}
+.crew .list div,.road .list div{grid-template-columns:1fr;gap:0}
+.crew{height:740px}
+.road{grid-template-columns:minmax(0,1fr) 350px}
+}
+@media (max-width:900px){
+body{font-size:16px}
+.page{width:100%}
+.top{height:68px;padding:0 var(--pad)}.top nav{gap:18px}
+.world{border-radius:0;margin:0}
+.hero,.care,.road,.crew,.help,.faq{display:block;height:auto}
+.hero .copy{padding:52px var(--pad) 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:44px var(--pad) 52px;align-items:start}
+.pair .phone,.pair .b{position:static;width:auto}.pair .b{margin-top:44px}
+.lane{display:none}
+.phone{border-width:6px;border-radius:26px}.phone img{border-radius:20px}
+.care{padding:68px var(--pad)}
+.care>.phone{width:250px;margin:44px auto 0}
+.care{display:flex;flex-direction:column}.care>.phone{order:2}
+.list div{grid-template-columns:1fr;gap:2px}
+.road .copy{padding:68px var(--pad) 44px}
+.film{min-height:0;height:620px}
+.year{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:44px var(--pad) 56px;border:0}
+.year .txt{grid-column:1/-1;grid-row:1;padding:0}
+.year .phone{margin:10px 0 0}
+.crew{padding:68px var(--pad) 60px}
+.crew .two{gap:16px;padding-top:40px}
+.crew .two .phone:nth-child(2){margin-top:34px}
+.help{padding:68px var(--pad) 60px;display:flex;flex-direction:column}
+.help .phone{order:2;width:230px;margin:40px auto 0}
+.plans{padding:68px var(--pad) 40px}
+.price{font-size:.9rem;table-layout:fixed}
+.price th,.price td{padding:12px 4px}.price thead th{padding:18px 4px;font-size:.95rem}
+.price thead b{font-size:.98rem;letter-spacing:-.02em}.price thead small{font-size:.78rem}
+.price tbody th{padding-left:12px}
+.faq{padding:32px var(--pad) 68px}.faq h2{margin-bottom:26px}
+details p{padding-right:0}
+.join{padding:60px var(--pad)}
+.end{padding:60px var(--pad) 40px}
+.more{grid-template-columns:1fr 1fr;gap:10px 16px}
+.foot span{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 文件頁 */
+.cover{padding:52px var(--pad) 56px}.cover .who{margin-bottom:18px}
+.cover h1{font-size:clamp(2.3rem,4.4vw,3.4rem)}
+.cover .lead{max-width:36em}.cover .when{margin-top:18px;font-weight:700}
+.red{background:#c63a1f;color:#fff}
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(32px,6vw,84px);padding:52px var(--pad) 20px;align-items:start}
+.toc{position:sticky;top:28px;display:grid}
+.toc a{padding:10px 0;text-decoration:none;font-weight:700;border-top:2px solid rgba(29,37,38,.16);line-height:1.5}
+.toc a:hover{text-decoration:underline;text-underline-offset:5px}
+.art section{scroll-margin-top:24px;padding-bottom:46px}
+.art h2{font-size:1.75rem;margin-bottom:14px}
+.art h3{font-size:1.15rem;font-weight:900;margin-top:22px}
+.art p,.art li{max-width:40em}.art p+p{margin-top:14px}
+.art ul{padding-left:1.25em}.art li+li{margin-top:12px}
+.art a,.cover a{text-underline-offset:4px;overflow-wrap:anywhere}
+.art .key{margin-top:22px;padding:18px 22px;border-radius:14px;background:var(--lane);font-weight:900}
+.art table{width:100%;border-collapse:collapse;margin-top:22px;background:var(--paper);border-radius:18px;overflow:hidden;font-size:1rem;line-height:1.6}
+.art th,.art td{text-align:left;vertical-align:top;padding:14px 18px;border-top:2px solid rgba(29,37,38,.1)}
+.art thead th{border-top:0;font-weight:900}.art tbody th{font-weight:700;width:42%}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kinds a{display:block;padding:26px;border-radius:18px;background:var(--paper);text-decoration:none}
+.kinds b{display:block;font-size:1.35rem;font-weight:900;line-height:1.4}.kinds a:hover b{text-decoration:underline;text-underline-offset:5px}
+.mailbox{padding:44px var(--pad) 28px}.mailbox .note{font-size:1rem}
+.lost{background:var(--lane);display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:center;padding:56px var(--pad)}
+.lost .btn{background:var(--asphalt);color:#fff}
+.lost img{width:100%}
+.top nav a{white-space:nowrap}
+@media (max-width:900px){
+.cover{padding:44px var(--pad) 48px}
+.doc{display:block;padding:36px var(--pad) 10px}
+.toc{position:static;margin-bottom:44px}
+.art thead{display:none}.art tr{display:block;padding:16px 18px;border-top:2px solid rgba(29,37,38,.12)}.art tr:first-child{border:0}
+.art th,.art td,.art tbody th{display:block;width:auto;padding:0;border:0}.art td{margin-top:4px}
+.art td::before{content:attr(data-l)"：";font-weight:700}
+.kinds{grid-template-columns:1fr}.mailbox{padding:36px var(--pad) 28px}
+.lost{display:flex;flex-direction:column;align-items:flex-start;padding:48px var(--pad)}.lost img{width:240px}
+}
+@media print{.top,.toc,.end{display:none}.doc{display:block}}
+body{color:#1c232b}.art ul+p,.art p+ul{margin-top:14px}
+.pic{background:#dce4ec;color:#1c232b}
+.art .key{background:#dce4ec;color:#1c232b}
+.part{font-size:clamp(1.9rem,3.2vw,2.5rem);font-weight:900;line-height:1.25;padding:8px 0 6px;scroll-margin-top:24px}
+.part+.when{font-weight:700;margin-bottom:38px}
+.part.second{margin-top:26px;padding-top:44px;border-top:6px solid #bcd3dc}
+.toc b{padding:14px 0 6px;font-weight:900}.toc b:nth-of-type(2){margin-top:22px}
+.art ol{padding-left:1.4em;margin:0}.art ol li+li{margin-top:12px}
+@media (max-width:480px){.top{gap:12px}.logo{gap:8px;font-size:1.2rem}.logo img{width:36px;height:36px;border-radius:9px}.top nav{gap:16px}.top nav a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="top"><a class="logo" href="/"><img src="/assets/easy2live-logo-s.webp" alt="" width="44" height="44">easy2live</a><nav aria-label="Menu"><a href="/easy2pic/privacy.html" lang="zh">繁體中文</a> <a href="/easy2pic/privacy-ja.html" lang="ja">日本語</a> <a href="/easy2pic/privacy-ko.html" lang="ko">한국어</a></nav></header>
+<main>
+<section class="world pic cover"><div class="who"><img src="/easy2pic/assets/icon.webp" alt="" width="256" height="256">Easy2Pic</div><h1>Privacy</h1><p class="lead">What Easy2Pic collects, who can see it, how long it is kept, and what you can do. For iPhone and Android; the same text as in the app.</p><p class="when">Last updated: 2026/12/31</p></section>
+<div class="doc"><nav class="toc" aria-label="Sections"><a href="#key">The short version</a><a href="#p1">Who handles your data</a><a href="#p2">What we collect</a><a href="#p3">What we don’t collect</a><a href="#p4">How we use it</a><a href="#p5">Who can see it</a><a href="#p6">Where and how long</a><a href="#p7">What you can do</a><a href="#p8">Age</a><a href="#p9">When this changes</a><a href="#delete">Deleting your account and data</a><a href="#rules">Community guidelines</a></nav>
+<div class="art">
+<section id="key"><h2>The short version</h2>
+<ul><li>You can use the app without signing in. Your photos then stay on your phone.</li><li>Only photos you choose to share are uploaded. Once approved, all signed-in users can see the photo and your nickname. If you choose friends only, just your friends can.</li><li>Photos shared with everyone may appear in grids other people share to apps such as LINE or Instagram. If you don’t want that, choose friends only or only me.</li><li>Location and device details are removed from photos before upload.</li><li>No ads, and we never sell your data.</li><li>You can delete a photo or your whole account in the app at any time.</li></ul>
+</section>
+<section id="p1"><h2>Who handles your data</h2>
+<p>Easy2Pic is made and run by easy2live. For any privacy question, email <a href="mailto:service@easy2live.net">service@easy2live.net</a>.</p>
+</section>
+<section id="p2"><h2>What we collect</h2>
+<ul><li>Google sign-in data: your name, email, profile photo link and account ID. Used only to sign you in and identify you. Other users can’t see it.</li><li>Apple sign-in data (iPhone): your email and account ID. You can hide your real email when signing in. Used the same way as Google sign-in data.</li><li>What you enter: your nickname, when you joined, and an invite code if you used one. Also the app’s language, so we can write your notifications in it.</li><li>Photos you share: the photo, its theme date, upload time, review status, whether it’s for everyone or friends only, and which photo it echoes.</li><li>Friends: your friend code, friend list, pending requests and the notes you give friends. We never read your contacts.</li><li>What you do in the app: reactions, your photo of the day, reports, blocks, and which photos your grid has shown you (to avoid repeats).</li><li>Notifications: only after you turn them on in Settings do we create and store a push ID for this phone. Google (and Apple on iPhone) delivers them. It’s deleted when you turn them off, sign out or delete your account. Daily reminders stay on your phone and are never uploaded.</li><li>Problem reports: if you agree, when something breaks the app sends what went wrong, when, your phone model, system and app version. No photos, account or nickname, and no record of who sent it. You can turn this off in Settings any time. If you test through TestFlight on iPhone, Apple also gives us crash logs according to your TestFlight settings.</li><li>Connection data: Google, Apple and Cloudflare process your IP address and device type while providing their services, to keep connections working and prevent abuse.</li><li>Sample photos: these load directly from Unsplash, which receives your IP address and device type but not your account or photos.</li></ul>
+</section>
+<section id="p3"><h2>What we don’t collect</h2>
+<ul><li>“Only me” photos and Free photos aren’t uploaded. An “only me” photo is uploaded only if you later choose to share it.</li><li>Where photos were taken, your contacts, or other photos on your phone. When you choose from your library, we only get the one you pick.</li><li>There are no ads in the app, and no tools that track or analyze how you use it.</li></ul>
+</section>
+<section id="p4"><h2>How we use it</h2>
+<p>To let you sign in, share and enjoy photos, echo and react; restore your photos on a new phone; deliver notifications you turned on; show friends what you chose to share with them; review photos and handle reports; and fix problems in the app. Nothing else.</p>
+</section>
+<section id="p5"><h2>Who can see it</h2>
+<ul><li>All signed-in users: approved public photos, your nickname, the theme date and which photo it echoes. Others may take screenshots, so think before you share.</li><li>Anyone who sees a shared grid, even without Easy2Pic: it shows the theme, date and the public photos the person saw at the time, without nicknames. Friends-only photos are never included. Once a grid is sent out, we can’t take it back, even if you delete your photo.</li><li>Your friends: all of the above, plus your approved friends-only photos. They lose access when you’re no longer friends. If you echo a friends-only photo, only your friends can see yours too.</li><li>People you send a request to, or who enter your friend code: your nickname. Your friend list is never shown to others.</li><li>Only you: how many reactions you got, photos not yet approved, and your notes on friends. No one is told who reported or blocked them.</li><li>The Easy2Pic team: to review and maintain the service, we can see uploaded photos (including friends-only ones), report reasons and account data, plus anonymous problem reports.</li><li>Companies that help us run the service: Google and Apple (sign-in and notifications) and Cloudflare (database and photo storage). We share it with no one else unless the law requires it.</li></ul>
+</section>
+<section id="p6"><h2>Where and how long</h2>
+<ul><li>Photos and the database are stored with Cloudflare, mainly in Asia Pacific. Sign-in data is processed by Google’s Firebase in the United States.</li><li>We keep your data until you delete the photo or your account. The same goes for photos that weren’t approved, which you can delete any time.</li><li>Once a problem hasn’t recurred for 90 days, its report is cleared the next time a new problem comes in. Because reports are anonymous, we can’t look up or delete them by account.</li><li>Deleted data stops appearing right away. Database recovery backups are kept for up to 30 more days, and sign-in data is cleared from backups within 180 days.</li></ul>
+</section>
+<section id="p7"><h2>What you can do</h2>
+<ul><li>View and change: see your photos in the calendar, and change your nickname in Settings under Account.</li><li>Delete one photo: open it, tap More, then “Delete this photo”.</li><li>Friends: in Mine, tap Friends to remove or block someone or get a new friend code.</li><li>Delete everything: in Settings, under Account, tap “Delete account”. Your photos, reactions, friends, reports, blocks and sign-in data are deleted together. Photos on your phone stay.</li><li>Exception: when a suspended account is deleted, we keep an ID and the sign-in data to prevent rejoining.</li><li>To request a copy or correction, ask us to stop using your data, or if you can’t sign in, email <a href="mailto:service@easy2live.net">service@easy2live.net</a>.</li><li>You don’t have to provide any of this. You just won’t be able to share with others. Taking photos on your own phone still works.</li></ul>
+</section>
+<section id="p8"><h2>Age</h2>
+<p>Sharing is only for people 18 and older. If we find an account belonging to someone under 18, we’ll remove it.</p>
+</section>
+<section id="p9"><h2>When this changes</h2>
+<p>We’ll update the date on this page. If what we collect or how we use it changes, we’ll tell you in the app first.</p>
+</section>
+<section id="delete"><h2>Deleting your account and data</h2>
+<ol><li>Open Easy2Pic and sign in.</li><li>Tap Mine, then the settings button at the top right.</li><li>Tap Account, then Delete account.</li><li>Read the note, tap Delete forever, and sign in once more to confirm it’s you.</li></ol><p>Can’t sign in? Email <a href="mailto:service@easy2live.net">service@easy2live.net</a> from the address you signed up with, with the subject “Delete my Easy2Pic account”, and include your nickname. We delete it within 3 to 5 business days after checking it’s you.</p>
+</section>
+<section id="rules"><h2>Community guidelines</h2>
+<p>Everyone agrees to these before sharing a photo:</p><ul><li>Only share photos you took yourself.</li><li>Photos shared with everyone are combined into grids, which other people can share to other apps.</li><li>Don’t show other people’s faces, addresses, license plates or IDs unless they agree.</li><li>No sexual content, nudity, violence, harassment, hate or anything illegal.</li><li>Nothing that harms or exploits minors, ever.</li><li>No spam or advertising.</li><li>Every photo is reviewed before it goes public. Photos that break the rules are taken down, and serious cases are suspended.</li></ul>
+</section>
+</div></div>
+</main>
+<footer class="end" id="contact"><div class="foot"><a href="#delete">Delete account</a><a href="mailto:service@easy2live.net">service@easy2live.net</a><span>© 2026 easy2live</span></div></footer>
+</div>
+</body>
+</html>
